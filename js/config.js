@@ -13,10 +13,11 @@
   };
 
   const GEMINI_MODELS = [
-    { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Cepat & Disarankan)' },
-    { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash (Ringan)' },
-    { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro (Paling Mendalam)' }
+    { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (Cepat & Hemat Kuota)' },
+    { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Seimbang)' },
+    { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Pintar & Gratis)' }
   ];
+
 
   const DEFAULT_SETTINGS = {
     apiKey: '',
