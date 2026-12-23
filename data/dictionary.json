@@ -1,0 +1,307 @@
+{
+  "the": {
+    "meaningId": "itu / tersebut (artikel definit)",
+    "pos": "article",
+    "phonetic": "/ðə/"
+  },
+  "every": {
+    "meaningId": "setiap",
+    "pos": "determiner",
+    "phonetic": "/ˈev.ri/"
+  },
+  "morning": {
+    "meaningId": "pagi",
+    "pos": "noun",
+    "phonetic": "/ˈmɔː.nɪŋ/"
+  },
+  "library": {
+    "meaningId": "perpustakaan",
+    "pos": "noun",
+    "phonetic": "/ˈlaɪ.brər.i/"
+  },
+  "books": {
+    "meaningId": "buku-buku",
+    "pos": "noun",
+    "phonetic": "/bʊks/"
+  },
+  "students": {
+    "meaningId": "mahasiswa / pelajar",
+    "pos": "noun",
+    "phonetic": "/ˈstjuː.dənts/"
+  },
+  "university": {
+    "meaningId": "universitas / perguruan tinggi",
+    "pos": "noun",
+    "phonetic": "/ˌjuː.nɪˈvɜː.sə.ti/"
+  },
+  "ecosystem": {
+    "meaningId": "ekosistem",
+    "pos": "noun",
+    "phonetic": "/ˈiː.kəʊˌsɪs.təm/"
+  },
+  "temperatures": {
+    "meaningId": "suhu-suhu",
+    "pos": "noun",
+    "phonetic": "/ˈtem.prə.tʃəz/"
+  },
+  "communication": {
+    "meaningId": "komunikasi",
+    "pos": "noun",
+    "phonetic": "/kəˌmjuː.nɪˈkeɪ.ʃən/"
+  },
+  "flexibility": {
+    "meaningId": "fleksibilitas / keluwesan",
+    "pos": "noun",
+    "phonetic": "/ˌflek.səˈbɪl.ə.ti/"
+  },
+  "misunderstandings": {
+    "meaningId": "kesalahpahaman",
+    "pos": "noun",
+    "phonetic": "/ˌmɪs.ʌn.dəˈstæn.dɪŋz/"
+  },
+  "railroads": {
+    "meaningId": "jalur kereta api",
+    "pos": "noun",
+    "phonetic": "/ˈreɪl.rəʊdz/"
+  },
+  "economies": {
+    "meaningId": "perekonomian",
+    "pos": "noun",
+    "phonetic": "/ɪˈkɒn.ə.miz/"
+  },
+  "flourished": {
+    "meaningId": "berkembang pesat",
+    "pos": "verb",
+    "phonetic": "/ˈflʌr.ɪʃt/"
+  },
+  "stagnation": {
+    "meaningId": "kemandekan / tidak berkembang",
+    "pos": "noun",
+    "phonetic": "/stæɡˈneɪ.ʃən/"
+  },
+  "prosperous": {
+    "meaningId": "makmur / sejahtera",
+    "pos": "adjective",
+    "phonetic": "/ˈprɒs.pər.əs/"
+  },
+  "bioluminescence": {
+    "meaningId": "bioluminesensi (cahaya dari makhluk hidup)",
+    "pos": "noun",
+    "phonetic": "/ˌbaɪ.əʊˌluː.mɪˈnes.əns/"
+  },
+  "organisms": {
+    "meaningId": "organisme / makhluk hidup",
+    "pos": "noun",
+    "phonetic": "/ˈɔː.ɡən.ɪ.zəmz/"
+  },
+  "penetrate": {
+    "meaningId": "menembus",
+    "pos": "verb",
+    "phonetic": "/ˈpen.ɪ.treɪt/"
+  },
+  "predators": {
+    "meaningId": "predator / pemangsa",
+    "pos": "noun",
+    "phonetic": "/ˈpred.ə.təz/"
+  },
+  "prey": {
+    "meaningId": "mangsa",
+    "pos": "noun",
+    "phonetic": "/preɪ/"
+  },
+  "deterring": {
+    "meaningId": "mencegah / menakut-nakuti",
+    "pos": "verb",
+    "phonetic": "/dɪˈtɜː.rɪŋ/"
+  },
+  "commuting": {
+    "meaningId": "perjalanan pulang-pergi kerja",
+    "pos": "noun",
+    "phonetic": "/kəˈmjuː.tɪŋ/"
+  },
+  "rooftops": {
+    "meaningId": "atap bangunan",
+    "pos": "noun",
+    "phonetic": "/ˈruːf.tɒps/"
+  },
+  "radiation": {
+    "meaningId": "radiasi / pancaran energi",
+    "pos": "noun",
+    "phonetic": "/ˌreɪ.diˈeɪ.ʃən/"
+  },
+  "landscape": {
+    "meaningId": "bentang alam / pemandangan",
+    "pos": "noun",
+    "phonetic": "/ˈlænd.skeɪp/"
+  },
+  "calibration": {
+    "meaningId": "kalibrasi / penyetelan akurasi",
+    "pos": "noun",
+    "phonetic": "/ˌkæl.ɪˈbreɪ.ʃən/"
+  },
+  "hypothesis": {
+    "meaningId": "hipotesis / dugaan awal ilmiah",
+    "pos": "noun",
+    "phonetic": "/haɪˈpɒθ.ə.sɪs/"
+  },
+  "consolidation": {
+    "meaningId": "penguatan / konsolidasi",
+    "pos": "noun",
+    "phonetic": "/kənˌsɒl.ɪˈdeɪ.ʃən/"
+  },
+  "retention": {
+    "meaningId": "daya ingat / penyimpanan informasi",
+    "pos": "noun",
+    "phonetic": "/rɪˈten.ʃən/"
+  },
+  "evidence": {
+    "meaningId": "bukti",
+    "pos": "noun",
+    "phonetic": "/ˈev.ɪ.dəns/"
+  },
+  "experiment": {
+    "meaningId": "eksperimen / percobaan",
+    "pos": "noun",
+    "phonetic": "/ɪkˈsper.ɪ.mənt/"
+  },
+  "maintenance": {
+    "meaningId": "perawatan / pemeliharaan",
+    "pos": "noun",
+    "phonetic": "/ˈmeɪn.tən.əns/"
+  },
+  "deadline": {
+    "meaningId": "tenggat waktu",
+    "pos": "noun",
+    "phonetic": "/ˈded.laɪn/"
+  },
+  "extension": {
+    "meaningId": "perpanjangan",
+    "pos": "noun",
+    "phonetic": "/ɪkˈsten.ʃən/"
+  },
+  "collaborating": {
+    "meaningId": "berkolaborasi / bekerja sama",
+    "pos": "verb",
+    "phonetic": "/kəˈlæb.ə.reɪ.tɪŋ/"
+  },
+  "diverse": {
+    "meaningId": "beragam",
+    "pos": "adjective",
+    "phonetic": "/daɪˈvɜːs/"
+  },
+  "fluency": {
+    "meaningId": "kefasihan",
+    "pos": "noun",
+    "phonetic": "/ˈfluː.ən.si/"
+  },
+  "adequate": {
+    "meaningId": "memadai / cukup",
+    "pos": "adjective",
+    "phonetic": "/ˈæd.ɪ.kwət/"
+  },
+  "remarkable": {
+    "meaningId": "luar biasa / patut dicatat",
+    "pos": "adjective",
+    "phonetic": "/rɪˈmɑː.kə.bəl/"
+  },
+  "consequently": {
+    "meaningId": "oleh karena itu / akibatnya",
+    "pos": "adverb",
+    "phonetic": "/ˈkɒn.sɪ.kwənt.li/"
+  },
+  "nevertheless": {
+    "meaningId": "meskipun demikian",
+    "pos": "adverb",
+    "phonetic": "/ˌnev.ə.ðəˈles/"
+  },
+  "furthermore": {
+    "meaningId": "selain itu / lebih lanjut",
+    "pos": "adverb",
+    "phonetic": "/ˌfɜː.ðəˈmɔː/"
+  },
+  "sustainable": {
+    "meaningId": "berkelanjutan / ramah lingkungan",
+    "pos": "adjective",
+    "phonetic": "/səˈsteɪ.nə.bəl/"
+  },
+  "autonomy": {
+    "meaningId": "otonomi / kemandirian",
+    "pos": "noun",
+    "phonetic": "/ɔːˈtɒn.ə.mi/"
+  },
+  "integrity": {
+    "meaningId": "integritas / kejujuran prinsip",
+    "pos": "noun",
+    "phonetic": "/ɪnˈteɡ.rə.ti/"
+  },
+  "bargain": {
+    "meaningId": "harga murah / penawaran bagus",
+    "pos": "noun",
+    "phonetic": "/ˈbɑː.ɡɪn/"
+  },
+  "healthy": {
+    "meaningId": "sehat",
+    "pos": "adjective",
+    "phonetic": "/ˈhel.θi/"
+  },
+  "breakfast": {
+    "meaningId": "sarapan",
+    "pos": "noun",
+    "phonetic": "/ˈbrek.fəst/"
+  },
+  "bicycle": {
+    "meaningId": "sepeda",
+    "pos": "noun",
+    "phonetic": "/ˈbaɪ.sɪ.kəl/"
+  },
+  "passenger": {
+    "meaningId": "penumpang",
+    "pos": "noun",
+    "phonetic": "/ˈpæs.ɪn.dʒər/"
+  },
+  "passengers": {
+    "meaningId": "para penumpang",
+    "pos": "noun",
+    "phonetic": "/ˈpæs.ɪn.dʒəz/"
+  },
+  "luggage": {
+    "meaningId": "bagasi / koper",
+    "pos": "noun",
+    "phonetic": "/ˈlʌɡ.ɪdʒ/"
+  },
+  "exhausted": {
+    "meaningId": "sangat lelah",
+    "pos": "adjective",
+    "phonetic": "/ɪɡˈzɔː.stɪd/"
+  },
+  "ceremony": {
+    "meaningId": "upacara",
+    "pos": "noun",
+    "phonetic": "/ˈser.ɪ.mə.ni/"
+  },
+  "confidential": {
+    "meaningId": "rahasia",
+    "pos": "adjective",
+    "phonetic": "/ˌkɒn.fɪˈden.ʃəl/"
+  },
+  "policy": {
+    "meaningId": "kebijakan",
+    "pos": "noun",
+    "phonetic": "/ˈpɒl.ə.si/"
+  },
+  "research": {
+    "meaningId": "penelitian / riset",
+    "pos": "noun",
+    "phonetic": "/rɪˈsɜːtʃ/"
+  },
+  "innovation": {
+    "meaningId": "inovasi",
+    "pos": "noun",
+    "phonetic": "/ˌɪn.əˈveɪ.ʃən/"
+  },
+  "concentration": {
+    "meaningId": "konsentrasi / fokus",
+    "pos": "noun",
+    "phonetic": "/ˌkɒn.sənˈtreɪ.ʃən/"
+  }
+}

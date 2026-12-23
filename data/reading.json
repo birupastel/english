@@ -1,0 +1,92 @@
+[
+  {
+    "id": "r-b4",
+    "level": "Basic",
+    "type": "Reading Comprehension",
+    "passage": "Budi wakes up at 6:00 a.m. every weekday. After breakfast, he rides his bicycle to work because the office is only two kilometers away. He enjoys cycling because it saves money and keeps him healthy.",
+    "question": "Why does Budi ride his bicycle to work?",
+    "options": [
+      "He does not like breakfast",
+      "It saves money and keeps him healthy",
+      "His office is far away",
+      "He wakes up late"
+    ],
+    "answer": 1,
+    "explanation": "Kalimat terakhir menyatakan secara jelas: \"it saves money and keeps him healthy\" (menghemat uang dan menjaga kesehatannya)."
+  },
+  {
+    "id": "r-b7",
+    "level": "Basic",
+    "type": "Reading Comprehension",
+    "passage": "The city museum opens from 9:00 a.m. to 5:00 p.m. on Tuesdays through Sundays. It is closed every Monday for cleaning and maintenance. Tickets are free for students who show a valid ID card.",
+    "question": "When is the museum closed?",
+    "options": [
+      "Every Sunday",
+      "Every Tuesday",
+      "Every Monday",
+      "Every afternoon"
+    ],
+    "answer": 2,
+    "explanation": "Teks menyebutkan \"It is closed every Monday for cleaning and maintenance.\""
+  },
+  {
+    "id": "r-i4",
+    "level": "Intermediate",
+    "type": "Reading Comprehension",
+    "passage": "Remote work offers employees greater flexibility and eliminates daily commuting stress. However, companies must maintain clear digital communication to prevent misunderstandings and ensure that team members still feel connected.",
+    "question": "According to the passage, what challenge must companies address in remote work?",
+    "options": [
+      "Increasing office rent",
+      "Preventing misunderstandings through clear communication",
+      "Hiring more drivers for commuters",
+      "Forcing employees to work longer hours"
+    ],
+    "answer": 1,
+    "explanation": "Kalimat kedua menjelaskan bahwa perusahaan harus menjaga komunikasi digital yang jelas untuk mencegah kesalahpahaman (prevent misunderstandings)."
+  },
+  {
+    "id": "r-i7",
+    "level": "Intermediate",
+    "type": "Reading Comprehension",
+    "passage": "Urban gardens turn unused rooftops into green spaces that produce fresh vegetables. Besides improving access to healthy food, these gardens cool down nearby buildings during hot summer months.",
+    "question": "What is an extra benefit of urban gardens besides providing fresh food?",
+    "options": [
+      "They reduce cooling needs by lowering building heat",
+      "They replace public transportation",
+      "They make winter longer",
+      "They increase electricity consumption"
+    ],
+    "answer": 0,
+    "explanation": "Teks menjelaskan bahwa kebun kota juga mendinginkan bangunan di sekitarnya saat bulan-bulan panas (\"cool down nearby buildings\")."
+  },
+  {
+    "id": "r-t4",
+    "level": "TOEFL Prep",
+    "type": "Reading Comprehension",
+    "passage": "During the late nineteenth century, the expansion of railroads drastically altered regional economies. Towns situated near rail junctions flourished as trade hubs, whereas previously prosperous river ports sometimes experienced relative stagnation because cargo could now move overland regardless of seasonal water levels.",
+    "question": "The word \"stagnation\" in the passage is closest in meaning to _____.",
+    "options": [
+      "rapid growth",
+      "lack of progress",
+      "violent conflict",
+      "temporary relocation"
+    ],
+    "answer": 1,
+    "explanation": "Kata \"whereas\" menunjukkan kontras antara kota rel yang berkembang pesat (\"flourished\") dengan pelabuhan sungai yang mengalami \"stagnation\" (kemandekan / lack of progress)."
+  },
+  {
+    "id": "r-t6",
+    "level": "TOEFL Prep",
+    "type": "Reading Comprehension",
+    "passage": "Bioluminescence, the biochemical emission of light by living organisms, occurs widely in deep-sea environments where sunlight cannot penetrate. Researchers note that this adaptation serves multiple functions, including attracting prey, deterring predators, and communicating among members of the same species.",
+    "question": "Which of the following is NOT mentioned as a function of bioluminescence?",
+    "options": [
+      "Attracting prey",
+      "Deterring predators",
+      "Generating thermal energy for warmth",
+      "Communicating within a species"
+    ],
+    "answer": 2,
+    "explanation": "Teks menyebutkan menarik mangsa, mengusir predator, dan berkomunikasi. Menghasilkan energi panas untuk kehangatan tidak pernah disebutkan."
+  }
+]

@@ -1,0 +1,326 @@
+[
+  {
+    "id": "w-b1",
+    "level": "Basic",
+    "type": "Sentence Builder",
+    "title": "My Daily Morning Routine",
+    "prompt": "Tulis 3–5 kalimat sederhana tentang rutinitas pagimu dalam bahasa Inggris (gunakan Simple Present Tense).",
+    "minWords": 20,
+    "maxWords": 70,
+    "keywords": [
+      "wake up",
+      "breakfast",
+      "usually",
+      "start"
+    ],
+    "starter": "Every morning, I usually wake up at...",
+    "sampleAnswer": "Every morning, I usually wake up at six o’clock. First, I wash my face and drink a glass of water. Then, I eat a simple breakfast with my family. At seven thirty, I start studying English for twenty minutes before going to work."
+  },
+  {
+    "id": "w-b2",
+    "level": "Basic",
+    "type": "Sentence Builder",
+    "title": "Introduce Your Best Friend",
+    "prompt": "Perkenalkan seorang teman dekatmu: siapa namanya, di mana kalian bertemu, dan mengapa kamu menyukainya.",
+    "minWords": 25,
+    "maxWords": 80,
+    "keywords": [
+      "friend",
+      "kind",
+      "helpful",
+      "together"
+    ],
+    "starter": "My best friend is...",
+    "sampleAnswer": "My best friend is Dina. We met in high school five years ago. She is very kind, polite, and always helpful whenever I have a problem. On weekends, we like drinking coffee and practicing English together."
+  },
+  {
+    "id": "w-b3",
+    "level": "Basic",
+    "type": "Email Practice",
+    "title": "Short Thank-You Message",
+    "prompt": "Tulis pesan singkat kepada gurumu untuk mengucapkan terima kasih atas bantuan kemarin.",
+    "minWords": 20,
+    "maxWords": 70,
+    "keywords": [
+      "thank you",
+      "helpful",
+      "lesson",
+      "regards"
+    ],
+    "starter": "Dear Teacher,",
+    "sampleAnswer": "Dear Ms. Sarah, Thank you very much for helping me understand yesterday’s grammar lesson. Your clear explanation made it much easier for me. I will practice more exercises tonight. Best regards, Andi."
+  },
+  {
+    "id": "w-b4",
+    "level": "Basic",
+    "type": "Sentence Builder",
+    "title": "Describe Your Favorite Food",
+    "prompt": "Ceritakan makanan favoritmu: rasanya, kapan kamu biasanya memakannya, dan mengapa kamu menyukainya.",
+    "minWords": 25,
+    "maxWords": 75,
+    "keywords": [
+      "favorite",
+      "delicious",
+      "usually",
+      "because"
+    ],
+    "starter": "My favorite food is...",
+    "sampleAnswer": "My favorite food is fried rice because it is warm and delicious. I usually eat it for dinner with a fried egg and fresh cucumbers. My mother cooks the best fried rice at home."
+  },
+  {
+    "id": "w-b5",
+    "level": "Basic",
+    "type": "Sentence Builder",
+    "title": "My Last Weekend",
+    "prompt": "Tulis 3–5 kalimat tentang kegiatanmu akhir pekan lalu (gunakan Simple Past Tense).",
+    "minWords": 25,
+    "maxWords": 80,
+    "keywords": [
+      "yesterday",
+      "went",
+      "visited",
+      "happy"
+    ],
+    "starter": "Last weekend, I...",
+    "sampleAnswer": "Last weekend, I visited my grandmother in the village. We cooked traditional snacks together and talked for hours. In the afternoon, I went for a walk near the rice fields. I felt very happy and relaxed."
+  },
+  {
+    "id": "w-b6",
+    "level": "Basic",
+    "type": "Sentence Builder",
+    "title": "Why I Learn English",
+    "prompt": "Jelaskan alasan utamamu belajar bahasa Inggris dan satu tujuanmu tahun ini.",
+    "minWords": 20,
+    "maxWords": 75,
+    "keywords": [
+      "improve",
+      "career",
+      "goal",
+      "practice"
+    ],
+    "starter": "I am learning English because...",
+    "sampleAnswer": "I am learning English because I want to improve my career opportunities. My goal this year is to speak more confidently during meetings. To reach this goal, I practice listening and vocabulary every single day."
+  },
+  {
+    "id": "w-i1",
+    "level": "Intermediate",
+    "type": "Email Practice",
+    "title": "Requesting a Deadline Extension",
+    "prompt": "Tulis email profesional kepada atasan atau dosen untuk meminta perpanjangan waktu pengumpulan laporan selama 3 hari beserta alasannya.",
+    "minWords": 50,
+    "maxWords": 130,
+    "keywords": [
+      "postpone",
+      "deadline",
+      "ensure",
+      "appreciate"
+    ],
+    "starter": "Dear Mr. Hartono,",
+    "sampleAnswer": "Dear Mr. Hartono, I am writing to respectfully request a three-day extension for the quarterly marketing report originally due this Friday. We are still verifying customer survey data from our regional branch, and I want to ensure the final analysis is completely accurate. Submitting the report by Monday afternoon will allow our team to deliver reliable recommendations. I truly appreciate your understanding and flexibility. Best regards, Raka."
+  },
+  {
+    "id": "w-i2",
+    "level": "Intermediate",
+    "type": "Opinion Paragraph",
+    "title": "Online Learning vs. Traditional Classrooms",
+    "prompt": "Tulis satu paragraf opini yang menjelaskan kelebihan dan satu tantangan belajar daring dibandingkan kelas tatap muka.",
+    "minWords": 60,
+    "maxWords": 150,
+    "keywords": [
+      "however",
+      "convenient",
+      "interaction",
+      "crucial"
+    ],
+    "starter": "Online learning has transformed education because...",
+    "sampleAnswer": "Online learning has transformed modern education because it is extremely convenient and accessible from anywhere. Students can replay recorded lectures and learn at their own pace without wasting time commuting. However, maintaining active interaction and focus at home remains challenging for many learners. Therefore, blending flexible digital tools with regular live discussions is crucial for achieving the best academic results."
+  },
+  {
+    "id": "w-i3",
+    "level": "Intermediate",
+    "type": "Opinion Paragraph",
+    "title": "Work-Life Balance",
+    "prompt": "Menurutmu, mengapa keseimbangan antara pekerjaan dan istirahat penting bagi produktivitas jangka panjang?",
+    "minWords": 55,
+    "maxWords": 140,
+    "keywords": [
+      "efficient",
+      "perspective",
+      "burnout",
+      "consistent"
+    ],
+    "starter": "Maintaining a healthy work-life balance is essential...",
+    "sampleAnswer": "Maintaining a healthy work-life balance is essential for staying efficient over the long term. When people work without adequate rest, they easily experience burnout, which lowers creativity and decision-making quality. From my perspective, setting clear evening boundaries helps employees recharge and return with sharper focus. Ultimately, consistent well-being leads to much stronger performance than endless overtime."
+  },
+  {
+    "id": "w-i4",
+    "level": "Intermediate",
+    "type": "Opinion Paragraph",
+    "title": "Social Media Habits",
+    "prompt": "Jelaskan bagaimana penggunaan media sosial yang bijak dapat membantu atau justru mengganggu rutinitas belajar.",
+    "minWords": 55,
+    "maxWords": 140,
+    "keywords": [
+      "distraction",
+      "adapt",
+      "habit",
+      "reliable"
+    ],
+    "starter": "Social media can be either a useful tool or a distraction...",
+    "sampleAnswer": "Social media can be either a useful tool or a major distraction depending on our daily habits. On the positive side, following reliable educators exposes learners to authentic English expressions and global news. Nevertheless, endless scrolling steals precious study hours. By muting unnecessary notifications and setting time limits, students can adapt these platforms into helpful learning companions."
+  },
+  {
+    "id": "w-i5",
+    "level": "Intermediate",
+    "type": "Email Practice",
+    "title": "Inviting a Guest Speaker",
+    "prompt": "Tulis email undangan singkat kepada pembicara tamu untuk mengisi webinar bahasa Inggris bagi mahasiswa.",
+    "minWords": 50,
+    "maxWords": 130,
+    "keywords": [
+      "invite",
+      "perspective",
+      "schedule",
+      "pleasure"
+    ],
+    "starter": "Dear Ms. Nadia,",
+    "sampleAnswer": "Dear Ms. Nadia, On behalf of our campus English club, I would like to invite you as a guest speaker for our upcoming career webinar next month. Our members would greatly value your perspective on international communication skills. The session will last one hour, and we are happy to adjust the schedule to fit your availability. It would be a great pleasure to welcome you. Warm regards, Tari."
+  },
+  {
+    "id": "w-i6",
+    "level": "Intermediate",
+    "type": "Opinion Paragraph",
+    "title": "Using Public Transportation",
+    "prompt": "Berikan dua alasan mengapa kota besar sebaiknya meningkatkan layanan transportasi umum.",
+    "minWords": 55,
+    "maxWords": 140,
+    "keywords": [
+      "significant",
+      "environment",
+      "reduce",
+      "moreover"
+    ],
+    "starter": "Investing in public transportation brings significant benefits...",
+    "sampleAnswer": "Investing in public transportation brings significant benefits to growing cities. First, reliable buses and trains reduce severe traffic congestion, saving commuters hours every week. Moreover, encouraging residents to leave private cars at home dramatically lowers air pollution and protects the urban environment. As a result, cities become cleaner, healthier, and more affordable for everyone."
+  },
+  {
+    "id": "w-t1",
+    "level": "TOEFL Prep",
+    "type": "TOEFL Essay",
+    "title": "Technology in Education",
+    "prompt": "Do you agree or disagree that ubiquitous digital technology makes university students better independent learners? Support your argument with clear reasons and an example.",
+    "minWords": 90,
+    "maxWords": 220,
+    "keywords": [
+      "ubiquitous",
+      "furthermore",
+      "empirical",
+      "nevertheless"
+    ],
+    "starter": "I strongly agree that ubiquitous digital technology empowers...",
+    "sampleAnswer": "I strongly agree that ubiquitous digital technology empowers university students to become better independent learners. First, open academic databases allow students to immediately verify concepts and explore empirical research beyond assigned textbooks. Furthermore, adaptive learning platforms offer instant feedback that lets individuals diagnose their own weaknesses efficiently. For instance, language learners can record speaking drills and evaluate pronunciation whenever they have spare time. Nevertheless, technology delivers these benefits only when paired with strong self-discipline to avoid distractions. Ultimately, when used purposefully, digital tools cultivate lifelong intellectual autonomy."
+  },
+  {
+    "id": "w-t2",
+    "level": "TOEFL Prep",
+    "type": "TOEFL Essay",
+    "title": "Urban Green Spaces",
+    "prompt": "Some city planners prioritize commercial development over public parks. Explain why preserving urban green spaces should remain a top priority.",
+    "minWords": 90,
+    "maxWords": 220,
+    "keywords": [
+      "mitigate",
+      "resilient",
+      "consequently",
+      "crucial"
+    ],
+    "starter": "Although commercial expansion drives economic growth, preserving urban green spaces...",
+    "sampleAnswer": "Although commercial expansion drives short-term economic growth, preserving urban green spaces must remain a top priority for sustainable cities. Environmentally, parks and tree-lined avenues mitigate the urban heat island effect and absorb excess rainwater during intense storms. Consequently, neighborhoods equipped with greenery are far more resilient to extreme weather events. Beyond ecological benefits, accessible parks improve public mental health by offering residents free venues for exercise and social connection. In conclusion, sustainable urban planning balances economic ambition with environmental stewardship."
+  },
+  {
+    "id": "w-t3",
+    "level": "TOEFL Prep",
+    "type": "TOEFL Essay",
+    "title": "Working in Teams vs. Independently",
+    "prompt": "Compare the advantages of working on an academic research project alone versus collaborating in an interdisciplinary team.",
+    "minWords": 85,
+    "maxWords": 210,
+    "keywords": [
+      "perspective",
+      "corroborate",
+      "catalyst",
+      "whereas"
+    ],
+    "starter": "Both independent research and interdisciplinary collaboration offer distinct advantages...",
+    "sampleAnswer": "Both independent research and interdisciplinary collaboration offer distinct advantages in higher education. Working alone enables complete scheduling flexibility and unified writing style, whereas group projects require constant coordination. However, diverse academic teams serve as a powerful catalyst for innovative problem-solving because members contribute complementary perspectives. Moreover, teammates can critically review data and corroborate findings before publication, reducing the likelihood of biased conclusions. For complex modern challenges, therefore, collaborative research typically yields more comprehensive insights."
+  },
+  {
+    "id": "w-t4",
+    "level": "TOEFL Prep",
+    "type": "TOEFL Essay",
+    "title": "Scientific Literacy for All Citizens",
+    "prompt": "Why is basic scientific literacy important even for students who do not plan to pursue careers in science or engineering?",
+    "minWords": 85,
+    "maxWords": 210,
+    "keywords": [
+      "empirical",
+      "ambiguous",
+      "reliable",
+      "therefore"
+    ],
+    "starter": "In an era shaped by rapid technological change, scientific literacy...",
+    "sampleAnswer": "In an era shaped by rapid technological change, scientific literacy is vital for every citizen, regardless of career path. Daily news frequently presents ambiguous claims about nutrition, climate trends, and digital privacy. Without knowing how to evaluate empirical evidence, individuals become vulnerable to misinformation. Furthermore, understanding basic probability and research design enables voters to judge public policies using reliable facts rather than emotional slogans. Therefore, universities should treat scientific reasoning as a foundational civic skill."
+  },
+  {
+    "id": "w-t5",
+    "level": "TOEFL Prep",
+    "type": "TOEFL Essay",
+    "title": "Economic Fluctuations & Lifelong Learning",
+    "prompt": "Explain how rapid technological shifts and fluctuating job markets make lifelong learning essential for modern professionals.",
+    "minWords": 85,
+    "maxWords": 210,
+    "keywords": [
+      "fluctuate",
+      "adapt",
+      "resilient",
+      "catalyst"
+    ],
+    "starter": "As industries evolve and labor demands continuously fluctuate...",
+    "sampleAnswer": "As industries evolve and labor demands continuously fluctuate, formal degrees alone can no longer guarantee lifelong career security. Automation frequently reshapes job descriptions within just a few years, acting as a catalyst for structural change across offices and factories. Professionals who commit to continuous learning adapt smoothly when new tools emerge, transforming uncertainty into opportunity. Ultimately, cultivating curiosity and flexible skills builds a resilient workforce capable of thriving amid economic volatility."
+  },
+  {
+    "id": "w-t6",
+    "level": "TOEFL Prep",
+    "type": "TOEFL Essay",
+    "title": "Academic Integrity in the AI Era",
+    "prompt": "Discuss how universities can responsibly integrate AI writing assistants while still encouraging original critical thinking.",
+    "minWords": 90,
+    "maxWords": 220,
+    "keywords": [
+      "ambiguous",
+      "nevertheless",
+      "perspective",
+      "ensure"
+    ],
+    "starter": "The rapid adoption of AI assistants has raised important questions...",
+    "sampleAnswer": "The rapid adoption of AI assistants has raised important questions about academic integrity in universities worldwide. Rather than issuing blanket bans that remain ambiguous to enforce, institutions should establish transparent guidelines defining acceptable use. For example, AI tools can efficiently brainstorm outlines or flag grammar errors, saving time for deeper analysis. Nevertheless, professors must design authentic assessments—such as oral defenses and reflective drafts—to ensure students articulate an original perspective supported by credible research."
+  },
+  {
+    "id": "w-x1",
+    "level": "TOEFL Prep",
+    "type": "TOEFL Essay",
+    "title": "Bilingualism and Cognitive Flexibility",
+    "prompt": "Explain two key benefits of learning a second language during adulthood.",
+    "minWords": 75,
+    "maxWords": 180,
+    "keywords": [
+      "perspective",
+      "consistent",
+      "improve",
+      "adapt"
+    ],
+    "starter": "Learning a second language as an adult brings valuable rewards...",
+    "sampleAnswer": "Learning a second language as an adult brings valuable cognitive and social rewards. First, consistent study strengthens memory and helps learners adapt more smoothly to unfamiliar perspectives. Second, bilingual professionals enjoy broader career opportunities and richer cultural exchanges while traveling. Thus, language acquisition remains deeply rewarding at every stage of life.",
+    "isBonus": true
+  }
+]

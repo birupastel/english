@@ -1,0 +1,326 @@
+[
+  {
+    "id": "l-b1",
+    "level": "Basic",
+    "title": "Ordering Coffee",
+    "category": "Daily Conversation",
+    "transcript": "Speaker A: Good morning! What can I get for you today? Speaker B: Hi, I would like one iced latte with less sugar, please. Speaker A: Sure, would you like a small or large cup? Speaker B: Large, please. And one blueberry muffin.",
+    "question": "What drink does Speaker B order?",
+    "options": [
+      "Hot black coffee",
+      "Iced latte with less sugar",
+      "Green tea latte",
+      "Orange juice"
+    ],
+    "answer": 1,
+    "explanation": "Speaker B berkata: \"I would like one iced latte with less sugar, please.\"",
+    "tip": "Fokus pada kata kunci pesanan minuman dan detail seperti \"iced\" serta \"less sugar\"."
+  },
+  {
+    "id": "l-b2",
+    "level": "Basic",
+    "title": "Asking for Directions",
+    "category": "Daily Conversation",
+    "transcript": "Speaker A: Excuse me, how do I get to the post office? Speaker B: Go straight for two blocks, then turn left at the bookstore. The post office is right next to the bank.",
+    "question": "Where should Speaker A turn left?",
+    "options": [
+      "At the hospital",
+      "At the bookstore",
+      "Behind the bank",
+      "After five blocks"
+    ],
+    "answer": 1,
+    "explanation": "Speaker B mengarahkan: \"turn left at the bookstore.\"",
+    "tip": "Dengarkan kata kerja arah (go straight, turn left) dan bangunan patokan."
+  },
+  {
+    "id": "l-b3",
+    "level": "Basic",
+    "title": "Library Hours",
+    "category": "Campus Life",
+    "transcript": "Attention students. Due to a staff meeting, the central library will open at 10 a.m. tomorrow instead of the usual 8 a.m. It will still close at 9 p.m. Thank you for understanding.",
+    "question": "What time will the library open tomorrow?",
+    "options": [
+      "8 a.m.",
+      "9 a.m.",
+      "10 a.m.",
+      "9 p.m."
+    ],
+    "answer": 2,
+    "explanation": "Perpustakaan biasanya buka pukul 8 pagi, tetapi besok buka pukul 10 pagi karena rapat staf.",
+    "tip": "Waspadai angka pengecoh seperti \"instead of the usual 8 a.m.\""
+  },
+  {
+    "id": "l-b4",
+    "level": "Basic",
+    "title": "Weekend Plans",
+    "category": "Daily Conversation",
+    "transcript": "Speaker A: Are you coming to the beach picnic this Sunday? Speaker B: I wish I could, but my cousin is visiting from Bandung, so I am taking her to the botanical garden.",
+    "question": "Why cannot Speaker B go to the beach picnic?",
+    "options": [
+      "It will rain on Sunday",
+      "She has to work",
+      "Her cousin is visiting",
+      "She dislikes the beach"
+    ],
+    "answer": 2,
+    "explanation": "Speaker B menolak dengan halus karena sepupunya berkunjung dari Bandung.",
+    "tip": "Perhatikan kata \"but\" yang sering menandai alasan sebenarnya."
+  },
+  {
+    "id": "l-b5",
+    "level": "Basic",
+    "title": "Doctor Appointment",
+    "category": "Daily Conversation",
+    "transcript": "Speaker A: Hello, I would like to change my dental checkup from Tuesday to Thursday afternoon. Speaker B: Let me check. Yes, Thursday at 3:30 p.m. is available. Shall I book it for you?",
+    "question": "When is the new dental appointment?",
+    "options": [
+      "Tuesday at 3:30 p.m.",
+      "Thursday at 3:30 p.m.",
+      "Friday morning",
+      "Tuesday morning"
+    ],
+    "answer": 1,
+    "explanation": "Jadwal dipindahkan dari Selasa menjadi Kamis pukul 15.30 (Thursday at 3:30 p.m.).",
+    "tip": "Catat hari baru dan jam yang dikonfirmasi pembicara kedua."
+  },
+  {
+    "id": "l-b6",
+    "level": "Basic",
+    "title": "Train Announcement",
+    "category": "Travel",
+    "transcript": "The express train to Surabaya will now depart from Platform 4 instead of Platform 2. Boarding begins in fifteen minutes. Please keep your tickets ready.",
+    "question": "Which platform should passengers go to now?",
+    "options": [
+      "Platform 2",
+      "Platform 3",
+      "Platform 4",
+      "Platform 15"
+    ],
+    "answer": 2,
+    "explanation": "Pengumuman menyebutkan kereta berpindah ke Platform 4 (\"now depart from Platform 4\").",
+    "tip": "Frasa \"instead of\" menandakan informasi lama yang diganti."
+  },
+  {
+    "id": "l-i1",
+    "level": "Intermediate",
+    "title": "Project Deadline Extension",
+    "category": "Workplace",
+    "transcript": "Speaker A: Hi Daniel, do you think we can submit the marketing report by Friday? Speaker B: Honestly, we are still waiting for the survey data from the design team. If we rush it, the analysis might be incomplete. Speaker A: Good point. I will email the client and ask for an extension until Tuesday.",
+    "question": "Why does Speaker A decide to ask for an extension?",
+    "options": [
+      "Daniel is going on vacation",
+      "The survey data has not arrived yet",
+      "The client canceled the project",
+      "They forgot the original deadline"
+    ],
+    "answer": 1,
+    "explanation": "Daniel mengatakan mereka masih menunggu data survei dari tim desain sehingga analisis bisa tidak lengkap jika terburu-buru.",
+    "tip": "Identifikasi masalah utama sebelum mendengar solusi di akhir dialog."
+  },
+  {
+    "id": "l-i2",
+    "level": "Intermediate",
+    "title": "Choosing an Elective Course",
+    "category": "Campus Life",
+    "transcript": "Speaker A: I am torn between taking Public Speaking and Data Visualization next semester. Speaker B: Well, your major already requires two statistics courses. Public Speaking might balance your schedule and help with job interviews later.",
+    "question": "What does Speaker B recommend?",
+    "options": [
+      "Taking two statistics courses instead",
+      "Choosing Public Speaking",
+      "Dropping out of the semester",
+      "Taking Data Visualization"
+    ],
+    "answer": 1,
+    "explanation": "Speaker B menyarankan Public Speaking untuk menyeimbangkan jadwal dan membantu wawancara kerja.",
+    "tip": "Dengarkan alasan pendukung setelah kata \"Well\" atau \"might\"."
+  },
+  {
+    "id": "l-i3",
+    "level": "Intermediate",
+    "title": "Tech Support Call",
+    "category": "Workplace",
+    "transcript": "Speaker A: My laptop keeps disconnecting from the office Wi-Fi every ten minutes. Speaker B: Have you tried forgetting the network and restarting the wireless adapter? That usually solves the conflict after a system update.",
+    "question": "What causes the issue according to Speaker B?",
+    "options": [
+      "A broken battery",
+      "A conflict after a system update",
+      "A virus infection",
+      "No internet bill payment"
+    ],
+    "answer": 1,
+    "explanation": "Speaker B menyebutkan hal itu biasanya menyelesaikan konflik setelah pembaruan sistem.",
+    "tip": "Hubungkan solusi teknis dengan penyebab yang disebut setelahnya."
+  },
+  {
+    "id": "l-i4",
+    "level": "Intermediate",
+    "title": "Environmental Club Drive",
+    "category": "Campus Life",
+    "transcript": "This Saturday, our sustainability club is organizing a battery recycling drive near the student center. Standard trash bins cannot safely hold lithium batteries because they may leak harmful chemicals into soil and groundwater.",
+    "question": "Why should lithium batteries not be thrown in standard trash bins?",
+    "options": [
+      "They are too expensive to replace",
+      "They may leak harmful chemicals",
+      "They take up too little space",
+      "They attract wild birds"
+    ],
+    "answer": 1,
+    "explanation": "Baterai litium dapat membocorkan bahan kimia berbahaya ke tanah dan air tanah.",
+    "tip": "Perhatikan klausa sebab-akibat dengan kata \"because\"."
+  },
+  {
+    "id": "l-i5",
+    "level": "Intermediate",
+    "title": "Apartment Lease Question",
+    "category": "Daily Conversation",
+    "transcript": "Speaker A: Does the monthly rent include electricity and high-speed internet? Speaker B: Water and internet are included, so you will only need to pay the electricity bill separately at the end of each month.",
+    "question": "Which utility must Speaker A pay separately?",
+    "options": [
+      "Water",
+      "High-speed internet",
+      "Electricity",
+      "Trash collection"
+    ],
+    "answer": 2,
+    "explanation": "Air dan internet sudah termasuk, jadi hanya tagihan listrik (\"electricity bill\") yang dibayar terpisah.",
+    "tip": "Pisahkan daftar fasilitas yang \"included\" vs \"separately\"."
+  },
+  {
+    "id": "l-i6",
+    "level": "Intermediate",
+    "title": "Workshop Feedback",
+    "category": "Workplace",
+    "transcript": "Overall, attendees praised the hands-on spreadsheet exercises during yesterday’s workshop. However, several participants noted that the afternoon session felt slightly rushed and suggested adding an extra fifteen-minute Q&A break.",
+    "question": "What improvement did participants suggest?",
+    "options": [
+      "Removing the spreadsheet exercises",
+      "Starting the workshop at midnight",
+      "Adding an extra fifteen-minute Q&A break",
+      "Canceling the afternoon session"
+    ],
+    "answer": 2,
+    "explanation": "Beberapa peserta menyarankan penambahan jeda tanya jawab (Q&A break) selama 15 menit.",
+    "tip": "Kata \"However\" sering menandai kritik konstruktif atau saran perbaikan."
+  },
+  {
+    "id": "l-t1",
+    "level": "TOEFL Prep",
+    "title": "Urban Heat Island Effect",
+    "category": "Academic Lecture",
+    "transcript": "In today’s environmental science lecture, we are examining the urban heat island effect. Dense concrete structures and asphalt roads absorb solar radiation during the day and re-emit it slowly at night. Consequently, metropolitan cores can remain several degrees warmer than surrounding rural landscapes even long after sunset.",
+    "question": "According to the professor, why do cities remain warmer at night?",
+    "options": [
+      "Rural areas have more streetlights",
+      "Concrete and asphalt re-emit absorbed heat slowly",
+      "Sunlight shines continuously in cities",
+      "Forests absorb too much oxygen"
+    ],
+    "answer": 1,
+    "explanation": "Struktur beton dan aspal menyerap radiasi matahari pada siang hari dan melepaskannya kembali perlahan di malam hari.",
+    "tip": "Di TOEFL Listening, kata hubung seperti \"Consequently\" hampir selalu diikuti inti jawaban."
+  },
+  {
+    "id": "l-t2",
+    "level": "TOEFL Prep",
+    "title": "Research Lab Equipment",
+    "category": "Campus Life",
+    "transcript": "Speaker A: Professor, I reserved the spectrometer for Friday, yet the maintenance log says it is undergoing calibration. Speaker B: Oh, good thing you checked early. Calibration finishes Thursday evening, though I would still double-check with the lab technician before bringing your samples.",
+    "question": "What does the professor advise Speaker A to do?",
+    "options": [
+      "Cancel the experiment permanently",
+      "Double-check with the lab technician before bringing samples",
+      "Calibrate the machine alone tonight",
+      "Submit samples without measuring them"
+    ],
+    "answer": 1,
+    "explanation": "Profesor menyarankan untuk memastikan kembali kepada teknisi laboratorium sebelum membawa sampel.",
+    "tip": "Perhatikan kalimat saran \"I would still...\" yang menandakan langkah berikutnya."
+  },
+  {
+    "id": "l-t3",
+    "level": "TOEFL Prep",
+    "title": "Renaissance Perspective",
+    "category": "Academic Lecture",
+    "transcript": "Before the fifteenth century, European paintings often looked flat because artists prioritized symbolic importance over realistic depth. Once Filippo Brunelleschi formalized linear perspective using a single vanishing point, painters could accurately convey three-dimensional space on a two-dimensional canvas.",
+    "question": "What innovation did Brunelleschi formalize?",
+    "options": [
+      "Oil-based watercolors",
+      "Linear perspective with a single vanishing point",
+      "Digital photography",
+      "Abstract geometric sculpture"
+    ],
+    "answer": 1,
+    "explanation": "Ia merumuskan perspektif linear menggunakan satu titik hilang (\"a single vanishing point\").",
+    "tip": "Catat nama tokoh + kata kerja kunci (\"formalized\") + istilah teknis yang mengikutinya."
+  },
+  {
+    "id": "l-t4",
+    "level": "TOEFL Prep",
+    "title": "Behavioral Economics: Anchoring",
+    "category": "Academic Lecture",
+    "transcript": "Anchoring bias occurs when consumers rely too heavily on the very first piece of information offered during decision-making. For instance, if a store displays a jacket initially priced at two hundred dollars and marks it down to one hundred, buyers perceive it as a remarkable bargain regardless of its actual manufacturing cost.",
+    "question": "Why does the professor mention a jacket marked down from two hundred to one hundred dollars?",
+    "options": [
+      "To recommend a winter clothing brand",
+      "To illustrate how anchoring bias influences perceived value",
+      "To prove that manufacturing costs always double",
+      "To criticize online shopping returns"
+    ],
+    "answer": 1,
+    "explanation": "Contoh jaket tersebut digunakan untuk menggambarkan cara kerja \"anchoring bias\" dalam memengaruhi persepsi harga.",
+    "tip": "Pertanyaan \"Why does the professor mention...\" selalu mencari fungsi contoh dalam argumen utama."
+  },
+  {
+    "id": "l-t5",
+    "level": "TOEFL Prep",
+    "title": "Sleep and Memory Consolidation",
+    "category": "Academic Lecture",
+    "transcript": "Contrary to the belief that studying all night maximizes retention, neuroscience demonstrates that deep sleep plays a pivotal role in memory consolidation. During slow-wave sleep, the brain actively transfers newly acquired facts from temporary storage in the hippocampus to long-term networks in the neocortex.",
+    "question": "What happens during slow-wave sleep according to the lecture?",
+    "options": [
+      "Long-term memories are permanently erased",
+      "New facts move from temporary storage to long-term networks",
+      "The hippocampus stops functioning forever",
+      "Students learn entirely new languages without studying"
+    ],
+    "answer": 1,
+    "explanation": "Otak memindahkan fakta baru dari penyimpanan sementara (hippocampus) ke jaringan memori jangka panjang (neocortex).",
+    "tip": "Pahami pola kontras \"Contrary to...\" dan arah proses \"from X to Y\"."
+  },
+  {
+    "id": "l-t6",
+    "level": "TOEFL Prep",
+    "title": "Thesis Advisor Consultation",
+    "category": "Campus Life",
+    "transcript": "Speaker A: My draft chapter on renewable microgrids already covers three countries, so should I add two more? Speaker B: Rather than spreading your analysis thin, you would strengthen the paper more by deepening the policy comparison between the two cases that have the most reliable empirical data.",
+    "question": "What is the advisor’s main concern about adding two more countries?",
+    "options": [
+      "The paper would exceed the maximum page limit",
+      "The analysis would become too shallow",
+      "Renewable microgrids no longer exist",
+      "The library lacks internet access"
+    ],
+    "answer": 1,
+    "explanation": "Frasa \"spreading your analysis thin\" berarti analisis menjadi terlalu dangkal / kurang mendalam.",
+    "tip": "Pahami idiom akademik seperti \"spread thin\" (= kurang fokus / dangkal)."
+  },
+  {
+    "id": "l-x1",
+    "level": "Intermediate",
+    "title": "Bookstore Recommendation",
+    "category": "Daily Conversation",
+    "transcript": "Speaker A: I want to improve my English reading without feeling overwhelmed. Speaker B: Try graded readers first. They use natural stories with controlled vocabulary so you can finish an entire book with confidence.",
+    "question": "What does Speaker B recommend for beginners who feel overwhelmed?",
+    "options": [
+      "Old legal documents",
+      "Graded readers",
+      "Medical dictionaries",
+      "Unedited poetry"
+    ],
+    "answer": 1,
+    "explanation": "Speaker B menyarankan \"graded readers\" karena kosakatanya terkontrol dan alurnya natural.",
+    "tip": "Dengarkan kata kunci setelah kata kerja saran \"Try...\".",
+    "isBonus": true
+  }
+]

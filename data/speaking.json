@@ -1,0 +1,174 @@
+[
+  {
+    "id": "s-b1",
+    "level": "Basic",
+    "scenario": "Perkenalan diri santai",
+    "phrase": "Hello, my name is Rani and I enjoy learning English every day.",
+    "phonetic": "/həˈləʊ maɪ neɪm ɪz ˈrɑːni/",
+    "meaningId": "Halo, nama saya Rani dan saya senang belajar bahasa Inggris setiap hari.",
+    "tip": "Ucapkan \"learning English\" dengan sambungan suara yang mengalir dan penekanan ringan pada \"enjoy\"."
+  },
+  {
+    "id": "s-b2",
+    "level": "Basic",
+    "scenario": "Memesan makanan di kafe",
+    "phrase": "Could I please have a glass of warm water and a sandwich?",
+    "phonetic": "/kʊd aɪ pliːz hæv ə ɡlɑːs əv wɔːm ˈwɔːtə/",
+    "meaningId": "Bolehkah saya minta segelas air hangat dan sebuah roti lapis?",
+    "tip": "Gunakan intonasi sedikit naik di akhir kalimat karena ini pertanyaan sopan."
+  },
+  {
+    "id": "s-b3",
+    "level": "Basic",
+    "scenario": "Menanyakan arti kata",
+    "phrase": "Excuse me, could you repeat that sentence a little more slowly?",
+    "phonetic": "/ɪkˈskjuːz miː kʊd juː rɪˈpiːt ðæt/",
+    "meaningId": "Permisi, bisakah Anda mengulangi kalimat itu sedikit lebih pelan?",
+    "tip": "Perhatikan bunyi /ð/ pada \"that\" (ujung lidah menyentuh gigi atas)."
+  },
+  {
+    "id": "s-b4",
+    "level": "Basic",
+    "scenario": "Menceritakan rutinitas harian",
+    "phrase": "I usually wake up early so I can have a quiet breakfast.",
+    "phonetic": "/aɪ ˈjuːʒuəli weɪk ʌp ˈɜːli/",
+    "meaningId": "Saya biasanya bangun pagi agar bisa sarapan dengan tenang.",
+    "tip": "Kata \"usually\" memiliki bunyi /ʒ/ lembut di tengah seperti suara gesekan halus."
+  },
+  {
+    "id": "s-b5",
+    "level": "Basic",
+    "scenario": "Berterima kasih kepada teman",
+    "phrase": "Thank you so much for your help with my homework today.",
+    "phonetic": "/θæŋk juː səʊ mʌtʃ fɔː jɔː help/",
+    "meaningId": "Terima kasih banyak atas bantuanmu untuk tugas sekolahku hari ini.",
+    "tip": "Tekan kata \"so much\" untuk terdengar lebih tulus dan natural."
+  },
+  {
+    "id": "s-b6",
+    "level": "Basic",
+    "scenario": "Membuat janji pertemuan",
+    "phrase": "Let us meet in front of the main library at three o clock.",
+    "phonetic": "/let ʌs miːt ɪn frʌnt əv ðə meɪn ˈlaɪbrəri/",
+    "meaningId": "Mari bertemu di depan perpustakaan utama pada pukul tiga.",
+    "tip": "Lafalkan \"library\" dengan jelas: LAI-brer-ee (jangan menghilangkan huruf r)."
+  },
+  {
+    "id": "s-i1",
+    "level": "Intermediate",
+    "scenario": "Rapat kerja / diskusi tim",
+    "phrase": "From my perspective, we should prioritize quality before launching the new feature.",
+    "phonetic": "/frɒm maɪ pəˈspektɪv wiː ʃʊd praɪˈɒrɪtaɪz ˈkwɒləti/",
+    "meaningId": "Dari sudut pandang saya, kita sebaiknya memprioritaskan kualitas sebelum meluncurkan fitur baru.",
+    "tip": "Beri jeda singkat (micro-pause) setelah \"From my perspective,\" agar terdengar profesional."
+  },
+  {
+    "id": "s-i2",
+    "level": "Intermediate",
+    "scenario": "Wawancara kerja",
+    "phrase": "I adapt quickly to changing environments and enjoy collaborating with diverse teams.",
+    "phonetic": "/aɪ əˈdæpt ˈkwɪkli tə ˈtʃeɪndʒɪŋ ɪnˈvaɪrənmənts/",
+    "meaningId": "Saya cepat beradaptasi dengan lingkungan yang berubah dan senang bekerja sama dalam tim yang beragam.",
+    "tip": "Fokus pada penekanan suku kata: a-DAPT, en-VI-ron-ments, col-LAB-o-rat-ing."
+  },
+  {
+    "id": "s-i3",
+    "level": "Intermediate",
+    "scenario": "Menunda jadwal secara sopan",
+    "phrase": "Unfortunately, we need to postpone the workshop until next Wednesday morning.",
+    "phonetic": "/ʌnˈfɔːtʃənətli wiː niːd tə pəʊstˈpəʊn ðə ˈwɜːkʃɒp/",
+    "meaningId": "Sayangnya, kita perlu menunda lokakarya hingga Rabu pagi minggu depan.",
+    "tip": "Pada kata \"Wednesday\", huruf d tidak diucapkan: WENZ-day."
+  },
+  {
+    "id": "s-i4",
+    "level": "Intermediate",
+    "scenario": "Menyampaikan opini seimbang",
+    "phrase": "Although remote work saves commuting time, clear communication remains absolutely crucial.",
+    "phonetic": "/ɔːlˈðəʊ rɪˈməʊt wɜːk seɪvz kəˈmjuːtɪŋ taɪm/",
+    "meaningId": "Meskipun kerja jarak jauh menghemat waktu perjalanan, komunikasi yang jelas tetap sangat penting.",
+    "tip": "Angkat sedikit intonasi pada akhir klausa pertama (\"time\"), lalu turunkan di \"crucial\"."
+  },
+  {
+    "id": "s-i5",
+    "level": "Intermediate",
+    "scenario": "Menjelaskan manfaat belajar",
+    "phrase": "Practicing aloud for fifteen minutes daily makes a significant difference in fluency.",
+    "phonetic": "/ˈpræktɪsɪŋ əˈlaʊd fɔː ˌfɪfˈtiːn ˈmɪnɪts ˈdeɪli/",
+    "meaningId": "Berlatih bersuara selama lima belas menit setiap hari memberi perbedaan besar pada kefasihan.",
+    "tip": "Tekan akhir suku kata \"-teen\" pada \"fifteen\" agar tidak tertukar dengan \"fifty\"."
+  },
+  {
+    "id": "s-i6",
+    "level": "Intermediate",
+    "scenario": "Meminta klarifikasi",
+    "phrase": "Could you clarify what you meant by the updated project timeline?",
+    "phonetic": "/kʊd juː ˈklærɪfaɪ wɒt juː ment/",
+    "meaningId": "Bisakah Anda memperjelas maksud Anda mengenai jadwal proyek yang diperbarui?",
+    "tip": "Hubungkan suara \"what you\" menjadi terdengar halus seperti /wɒtʃuː/ saat bicara cepat."
+  },
+  {
+    "id": "s-t1",
+    "level": "TOEFL Prep",
+    "scenario": "TOEFL Independent Speaking",
+    "phrase": "While digital textbooks are remarkably convenient, printed books often encourage deeper concentration.",
+    "phonetic": "/waɪl ˈdɪdʒɪtl ˈtekstbʊks ɑː rɪˈmɑːkəbli kənˈviːniənt/",
+    "meaningId": "Sementara buku teks digital sangat praktis, buku cetak sering kali mendorong konsentrasi yang lebih dalam.",
+    "tip": "Gunakan nada kontras yang jelas antara kata \"digital\" dan \"printed\"."
+  },
+  {
+    "id": "s-t2",
+    "level": "TOEFL Prep",
+    "scenario": "TOEFL Academic Summary",
+    "phrase": "According to the lecture, urban forests help mitigate the severe effects of rising temperatures.",
+    "phonetic": "/əˈkɔːdɪŋ tə ðə ˈlektʃə ˈɜːbən ˈfɒrɪsts help ˈmɪtɪɡeɪt/",
+    "meaningId": "Menurut kuliah tersebut, hutan kota membantu mengurangi dampak berat dari kenaikan suhu.",
+    "tip": "Ucapkan \"mitigate\" dengan jelas: MI-ti-gate (tekanan di suku kata pertama)."
+  },
+  {
+    "id": "s-t3",
+    "level": "TOEFL Prep",
+    "scenario": "Menyajikan bukti ilmiah",
+    "phrase": "Recent empirical findings corroborate the hypothesis that adequate sleep strengthens memory retention.",
+    "phonetic": "/ˈriːsnt ɪmˈpɪrɪkl ˈfaɪndɪŋz kəˈrɒbəreɪt ðə haɪˈpɒθəsɪs/",
+    "meaningId": "Temuan empiris terbaru menguatkan hipotesis bahwa tidur cukup memperkuat daya ingat.",
+    "tip": "Latih kata panjang satu per satu: em-PIR-i-cal, cor-ROB-o-rate, hy-POTH-e-sis."
+  },
+  {
+    "id": "s-t4",
+    "level": "TOEFL Prep",
+    "scenario": "Menjelaskan perubahan ekonomi",
+    "phrase": "Because global supply chains remain fragile, commodity prices continue to fluctuate unexpectedly.",
+    "phonetic": "/bɪˈkɒz ˈɡləʊbl səˈplaɪ tʃeɪnz rɪˈmeɪn ˈfrædʒaɪl/",
+    "meaningId": "Karena rantai pasok global masih rentan, harga komoditas terus berfluktuasi tak terduga.",
+    "tip": "Jaga tempo bicara stabil dan beri tekanan pada kata sifat \"fragile\" dan \"unexpectedly\"."
+  },
+  {
+    "id": "s-t5",
+    "level": "TOEFL Prep",
+    "scenario": "Kesimpulan esai lisan",
+    "phrase": "Ultimately, technological innovation serves as a powerful catalyst for equitable educational opportunities.",
+    "phonetic": "/ˈʌltɪmətli ˌteknəˈlɒdʒɪkl ˌɪnəˈveɪʃn sɜːvz æz ə ˈkætəlɪst/",
+    "meaningId": "Pada akhirnya, inovasi teknologi menjadi katalis kuat bagi peluang pendidikan yang merata.",
+    "tip": "Beri jeda tegas setelah kata transisi \"Ultimately,\" untuk menandakan kalimat kesimpulan."
+  },
+  {
+    "id": "s-t6",
+    "level": "TOEFL Prep",
+    "scenario": "Argumen lingkungan",
+    "phrase": "Protecting coastal wetlands is essential for building resilient communities against extreme weather.",
+    "phonetic": "/prəˈtektɪŋ ˈkəʊstl ˈwetləndz ɪz ɪˈsenʃl fɔː ˈbɪldɪŋ rɪˈzɪljənt/",
+    "meaningId": "Melindungi lahan basah pesisir sangat penting untuk membangun masyarakat tangguh terhadap cuaca ekstrem.",
+    "tip": "Pada kata \"coastal\", huruf t diucapkan ringan atau menyatu menuju /l/ secara halus."
+  },
+  {
+    "id": "s-x1",
+    "level": "Intermediate",
+    "scenario": "Berbagi strategi belajar",
+    "phrase": "Consistent daily practice is far more effective than studying only before exams.",
+    "phonetic": "/kənˈsɪstənt ˈdeɪli ˈpræktɪs ɪz fɑː mɔːr ɪˈfektɪv/",
+    "meaningId": "Latihan harian yang konsisten jauh lebih efektif daripada belajar hanya menjelang ujian.",
+    "tip": "Tekan kata \"far more\" untuk menegaskan perbandingan.",
+    "isBonus": true
+  }
+]

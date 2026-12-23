@@ -1,0 +1,244 @@
+[
+  {
+    "id": "r-b1",
+    "level": "Basic",
+    "type": "Grammar",
+    "passage": "",
+    "question": "She _____ to the library every Saturday morning to borrow new books.",
+    "options": [
+      "go",
+      "goes",
+      "going",
+      "gone"
+    ],
+    "answer": 1,
+    "explanation": "Subjek tunggal orang ketiga (\"She\") pada Simple Present Tense (penanda: \"every Saturday\") memerlukan kata kerja berakhiran -s/-es, yaitu \"goes\"."
+  },
+  {
+    "id": "r-b2",
+    "level": "Basic",
+    "type": "Grammar",
+    "passage": "",
+    "question": "Yesterday, we _____ a very interesting movie at the campus theater.",
+    "options": [
+      "watch",
+      "watches",
+      "watched",
+      "watching"
+    ],
+    "answer": 2,
+    "explanation": "Penanda waktu lampau \"Yesterday\" mengharuskan kata kerja bentuk kedua (Simple Past Tense): \"watched\"."
+  },
+  {
+    "id": "r-b3",
+    "level": "Basic",
+    "type": "Grammar",
+    "passage": "",
+    "question": "There are not _____ chairs left in the meeting room.",
+    "options": [
+      "much",
+      "many",
+      "little",
+      "a"
+    ],
+    "answer": 1,
+    "explanation": "\"Chairs\" adalah kata benda jamak yang dapat dihitung (countable plural noun), sehingga quantifier yang tepat adalah \"many\"."
+  },
+  {
+    "id": "r-b5",
+    "level": "Basic",
+    "type": "Grammar",
+    "passage": "",
+    "question": "My sister is _____ than me at playing badminton.",
+    "options": [
+      "good",
+      "well",
+      "better",
+      "best"
+    ],
+    "answer": 2,
+    "explanation": "Kata \"than\" menandakan perbandingan (comparative degree). Bentuk komparatif tidak beraturan dari \"good\" adalah \"better\"."
+  },
+  {
+    "id": "r-b6",
+    "level": "Basic",
+    "type": "Grammar",
+    "passage": "",
+    "question": "We have lived in Yogyakarta _____ 2021.",
+    "options": [
+      "for",
+      "since",
+      "during",
+      "from"
+    ],
+    "answer": 1,
+    "explanation": "Dalam Present Perfect Tense, \"since\" dipakai sebelum titik waktu dimulainya sesuatu (2021), sedangkan \"for\" dipakai untuk durasi waktu."
+  },
+  {
+    "id": "r-i1",
+    "level": "Intermediate",
+    "type": "Grammar",
+    "passage": "",
+    "question": "If I _____ enough time tomorrow, I would definitely help you review the presentation.",
+    "options": [
+      "have",
+      "had",
+      "will have",
+      "having"
+    ],
+    "answer": 1,
+    "explanation": "Penggunaan \"would help\" pada klausa utama menandakan Second Conditional (pengandaian tidak nyata saat ini/mendatang), sehingga if-clause memakai Past Simple: \"had\"."
+  },
+  {
+    "id": "r-i2",
+    "level": "Intermediate",
+    "type": "Structure",
+    "passage": "",
+    "question": "By the time the train arrived at the station, most passengers _____ their luggage.",
+    "options": [
+      "pack",
+      "have packed",
+      "had packed",
+      "are packing"
+    ],
+    "answer": 2,
+    "explanation": "Dua kejadian lampau berurutan: aksi yang terjadi lebih dulu (\"menyiapkan koper\") menggunakan Past Perfect Tense (\"had packed\")."
+  },
+  {
+    "id": "r-i3",
+    "level": "Intermediate",
+    "type": "Grammar",
+    "passage": "",
+    "question": "The manager asked the team to avoid _____ the confidential report outside the office.",
+    "options": [
+      "share",
+      "to share",
+      "sharing",
+      "shared"
+    ],
+    "answer": 2,
+    "explanation": "Kata kerja \"avoid\" selalu diikuti oleh gerund (Verb-ing), sehingga bentuk yang tepat adalah \"sharing\"."
+  },
+  {
+    "id": "r-i5",
+    "level": "Intermediate",
+    "type": "Structure",
+    "passage": "",
+    "question": "Neither the supervisor nor the interns _____ aware of the updated security policy.",
+    "options": [
+      "is",
+      "are",
+      "was",
+      "has been"
+    ],
+    "answer": 1,
+    "explanation": "Pada pola \"neither... nor...\", kata kerja menyesuaikan subjek yang paling dekat. Karena \"interns\" jamak, kata kerjanya harus jamak: \"are\"."
+  },
+  {
+    "id": "r-i6",
+    "level": "Intermediate",
+    "type": "Grammar",
+    "passage": "",
+    "question": "Despite _____ exhausted after the long flight, Nadia immediately joined the opening ceremony.",
+    "options": [
+      "she was",
+      "of being",
+      "feeling",
+      "to feel"
+    ],
+    "answer": 2,
+    "explanation": "\"Despite\" adalah preposisi yang diikuti noun atau gerund (Verb-ing). Pilihan yang benar dan tanpa kata \"of\" adalah \"feeling\"."
+  },
+  {
+    "id": "r-t1",
+    "level": "TOEFL Prep",
+    "type": "Structure",
+    "passage": "",
+    "question": "Seldom _____ such a comprehensive empirical study published without extensive peer review.",
+    "options": [
+      "is",
+      "are",
+      "it is",
+      "being"
+    ],
+    "answer": 0,
+    "explanation": "Keterangan negatif \"Seldom\" di awal kalimat memicu inversi (auxiliary sebelum subjek). Karena subjek \"such a comprehensive empirical study\" tunggal, digunakan \"is\"."
+  },
+  {
+    "id": "r-t2",
+    "level": "TOEFL Prep",
+    "type": "Structure",
+    "passage": "",
+    "question": "The coral reef ecosystem, _____ serves as a nursery for countless marine species, is highly sensitive to rising ocean temperatures.",
+    "options": [
+      "what",
+      "which",
+      "where",
+      "whose"
+    ],
+    "answer": 1,
+    "explanation": "Klausa non-restrictive (diapit koma) yang menerangkan benda (\"ecosystem\") memerlukan relative pronoun \"which\", bukan \"what\" atau \"that\"."
+  },
+  {
+    "id": "r-t3",
+    "level": "TOEFL Prep",
+    "type": "Structure",
+    "passage": "",
+    "question": "Effective academic writing requires clarity, logical organization, and _____.",
+    "options": [
+      "citing sources accurately",
+      "accurate citation of sources",
+      "to cite sources accurately",
+      "that sources are cited"
+    ],
+    "answer": 1,
+    "explanation": "Prinsip Parallel Structure: \"clarity\" (noun), \"logical organization\" (noun phrase), maka elemen ketiga juga harus noun phrase: \"accurate citation of sources\"."
+  },
+  {
+    "id": "r-t5",
+    "level": "TOEFL Prep",
+    "type": "Structure",
+    "passage": "",
+    "question": "Had the committee reviewed the budget earlier, the costly delay _____ avoided.",
+    "options": [
+      "would be",
+      "will be",
+      "would have been",
+      "had been"
+    ],
+    "answer": 2,
+    "explanation": "Inversi Third Conditional (\"Had + S + V3\") menyatakan pengandaian masa lalu. Klausa utama harus menggunakan \"would have + V3\", dan karena pasif menjadi \"would have been avoided\"."
+  },
+  {
+    "id": "r-x1",
+    "level": "Intermediate",
+    "type": "Grammar",
+    "passage": "",
+    "question": "The workshop _____ by over two hundred university students yesterday.",
+    "options": [
+      "attended",
+      "was attended",
+      "has attended",
+      "is attending"
+    ],
+    "answer": 1,
+    "explanation": "Kalimat pasif bentuk lampau (\"by over two hundred students\" + \"yesterday\") memerlukan pola was/were + V3: \"was attended\".",
+    "isBonus": true
+  },
+  {
+    "id": "r-x2",
+    "level": "TOEFL Prep",
+    "type": "Structure",
+    "passage": "",
+    "question": "Not only _____ the experiment fail to confirm the theory, but it also revealed an unexpected anomaly.",
+    "options": [
+      "did",
+      "has",
+      "was",
+      "does"
+    ],
+    "answer": 0,
+    "explanation": "\"Not only\" di awal kalimat memicu inversi. Karena klausa kedua menggunakan Past Simple (\"revealed\"), klausa pertama memakai auxiliary \"did\".",
+    "isBonus": true
+  }
+]
