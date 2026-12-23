@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="LinguaFlow — Platform belajar Bahasa Inggris & TOEFL Prep interaktif dengan kosakata, reading, listening, speaking, writing, dan AI Gemini." />
+  <meta name="theme-color" content="#3b5bdb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="LinguaFlow" />
+  <title>LinguaFlow — Belajar Bahasa Inggris & TOEFL Prep</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ===== DESKTOP SIDEBAR ===== -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">LF</div>
+        <div class="brand-text">
+          <span class="brand-name">LinguaFlow</span>
+          <span class="brand-sub">English &amp; TOEFL Studio</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="side-nav">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-item" data-view="vocabulary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Kosakata</span>
+          <span class="nav-pill" id="nav-count-vocab">24</span>
+        </button>
+        <button class="nav-item" data-view="reading" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+          <span>Reading &amp; Quiz</span>
+          <span class="nav-pill" id="nav-count-reading">20</span>
+        </button>
+        <button class="nav-item" data-view="listening" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <span>Listening</span>
+          <span class="nav-pill" id="nav-count-listening">18</span>
+        </button>
+        <button class="nav-item" data-view="speaking" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span>Speaking</span>
+          <span class="nav-pill" id="nav-count-speaking">18</span>
+        </button>
+        <button class="nav-item" data-view="writing" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Writing</span>
+          <span class="nav-pill" id="nav-count-writing">18</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="xp-mini-card">
+          <div class="xp-mini-top">
+            <span class="xp-level-badge" id="sidebar-level">Lv. 1</span>
+            <span class="xp-total" id="sidebar-xp">0 XP</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebar-xp-bar" style="width: 0%;"></div>
+          </div>
+          <div class="xp-mini-sub" id="sidebar-rank">Pemula Semangat</div>
+        </div>
+        <button class="btn-install hidden" id="btn-pwa-install" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Pasang Aplikasi</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN AREA ===== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand" aria-hidden="true">LF</div>
+          <div>
+            <h1 class="page-title" id="page-title">Beranda</h1>
+            <p class="page-subtitle" id="page-subtitle">Ringkasan belajar &amp; progres harianmu</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="chip-btn" id="btn-open-timer" type="button" title="Timer Fokus Belajar">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span id="topbar-timer-label">Timer</span>
+          </button>
+
+          <button class="icon-btn" id="btn-theme-toggle" type="button" title="Ubah Tema Terang / Gelap" aria-label="Ubah tema">
+            <svg class="icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-sm icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button class="icon-btn has-dot-wrap" id="btn-open-settings" type="button" title="Pengaturan &amp; API Key Gemini" aria-label="Pengaturan">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="status-dot" id="api-status-dot" title="Status Gemini API Key"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="app-content" tabindex="-1">
+        <!-- Dynamic view rendered by js/app.js -->
+      </main>
+    </div>
+
+    <!-- ===== MOBILE BOTTOM NAV ===== -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi seluler">
+      <button class="bnav-item active" data-view="dashboard" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button class="bnav-item" data-view="vocabulary" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Kata</span>
+      </button>
+      <button class="bnav-item" data-view="reading" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/></svg>
+        <span>Quiz</span>
+      </button>
+      <button class="bnav-item" data-view="listening" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>Listen</span>
+      </button>
+      <button class="bnav-item" data-view="speaking" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        <span>Speak</span>
+      </button>
+      <button class="bnav-item" data-view="writing" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Write</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== AI GENERATOR MODAL ===== -->
+  <div class="modal-backdrop hidden" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="ai-modal-title">Generate Soal Baru via AI</h2>
+          <p class="modal-desc">Tambahkan latihan tak terbatas menggunakan Gemini API atau paket bonus offline.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close="ai-modal" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-box alert-warning hidden" id="ai-no-key-notice">
+          <div>
+            <strong>API Key Gemini belum diisi.</strong> Kamu tetap bisa memakai semua soal bawaan atau menambahkan <em>Paket Bonus Offline</em>. Untuk soal tanpa batas, masukkan API Key di Pengaturan.
+            <div class="alert-actions">
+              <button class="btn btn-sm btn-secondary" id="btn-ai-open-settings" type="button">Buka Pengaturan</button>
+              <button class="btn btn-sm btn-primary" id="btn-ai-add-bonus" type="button">Tambahkan Bonus Offline</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="ai-generate-form" class="form-stack">
+          <div class="form-grid-2">
+            <label class="field">
+              <span>Modul</span>
+              <select id="ai-module-select">
+                <option value="vocabulary">Kosakata (Vocabulary)</option>
+                <option value="reading">Reading &amp; Grammar</option>
+                <option value="listening">Listening</option>
+                <option value="speaking">Speaking</option>
+                <option value="writing">Writing</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Level</span>
+              <select id="ai-level-select">
+                <option value="Basic">Basic (A1–A2)</option>
+                <option value="Intermediate" selected>Intermediate (B1–B2)</option>
+                <option value="TOEFL Prep">TOEFL Prep (C1)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span>Jumlah Item</span>
+              <select id="ai-count-select">
+                <option value="3">3 item</option>
+                <option value="5" selected>5 item</option>
+                <option value="8">8 item</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Topik (Opsional)</span>
+              <input type="text" id="ai-topic-input" placeholder="Misal: Wawancara kerja, Sains, Travel" maxlength="80" />
+            </label>
+          </div>
+
+          <div class="alert-box alert-error hidden" id="ai-error-box"></div>
+
+          <div class="modal-footer-inline">
+            <button class="btn btn-ghost" data-close="ai-modal" type="button">Batal</button>
+            <button class="btn btn-primary" id="btn-ai-submit" type="submit">
+              <span class="btn-spinner hidden" id="ai-spinner"></span>
+              <span id="ai-submit-label">Buat Soal Sekarang</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS MODAL ===== -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="settings-modal-title">Pengaturan Aplikasi</h2>
+          <p class="modal-desc">Semua data disimpan lokal di browser perangkat ini.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close="settings-modal" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <section class="settings-section">
+          <h3 class="section-label">Integrasi Gemini AI</h3>
+          <label class="field">
+            <span>Gemini API Key</span>
+            <div class="input-group">
+              <input type="password" id="set-api-key" placeholder="Masukkan AIza... (kosongkan jika mode offline)" autocomplete="off" />
+              <button class="btn btn-secondary btn-sm" id="btn-toggle-key" type="button">Lihat</button>
+            </div>
+            <small class="field-hint">Dapatkan API key gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. Kunci hanya disimpan di browser ini.</small>
+          </label>
+          <div class="form-grid-2">
+            <label class="field">
+              <span>Model Gemini</span>
+              <select id="set-model"></select>
+            </label>
+            <label class="field">
+              <span>Level Default</span>
+              <select id="set-default-level">
+                <option value="all">Semua Level</option>
+                <option value="Basic">Basic (A1–A2)</option>
+                <option value="Intermediate">Intermediate (B1–B2)</option>
+                <option value="TOEFL Prep">TOEFL Prep (C1)</option>
+              </select>
+            </label>
+          </div>
+          <div class="inline-actions">
+            <button class="btn btn-secondary btn-sm" id="btn-test-api" type="button">Tes Koneksi API</button>
+            <span class="muted-text" id="api-test-result"></span>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3 class="section-label">Suara &amp; Audio</h3>
+          <div class="form-grid-2">
+            <label class="field">
+              <span>Pilihan Suara (TTS)</span>
+              <select id="set-voice"></select>
+            </label>
+            <label class="field">
+              <span>Kecepatan Bicara: <strong id="set-rate-label">0.95x</strong></span>
+              <input type="range" id="set-rate" min="0.6" max="1.3" step="0.05" value="0.95" />
+            </label>
+          </div>
+          <div class="toggle-row">
+            <span>Efek suara (benar, salah, timer selesai)</span>
+            <label class="switch">
+              <input type="checkbox" id="set-sfx" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="compat-badges" id="compat-badges"></div>
+        </section>
+
+        <section class="settings-section">
+          <h3 class="section-label">Cadangan &amp; Data Lokal</h3>
+          <div class="inline-actions wrap">
+            <button class="btn btn-secondary btn-sm" id="btn-export-data" type="button">Ekspor JSON</button>
+            <label class="btn btn-secondary btn-sm file-btn">
+              Impor JSON
+              <input type="file" id="input-import-data" accept="application/json" hidden />
+            </label>
+            <button class="btn btn-danger-outline btn-sm" id="btn-reset-data" type="button">Reset Progres</button>
+          </div>
+        </section>
+
+        <div class="modal-footer-inline">
+          <button class="btn btn-ghost" data-close="settings-modal" type="button">Tutup</button>
+          <button class="btn btn-primary" id="btn-save-settings" type="button">Simpan Pengaturan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOCUS TIMER MODAL ===== -->
+  <div class="modal-backdrop hidden" id="timer-modal" role="dialog" aria-modal="true" aria-labelledby="timer-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="timer-modal-title">Timer Fokus Belajar</h2>
+          <p class="modal-desc">Atur sesi belajar tanpa distraksi.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close="timer-modal" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body timer-body">
+        <div class="timer-display" id="timer-display">15:00</div>
+        <div class="timer-presets">
+          <button class="pill-choice" data-preset="5" type="button">5 mnt</button>
+          <button class="pill-choice active" data-preset="15" type="button">15 mnt</button>
+          <button class="pill-choice" data-preset="25" type="button">25 mnt</button>
+          <button class="pill-choice" data-preset="45" type="button">45 mnt</button>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="btn-timer-start" type="button">Mulai</button>
+          <button class="btn btn-secondary" id="btn-timer-reset" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WORD POPUP DICTIONARY ===== -->
+  <div class="modal-backdrop hidden" id="word-popup" role="dialog" aria-modal="true" aria-labelledby="wp-word">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <div class="wp-title-row">
+            <h2 class="modal-title" id="wp-word">Word</h2>
+            <span class="badge badge-neutral" id="wp-pos">noun</span>
+          </div>
+          <p class="wp-phonetic" id="wp-phonetic">/wɜːd/</p>
+        </div>
+        <button class="icon-btn modal-close" data-close="word-popup" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <div class="wp-meaning-box">
+          <span class="wp-label">Arti Bahasa Indonesia</span>
+          <p class="wp-meaning" id="wp-meaning">-</p>
+        </div>
+        <div id="wp-example-wrap" class="hidden">
+          <span class="wp-label">Contoh Kalimat</span>
+          <p class="wp-example" id="wp-example"></p>
+          <p class="wp-example-id" id="wp-example-id"></p>
+        </div>
+        <div class="inline-actions wrap">
+          <button class="btn btn-secondary btn-sm" id="btn-wp-listen" type="button">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>Dengarkan</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btn-wp-ai" type="button">Cari via AI</button>
+          <button class="btn btn-primary btn-sm" id="btn-wp-save" type="button">Simpan Kata</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRM MODAL ===== -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirm-title">Konfirmasi</h2>
+        <button class="icon-btn modal-close" data-close="confirm-modal" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p id="confirm-message" class="muted-text"></p>
+        <div class="modal-footer-inline">
+          <button class="btn btn-ghost" data-close="confirm-modal" type="button">Batal</button>
+          <button class="btn btn-danger" id="btn-confirm-ok" type="button">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST NOTIFICATIONS ===== -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/speech.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

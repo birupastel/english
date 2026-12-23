@@ -1,0 +1,33 @@
+{
+  "name": "LinguaFlow — Belajar Bahasa Inggris & TOEFL Prep",
+  "short_name": "LinguaFlow",
+  "description": "Aplikasi web PWA interaktif untuk belajar Bahasa Inggris dari level Basic, Intermediate, hingga TOEFL Prep lengkap dengan AI Gemini generator, audio pengucapan, dan latihan speaking.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f9fc",
+  "theme_color": "#3b5bdb",
+  "lang": "id",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
