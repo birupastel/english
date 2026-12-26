@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LinguaFlow" />
-  <title>LinguaFlow — Belajar Bahasa Inggris & TOEFL Prep</title>
+  <title>LinguaFlow — Program TOEFL ITP + iBT Misi Harian</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -32,7 +32,12 @@
       <nav class="side-nav" id="side-nav">
         <button class="nav-item active" data-view="dashboard" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
-          <span>Beranda</span>
+          <span>Misi Hari Ini</span>
+        </button>
+        <button class="nav-item" data-view="learn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>Learn (Konsep)</span>
+          <span class="nav-pill" id="nav-count-learn">90</span>
         </button>
         <button class="nav-item" data-view="vocabulary" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -117,7 +122,11 @@
     <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi seluler">
       <button class="bnav-item active" data-view="dashboard" type="button">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
-        <span>Beranda</span>
+        <span>Misi</span>
+      </button>
+      <button class="bnav-item" data-view="learn" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Learn</span>
       </button>
       <button class="bnav-item" data-view="vocabulary" type="button">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -147,8 +156,8 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="ai-modal-title">Generate Soal Baru via AI</h2>
-          <p class="modal-desc">Tambahkan latihan tak terbatas menggunakan Gemini API atau paket bonus offline.</p>
+          <h2 class="modal-title" id="ai-modal-title">Generate Soal Benchmark ETS via AI</h2>
+          <p class="modal-desc">Tambahkan soal baru setara TOEFL ITP + iBT resmi (ETS) lengkap dengan pengecoh mirip &amp; jebakan Written Expression.</p>
         </div>
         <button class="icon-btn modal-close" data-close="ai-modal" type="button" aria-label="Tutup">&times;</button>
       </div>
@@ -179,8 +188,8 @@
               <span>Level</span>
               <select id="ai-level-select">
                 <option value="Basic">Basic (A1–A2)</option>
-                <option value="Intermediate" selected>Intermediate (B1–B2)</option>
-                <option value="TOEFL Prep">TOEFL Prep (C1)</option>
+                <option value="Intermediate">Intermediate (B1–B2)</option>
+                <option value="TOEFL Prep" selected>TOEFL Prep (ETS ITP + iBT)</option>
               </select>
             </label>
           </div>
@@ -192,11 +201,12 @@
                 <option value="3">3 item</option>
                 <option value="5" selected>5 item</option>
                 <option value="8">8 item</option>
+                <option value="10">10 item</option>
               </select>
             </label>
             <label class="field">
               <span>Topik (Opsional)</span>
-              <input type="text" id="ai-topic-input" placeholder="Misal: Wawancara kerja, Sains, Travel" maxlength="80" />
+              <input type="text" id="ai-topic-input" placeholder="Misal: Written Expression, Geologi, LPDP" maxlength="80" />
             </label>
           </div>
 

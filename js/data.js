@@ -8,6 +8,7 @@
    - ./data/speaking.json
    - ./data/writing.json
    - ./data/dictionary.json
+   - ./data/learn.json
    js/app.js memuat file JSON tersebut menggunakan fetch() dan menggabungkannya
    dengan data tambahan pengguna di localStorage.
    ========================================================================== */
@@ -23,8 +24,10 @@
       listening: './data/listening.json',
       speaking: './data/speaking.json',
       writing: './data/writing.json',
-      dictionary: './data/dictionary.json'
+      dictionary: './data/dictionary.json',
+      learn: './data/learn.json'
     },
+    learn: [],
     vocabulary: [],
     reading: [],
     structure: [],

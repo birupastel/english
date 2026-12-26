@@ -322,5 +322,107 @@
     "explanation": "Speaker B menyarankan \"graded readers\" karena kosakatanya terkontrol dan alurnya natural.",
     "tip": "Dengarkan kata kunci setelah kata kerja saran \"Try...\".",
     "isBonus": true
+  },
+  {
+    "id": "l-pA1",
+    "level": "TOEFL Prep",
+    "title": "Lab Report Deadline",
+    "category": "Short Conversation (Part A)",
+    "transcript": "Speaker A: Are you still planning to rewrite the entire statistical section tonight? Speaker B: Actually, I decided to cut my losses and focus on polishing the discussion before the eight o'clock deadline.",
+    "question": "What does Speaker B mean?",
+    "options": [
+      "She will drop the course before the deadline",
+      "She stopped trying to fix the whole section to focus on what can still be improved",
+      "She accidentally deleted her statistical calculations",
+      "She plans to ask the professor to waive the statistics requirement"
+    ],
+    "answer": 1,
+    "explanation": "Idiom natural 'cut my losses' berarti berhenti menghabiskan waktu pada sesuatu yang kurang menguntungkan dan mengalihkan fokus ke bagian yang masih bisa dimaksimalkan. Opsi A/C/D adalah pengecoh bunyi/makna mirip ('drop', 'losses/deleted').",
+    "tip": "Pada Listening Part A ITP, fokus pada makna idiomatis pembicara kedua—hindari opsi yang hanya mengulang kata persis."
+  },
+  {
+    "id": "l-pA2",
+    "level": "TOEFL Prep",
+    "title": "Conference Keynote Tickets",
+    "category": "Short Conversation (Part A)",
+    "transcript": "Speaker A: I heard the keynote lecture by Dr. Vance is completely sold out. Speaker B: Tell me about it! I waited in the registration queue for nearly an hour only to walk away empty-handed.",
+    "question": "What does Speaker B imply?",
+    "options": [
+      "He wants Speaker A to summarize Dr. Vance's lecture for him",
+      "He shares Speaker A's frustration and also failed to obtain a ticket",
+      "He was able to register online instead of standing in line",
+      "He expects additional seats to open within an hour"
+    ],
+    "answer": 1,
+    "explanation": "Ekspresi 'Tell me about it!' menunjukkan rasa setuju yang kuat atas keluhan atau kekecewaan yang sama. Ditambah frasa 'walk away empty-handed' (= pulang tanpa hasil/tanpa tiket).",
+    "tip": "'Tell me about it!' bukan permintaan penjelasan literal, melainkan ungkapan 'Aku tahu betul rasanya!'."
+  },
+  {
+    "id": "l-pA3",
+    "level": "TOEFL Prep",
+    "title": "Submitting the Grant Proposal",
+    "category": "Short Conversation (Part A)",
+    "transcript": "Speaker A: Shouldn't we double-check the budget appendix before emailing the dean? Speaker B: That would've been wise—had I not already hit send five minutes ago.",
+    "question": "What can be inferred about the grant proposal?",
+    "options": [
+      "The dean rejected the budget appendix five minutes ago",
+      "It has already been sent without a second budget review",
+      "Speaker B agrees to delay sending it until tomorrow morning",
+      "Speaker A accidentally submitted an outdated version"
+    ],
+    "answer": 1,
+    "explanation": "Kalimat 'That would've been wise—had I not already hit send' menunjukkan pengandaian yang terlambat: proposal sudah terlanjur dikirim lima menit lalu tanpa pengecekan ulang.",
+    "tip": "Waspadai conditional/inversion lampau pada pembicara kedua ('would've been / had I not') yang menyiratkan kejadian sebaliknya sudah terjadi."
+  },
+  {
+    "id": "l-ibt1",
+    "level": "TOEFL Prep",
+    "title": "Glacial Isostatic Adjustment",
+    "category": "Academic Talk (iBT)",
+    "transcript": "Speaker A: Now, you might assume sea levels drop uniformly whenever glaciers melt—wait a second, actually it's the reverse near former ice sheets! Take Scandinavia. Thousands of years ago, massive glaciers pressed Earth's crust downward like a heavy thumb on a mattress. Once the ice vanished, the land began rebounding slowly upward. Interestingly enough, that post-glacial rebound still outpaces global ocean rise along parts of Sweden's coast, causing local sea levels to appear to fall.",
+    "question": "Why does the professor compare Earth's crust to a mattress?",
+    "options": [
+      "To explain why coastal rock formations erode faster during winter storms",
+      "To illustrate how the crust rebounds after intense glacial weight is removed",
+      "To prove that Scandinavia's coastline sank permanently below sea level",
+      "To argue that global sea-level measurements are unreliable near glaciers"
+    ],
+    "answer": 1,
+    "explanation": "Analogi 'heavy thumb on a mattress' menggambarkan bagaimana kerak bumi tertekan oleh berat gletser lalu perlahan memantul naik (rebounding) setelah es mencair.",
+    "tip": "Pada Academic Talk iBT, analogi dosen selalu diujikan lewat pertanyaan Function ('Why does the professor mention...')."
+  },
+  {
+    "id": "l-ibt2",
+    "level": "TOEFL Prep",
+    "title": "Mycorrhizal Networks in Forests",
+    "category": "Academic Talk (iBT)",
+    "transcript": "Speaker A: Keep in mind that trees aren't merely competing silently for sunlight. Beneath the forest floor, thread-like fungi form vast symbiotic networks linking tree roots together. Through these conduits, older canopy trees with abundant light can shuttle excess carbon to shaded saplings—though, to be fair, recent field studies caution against calling this pure altruism, since fungi also charge a metabolic fee in sugars and steer resources toward hosts offering the highest return.",
+    "question": "What is the professor's attitude toward describing forest fungal networks as \"pure altruism\"?",
+    "options": [
+      "Fully supportive based on long-standing botanical consensus",
+      "Cautiously skeptical because reciprocal self-interest also plays a role",
+      "Completely dismissive because fungi never transfer carbon between trees",
+      "Indifferent because forest ecology no longer studies root symbiosis"
+    ],
+    "answer": 1,
+    "explanation": "Penanda wacana 'though, to be fair, recent field studies caution against calling this pure altruism' menunjukkan sikap skeptis hati-hati (cautiously skeptical) karena jamur juga mengambil keuntungan metabolik.",
+    "tip": "Perhatikan nada bicara dan kata pembatas seperti 'though, to be fair', 'caution against', dan 'however' untuk soal Attitude."
+  },
+  {
+    "id": "l-ibt3",
+    "level": "TOEFL Prep",
+    "title": "Origins of Standardized Time Zones",
+    "category": "Academic Talk (iBT)",
+    "transcript": "Speaker A: Before the mid-nineteenth century, every town set its clocks to local solar noon—which worked fine when travel moved at the speed of a horse. What shattered that patchwork system wasn't astronomers, but railroads. Telegraph lines running beside the tracks made collisions painfully obvious whenever trains relied on dozens of conflicting town clocks. So in 1883, North American rail executives adopted four standardized zones, paving the way for global coordination a year later.",
+    "question": "According to the lecture, what primary problem prompted railroads to standardize time?",
+    "options": [
+      "Passenger complaints about inaccurate solar sundials in rural stations",
+      "Operational hazards caused by conflicting local clocks across rail routes",
+      "Government mandates requiring telegraph offices to operate overnight",
+      "Astronomers' refusal to share solar noon data with commercial firms"
+    ],
+    "answer": 1,
+    "explanation": "Dosen menjelaskan bahwa jalur telegraf membuat risiko tabrakan kereta terlihat jelas akibat 'dozens of conflicting town clocks', sehingga perusahaan kereta api menyeragamkan zona waktu.",
+    "tip": "Catat hubungan sebab-akibat (cause-and-effect): apa pemicu perubahan ('What shattered that... wasn't X, but Y')."
   }
 ]

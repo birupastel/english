@@ -322,5 +322,90 @@
     "starter": "Learning a second language as an adult brings valuable rewards...",
     "sampleAnswer": "Learning a second language as an adult brings valuable cognitive and social rewards. First, consistent study strengthens memory and helps learners adapt more smoothly to unfamiliar perspectives. Second, bilingual professionals enjoy broader career opportunities and richer cultural exchanges while traveling. Thus, language acquisition remains deeply rewarding at every stage of life.",
     "isBonus": true
+  },
+  {
+    "id": "w-pg1",
+    "level": "TOEFL Prep",
+    "type": "Paraphrase & Grammar",
+    "title": "Paraphrasing Cause & Effect (Academic)",
+    "prompt": "Parafrase kalimat ini menjadi 1–2 kalimat akademik TOEFL tanpa mengubah makna aslinya (perbaiki agar bebas pengulangan kata): \"Because cities are getting hotter and hotter, many governments are planting more trees in streets to make the temperature go down.\"",
+    "minWords": 15,
+    "maxWords": 65,
+    "keywords": [
+      "mitigate",
+      "urban",
+      "temperatures",
+      "expand"
+    ],
+    "starter": "To mitigate rising urban temperatures...",
+    "sampleAnswer": "To mitigate rising urban temperatures, numerous municipalities are actively expanding tree canopies along major corridors. This proactive greening strategy curbs excessive heat accumulation more sustainably than mechanical cooling alone."
+  },
+  {
+    "id": "w-pg2",
+    "level": "TOEFL Prep",
+    "type": "Paraphrase & Grammar",
+    "title": "Sentence Combining & Reduced Clause",
+    "prompt": "Gabungkan dua kalimat berikut menjadi SATU kalimat akademik padat menggunakan reduced clause atau appositive: \"The study was conducted over fifteen years. It revealed that early childhood nutrition strongly predicts long-term cognitive performance.\"",
+    "minWords": 14,
+    "maxWords": 55,
+    "keywords": [
+      "conducted",
+      "revealed",
+      "nutrition",
+      "cognitive"
+    ],
+    "starter": "Conducted over fifteen years, the study...",
+    "sampleAnswer": "Conducted over fifteen years, the study revealed that early childhood nutrition strongly predicts long-term cognitive performance."
+  },
+  {
+    "id": "w-pg3",
+    "level": "TOEFL Prep",
+    "type": "Paraphrase & Grammar",
+    "title": "Grammar Repair & Conciseness",
+    "prompt": "Perbaiki kesalahan parallelism & wordiness pada kalimat ini menjadi versi akademik yang ringkas dan tepat ETS: \"Not only the researcher analyzed the survey data, but also she was responsible for the presentation of the findings clearly.\"",
+    "minWords": 14,
+    "maxWords": 50,
+    "keywords": [
+      "not only",
+      "but also",
+      "analyzed",
+      "presented"
+    ],
+    "starter": "Not only did the researcher...",
+    "sampleAnswer": "Not only did the researcher analyze the survey data, but she also presented the findings with remarkable clarity."
+  },
+  {
+    "id": "w-int1",
+    "level": "TOEFL Prep",
+    "type": "Integrated Writing",
+    "title": "Integrated: Remote Work & Urban Productivity",
+    "prompt": "Ringkas bagaimana argumen Lecturer membantah klaim Reading passage.\n\n[Reading]: Telecommuting raises overall productivity by eliminating commuting stress and allowing employees to customize quiet workspaces.\n[Lecturer]: Longitudinal firm studies show spontaneous innovation declined 18% during remote mandates because informal hallway discussions disappeared, slowing mentorship for junior staff.",
+    "minWords": 90,
+    "maxWords": 230,
+    "keywords": [
+      "casts doubt",
+      "whereas",
+      "innovation",
+      "mentorship"
+    ],
+    "starter": "The lecturer casts doubt on the reading passage's optimistic view of telecommuting...",
+    "sampleAnswer": "The lecturer casts doubt on the reading passage's optimistic view of telecommuting by arguing that remote work carries hidden productivity costs. Whereas the reading emphasizes reduced commuting stress and quieter individual workspaces, the lecturer points to longitudinal studies indicating an eighteen-percent drop in spontaneous innovation during remote mandates. Specifically, the absence of informal hallway interactions disrupted knowledge sharing and slowed the mentorship of junior employees. Consequently, the lecture suggests that productivity gains from isolation may be offset by weaker long-term collaboration."
+  },
+  {
+    "id": "w-int2",
+    "level": "TOEFL Prep",
+    "type": "Integrated Writing",
+    "title": "Integrated: Bioplastics as an Eco-Solution",
+    "prompt": "Bandingkan poin Reading vs Lecture secara objektif (jangan masukkan opini pribadi).\n\n[Reading]: Plant-based bioplastics solve marine pollution because they rely on renewable crops and degrade faster than petroleum-based plastics.\n[Lecturer]: Most bioplastics only break down in high-temperature industrial composters unavailable in oceans. Moreover, scaling corn and sugarcane plantations accelerates deforestation and freshwater depletion.",
+    "minWords": 90,
+    "maxWords": 230,
+    "keywords": [
+      "contends",
+      "however",
+      "composting",
+      "deforestation"
+    ],
+    "starter": "Although the reading passage portrays plant-based bioplastics as a viable solution...",
+    "sampleAnswer": "Although the reading passage portrays plant-based bioplastics as a viable solution to marine pollution, the lecturer contends that they fail to deliver on these promises in practice. First, while the reading claims bioplastics degrade quickly, the lecturer clarifies that breakdown requires high-temperature industrial composting facilities that do not exist in marine environments. Second, whereas the author highlights renewable agricultural feedstocks, the speaker warns that expanding corn and sugarcane plantations drives deforestation and depletes freshwater reserves. Together, these points challenge the reading's assertion that bioplastics offer an unambiguously sustainable alternative."
   }
 ]

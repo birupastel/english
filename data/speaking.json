@@ -170,5 +170,59 @@
     "meaningId": "Latihan harian yang konsisten jauh lebih efektif daripada belajar hanya menjelang ujian.",
     "tip": "Tekan kata \"far more\" untuk menegaskan perbandingan.",
     "isBonus": true
+  },
+  {
+    "id": "s-lpdp1",
+    "level": "TOEFL Prep",
+    "scenario": "Wawancara Beasiswa LPDP",
+    "phrase": "I am pursuing this master's degree to bridge evidence-based policy research with sustainable rural infrastructure in Indonesia.",
+    "phonetic": "/aɪ æm pəˈsjuːɪŋ ðɪs ˈmɑːstəz dɪˈɡriː tə brɪdʒ ˈevɪdəns beɪst ˈpɒləsi rɪˈsɜːtʃ/",
+    "meaningId": "Saya menempuh studi magister ini untuk menjembatani riset kebijakan berbasis bukti dengan infrastruktur pedesaan berkelanjutan di Indonesia.",
+    "tip": "Jaga artikulasi mantap pada frasa kunci 'bridge evidence-based policy research' dan beri jeda mikro sebelum 'with sustainable'."
+  },
+  {
+    "id": "s-lpdp2",
+    "level": "TOEFL Prep",
+    "scenario": "Wawancara Beasiswa LPDP",
+    "phrase": "My proudest leadership moment came when I coordinated cross-functional teams to digitize public health records under tight deadlines.",
+    "phonetic": "/maɪ ˈpraʊdɪst ˈliːdəʃɪp ˈməʊmənt keɪm wen aɪ kəʊˈɔːdɪneɪtɪd krɒs ˈfʌŋkʃənl tiːmz/",
+    "meaningId": "Momen kepemimpinan paling membanggakan bagi saya adalah saat mengoordinasikan tim lintas fungsi untuk mendigitalisasi rekam medis publik di bawah tenggat ketat.",
+    "tip": "Gunakan struktur STAR (Situation, Task, Action, Result) saat memperluas jawaban ini pada wawancara LPDP."
+  },
+  {
+    "id": "s-lpdp3",
+    "level": "TOEFL Prep",
+    "scenario": "Wawancara Beasiswa LPDP",
+    "phrase": "Upon graduating, I plan to return to Indonesia and collaborate with local ministries to strengthen climate resilience programs.",
+    "phonetic": "/əˈpɒn ˈɡrædʒueɪtɪŋ aɪ plæn tə rɪˈtɜːn tuː ˌɪndəˈniːʒə ənd kəˈlæbəreɪt/",
+    "meaningId": "Setelah lulus, saya berencana kembali ke Indonesia dan berkolaborasi dengan kementerian terkait guna memperkuat program ketahanan iklim.",
+    "tip": "Intonasi tegas pada 'return to Indonesia' dan 'collaborate' mencerminkan komitmen kontribusi pascastudi yang diuji LPDP."
+  },
+  {
+    "id": "s-ibt1",
+    "level": "TOEFL Prep",
+    "scenario": "TOEFL iBT Speaking (Task 1)",
+    "phrase": "While studying independently fosters self-discipline, collaborative seminars expose students to diverse analytical frameworks they might otherwise overlook.",
+    "phonetic": "/waɪl ˈstʌdiɪŋ ˌɪndɪˈpendəntli ˈfɒstəz self ˈdɪsəplɪn kəˈlæbərətɪv ˈsemɪnɑːz/",
+    "meaningId": "Meskipun belajar mandiri menumbuhkan disiplin diri, seminar kolaboratif memaparkan mahasiswa pada kerangka analisis beragam yang mungkin terlewat.",
+    "tip": "Mulai dengan klausa konsesi 'While...' untuk terdengar akademik sejak detik pertama jawaban Independent Speaking."
+  },
+  {
+    "id": "s-ibt2",
+    "level": "TOEFL Prep",
+    "scenario": "TOEFL iBT Speaking (Task 3/4)",
+    "phrase": "The professor refutes the reading's assumption by highlighting a field experiment where subsidies unexpectedly discouraged local innovation.",
+    "phonetic": "/ðə prəˈfesə rɪˈfjuːts ðə ˈriːdɪŋz əˈsʌmpʃn baɪ ˈhaɪlaɪtɪŋ ə fiːld ɪkˈsperɪmənt/",
+    "meaningId": "Dosen membantah asumsi bacaan dengan menyoroti eksperimen lapangan di mana subsidi secara tak terduga justru menghambat inovasi lokal.",
+    "tip": "Kata kerja pelaporan akademik seperti 'refutes', 'challenges', dan 'underscores' sangat bernilai tinggi di rubrik ETS iBT."
+  },
+  {
+    "id": "s-ibt3",
+    "level": "TOEFL Prep",
+    "scenario": "TOEFL iBT Speaking (Task 2)",
+    "phrase": "The student opposes the campus parking hike because it disproportionately burdens commuters who lack reliable public transit access.",
+    "phonetic": "/ðə ˈstjuːdnt əˈpəʊzɪz ðə ˈkæmpəs ˈpɑːkɪŋ haɪk bɪˈkɒz ɪt ˌdɪsprəˈpɔːʃənətli ˈbɜːdnz/",
+    "meaningId": "Mahasiswa tersebut menentang kenaikan biaya parkir kampus karena hal itu memberatkan komuter yang tidak memiliki akses transportasi umum memadai.",
+    "tip": "Perhatikan penekanan suku kata pada kata panjang: dis-pro-POR-tion-ate-ly."
   }
 ]

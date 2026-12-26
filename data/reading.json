@@ -88,5 +88,65 @@
     ],
     "answer": 2,
     "explanation": "Teks menyebutkan menarik mangsa, mengusir predator, dan berkomunikasi. Menghasilkan energi panas untuk kehangatan tidak pernah disebutkan."
+  },
+  {
+    "id": "r-t7",
+    "level": "TOEFL Prep",
+    "type": "Reading Comprehension",
+    "passage": "Unlike classical economists who assumed market participants act with unfailing rationality, behavioral economists demonstrate that cognitive biases systematically skew financial decisions. Loss aversion, for instance, explains why investors frequently cling to depreciating assets far longer than empirical models predict, since the psychological sting of realizing a loss outweighs the satisfaction of an equivalent gain.",
+    "question": "It can be inferred from the passage that classical economic models _____.",
+    "options": [
+      "overestimated the consistency of rational decision-making",
+      "were developed exclusively to study loss aversion",
+      "accurately predicted why investors hold depreciating assets",
+      "incorporated psychological distress into every market forecast"
+    ],
+    "answer": 0,
+    "explanation": "Kalimat pertama mengkontraskan asumsi ekonom klasik ('assumed market participants act with unfailing rationality') dengan temuan ekonomi perilaku bahwa bias kognitif secara sistematis memengaruhi keputusan. Artinya model klasik melebih-lebihkan konsistensi rasionalitas manusia."
+  },
+  {
+    "id": "r-t8",
+    "level": "TOEFL Prep",
+    "type": "Reading Comprehension",
+    "passage": "Although the Gutenberg press is rightly celebrated for accelerating literacy across Europe, its impact was neither instantaneous nor uniform. In regions lacking robust paper-mill infrastructure or established distribution networks, manuscript copying remained economically competitive for decades. Only after capital investment lowered production costs did printed volumes definitively eclipse handwritten texts.",
+    "question": "Why does the author mention \"regions lacking robust paper-mill infrastructure\"?",
+    "options": [
+      "To argue that handwritten manuscripts were intellectually superior to printed books",
+      "To illustrate a constraint that slowed the uniform adoption of printing",
+      "To prove that Gutenberg never intended his invention for widespread use",
+      "To explain why literacy declined sharply throughout fifteenth-century Europe"
+    ],
+    "answer": 1,
+    "explanation": "Penulis menyebutkan daerah yang minim infrastruktur pabrik kertas untuk mendukung klaim bahwa dampak mesin cetak tidak instan dan tidak seragam ('neither instantaneous nor uniform')."
+  },
+  {
+    "id": "r-t9",
+    "level": "TOEFL Prep",
+    "type": "Reading Comprehension",
+    "passage": "In arid alpine ecosystems, cushion plants adopt a compact, hemispherical growth form close to the ground. This morphology traps solar warmth and slows wind movement across the leaves, creating a microclimate several degrees warmer than the ambient air. Consequently, cushion plants frequently act as nurse species, enabling less hardy seedlings to germinate within their sheltered canopies.",
+    "question": "The word \"ambient\" in the passage is closest in meaning to _____.",
+    "options": [
+      "surrounding",
+      "underground",
+      "humid",
+      "freezing"
+    ],
+    "answer": 0,
+    "explanation": "Konteks membandingkan 'microclimate' (iklim mikro yang hangat di dalam tanaman bantalan) dengan 'ambient air' (udara sekitar/lingkungan di luarnya). Sinonim terdekat adalah 'surrounding'."
+  },
+  {
+    "id": "r-t10",
+    "level": "TOEFL Prep",
+    "type": "Reading Comprehension",
+    "passage": "Marine geologists studying hydrothermal vents discovered dense communities thriving in complete darkness through chemosynthesis rather than photosynthesis. Bacteria oxidize hydrogen sulfide emitted from seafloor fissures, converting inorganic compounds into organic nutrients. These primary producers sustain giant tube worms, clams, and blind crustaceans that possess virtually no direct dependence on sunlight.",
+    "question": "According to the passage, what allows organisms near hydrothermal vents to survive without sunlight?",
+    "options": [
+      "Periodic absorption of faint light reflected from ocean fissures",
+      "Bacterial conversion of hydrogen sulfide into organic nutrients",
+      "Migration of photosynthetic algae toward deeper warm currents",
+      "Decomposition of organic matter sinking steadily from the surface"
+    ],
+    "answer": 1,
+    "explanation": "Teks menjelaskan secara eksplisit bahwa bakteri mengoksidasi hidrogen sulfida dan mengubah senyawa anorganik menjadi nutrisi organik (kemosintesis), yang menopang seluruh ekosistem tersebut."
   }
 ]

@@ -240,5 +240,155 @@
     "answer": 0,
     "explanation": "\"Not only\" di awal kalimat memicu inversi. Karena klausa kedua menggunakan Past Simple (\"revealed\"), klausa pertama memakai auxiliary \"did\".",
     "isBonus": true
+  },
+  {
+    "id": "r-we1",
+    "level": "TOEFL Prep",
+    "type": "Written Expression",
+    "passage": "",
+    "question": "The [A] rapid proliferation of urban transit systems [B] have significantly reduced commuter congestion, yet maintenance budgets [C] remain strained in [D] rapidly expanding municipalities.",
+    "options": [
+      "[A] rapid proliferation",
+      "[B] have significantly reduced",
+      "[C] remain strained",
+      "[D] rapidly expanding"
+    ],
+    "answer": 1,
+    "explanation": "Jebakan klasik ETS Subject-Verb Agreement: subjek inti adalah kata benda tunggal 'proliferation' (bukan 'systems' di dalam frasa preposisi 'of urban transit systems'). Maka 'have significantly reduced' salah dan harus diganti menjadi 'has significantly reduced'."
+  },
+  {
+    "id": "r-we2",
+    "level": "TOEFL Prep",
+    "type": "Written Expression",
+    "passage": "",
+    "question": "Modern paleoclimatologists rely on ice cores not only [A] to reconstruct ancient atmospheric temperatures [B] but also [C] for analyzing microscopic bubbles of [D] trapped greenhouse gases.",
+    "options": [
+      "[A] to reconstruct",
+      "[B] but also",
+      "[C] for analyzing",
+      "[D] trapped greenhouse gases"
+    ],
+    "answer": 2,
+    "explanation": "Jebakan Parallel Structure dengan pasangan 'not only ... but also': karena setelah 'not only' digunakan to-infinitive ('to reconstruct'), setelah 'but also' wajib sejajar menggunakan 'to analyze', bukan 'for analyzing'."
+  },
+  {
+    "id": "r-we3",
+    "level": "TOEFL Prep",
+    "type": "Written Expression",
+    "passage": "",
+    "question": "Although the manuscript [A] was discovered nearly a century ago, scholars have yet to reach a [B] conclusively agreement regarding [C] its original authorship and [D] intended audience.",
+    "options": [
+      "[A] was discovered",
+      "[B] conclusively agreement",
+      "[C] its original authorship",
+      "[D] intended audience"
+    ],
+    "answer": 1,
+    "explanation": "Jebakan Word Form: kata 'agreement' adalah noun, sehingga modifikator yang menerangkannya harus adjective ('conclusive'), bukan adverb ('conclusively')."
+  },
+  {
+    "id": "r-we4",
+    "level": "TOEFL Prep",
+    "type": "Written Expression",
+    "passage": "",
+    "question": "By the time the regulatory panel [A] issued its final verdict, the pharmaceutical firm [B] already withdrew the experimental compound [C] from all [D] domestic clinical trials.",
+    "options": [
+      "[A] issued its",
+      "[B] already withdrew",
+      "[C] from all",
+      "[D] domestic clinical trials"
+    ],
+    "answer": 1,
+    "explanation": "Jebakan Tense Sequence: pola 'By the time + S + V2 (issued)' menunjukkan aksi sebelumnya telah tuntas sebelum aksi lampau lainnya. Jadi seharusnya Past Perfect: 'had already withdrawn'."
+  },
+  {
+    "id": "r-we5",
+    "level": "TOEFL Prep",
+    "type": "Written Expression",
+    "passage": "",
+    "question": "[A] Neither the lead geologist [B] nor her field assistants [C] was able to pinpoint the exact epicenter [D] prior to the aftershock.",
+    "options": [
+      "[A] Neither the",
+      "[B] nor her field assistants",
+      "[C] was able to",
+      "[D] prior to the aftershock"
+    ],
+    "answer": 2,
+    "explanation": "Pada korelatif 'neither ... nor ...', kata kerja wajib menyesuaikan subjek yang paling dekat dengan verb. Karena subjek terdekat adalah 'her field assistants' (jamak), 'was able to' salah dan harus menjadi 'were able to'."
+  },
+  {
+    "id": "r-we6",
+    "level": "TOEFL Prep",
+    "type": "Written Expression",
+    "passage": "",
+    "question": "The symposium examined [A] how renewable microgrids, [B] designing specifically for isolated archipelagos, could curb diesel dependency [C] without compromising [D] grid stability.",
+    "options": [
+      "[A] how renewable microgrids",
+      "[B] designing specifically",
+      "[C] without compromising",
+      "[D] grid stability"
+    ],
+    "answer": 1,
+    "explanation": "Jebakan Reduced Adjective Clause (Active vs Passive): 'microgrids' didesain (pasif), bukan mendesain. Bentuk participle yang tepat adalah past participle 'designed specifically', bukan 'designing specifically'."
+  },
+  {
+    "id": "r-we7",
+    "level": "TOEFL Prep",
+    "type": "Written Expression",
+    "passage": "",
+    "question": "Despite [A] of substantial public funding, the regional rail initiative struggled [B] to meet its projected ridership targets [C] during its [D] inaugural fiscal year.",
+    "options": [
+      "[A] of substantial public funding",
+      "[B] to meet its",
+      "[C] during its",
+      "[D] inaugural fiscal year"
+    ],
+    "answer": 0,
+    "explanation": "Jebakan klasik Preposition Redundancy: kata 'despite' tidak pernah diikuti oleh 'of' (berbeda dengan 'in spite of'). Seharusnya 'Despite substantial public funding'."
+  },
+  {
+    "id": "r-we8",
+    "level": "TOEFL Prep",
+    "type": "Written Expression",
+    "passage": "",
+    "question": "Economists generally agree that [A] the higher the baseline inflation rate rises, [B] the most difficult it becomes [C] for central banks to stabilize [D] long-term borrowing costs.",
+    "options": [
+      "[A] the higher the",
+      "[B] the most difficult",
+      "[C] for central banks",
+      "[D] long-term borrowing costs"
+    ],
+    "answer": 1,
+    "explanation": "Jebakan Double Comparative: pola 'the + comparative ..., the + comparative ...'. Jadi setelah 'the higher', klausa kedua wajib memakai 'the more difficult', bukan superlative 'the most difficult'."
+  },
+  {
+    "id": "r-t7",
+    "level": "TOEFL Prep",
+    "type": "Structure",
+    "passage": "",
+    "question": "_____ the archaeological site remained sealed beneath volcanic ash for nearly two millennia, domestic frescoes survived with remarkable vibrancy.",
+    "options": [
+      "Because",
+      "Because of",
+      "In spite of",
+      "Despite"
+    ],
+    "answer": 0,
+    "explanation": "Bagian setelah rumpang adalah klausa lengkap ('the archaeological site remained sealed...'). Maka dibutuhkan conjunction 'Because', bukan preposisi ('Because of', 'In spite of', 'Despite')."
+  },
+  {
+    "id": "r-t8",
+    "level": "TOEFL Prep",
+    "type": "Structure",
+    "passage": "",
+    "question": "Only after the peer-review committee verified the statistical methodology _____ published in the flagship journal.",
+    "options": [
+      "the longitudinal study was",
+      "was the longitudinal study",
+      "the longitudinal study had",
+      "did the longitudinal study"
+    ],
+    "answer": 1,
+    "explanation": "'Only after + klausa waktu' di awal kalimat memicu inversi pada klausa utama. Karena diikuti past participle 'published' (pasif), auxiliary yang benar adalah 'was': 'was the longitudinal study published'."
   }
 ]

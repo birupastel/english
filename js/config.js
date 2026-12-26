@@ -9,7 +9,13 @@
     PROGRESS: 'linguaflow_progress_v1',
     CUSTOM_DATA: 'linguaflow_custom_data_v1',
     VOCAB_STATE: 'linguaflow_vocab_state_v1',
-    WRITING_DRAFTS: 'linguaflow_writing_drafts_v1'
+    VOCAB_ENRICH: 'linguaflow_vocab_enrich_v1',
+    WRITING_DRAFTS: 'linguaflow_writing_drafts_v1',
+    DAILY_MISSION: 'linguaflow_daily_mission_v1',
+    ERROR_LOG: 'linguaflow_error_log_v1',
+    LEARN_STATE: 'linguaflow_learn_state_v1',
+    STREAK_STATE: 'linguaflow_streak_v1',
+    BADGES: 'linguaflow_badges_v1'
   };
 
   const GEMINI_MODELS = [
@@ -17,7 +23,6 @@
     { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Seimbang)' },
     { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Pintar & Gratis)' }
   ];
-
 
   const DEFAULT_SETTINGS = {
     apiKey: '',
@@ -37,6 +42,7 @@
   };
 
   const MODULE_META = {
+    learn: { id: 'learn', label: 'Konsep Harian', short: 'Learn', icon: 'compass' },
     vocabulary: { id: 'vocabulary', label: 'Kosakata', short: 'Kata', icon: 'book' },
     reading: { id: 'reading', label: 'Reading & Grammar', short: 'Reading', icon: 'file-text' },
     listening: { id: 'listening', label: 'Listening', short: 'Listen', icon: 'headphones' },
@@ -44,16 +50,39 @@
     writing: { id: 'writing', label: 'Writing', short: 'Write', icon: 'pen-tool' }
   };
 
+  const MISSION_TARGETS = {
+    vocab: 10,
+    quiz: 10,
+    learn: 1,
+    listening: 5,
+    speaking: 5,
+    writing: 2
+  };
+
   const XP_RULES = {
     VOCAB_MASTER: 15,
     QUIZ_CORRECT: 20,
     QUIZ_ATTEMPT: 5,
+    LEARN_COMPLETE: 25,
     LISTENING_CORRECT: 25,
     SPEAKING_GOOD: 25,
     SPEAKING_TRY: 10,
     WRITING_SUBMIT: 30,
-    AI_GENERATE: 15
+    AI_GENERATE: 15,
+    STREAK_MINIMAL_BONUS: 50,
+    MISSION_FULL_BONUS: 120
   };
+
+  const BADGE_DEFS = [
+    { id: 'first-flame', icon: '🔥', title: 'Api Pertama', desc: 'Aktifkan Streak Minimal harian pertamamu.' },
+    { id: 'flame-7', icon: '🔥', title: 'Konsisten 7 Hari', desc: 'Capai Streak Minimal 7 hari berturut-turut.' },
+    { id: 'blue-flame-1', icon: '💎', title: 'Api Biru Pertama', desc: 'Selesaikan Misi Penuh (6/6) dalam satu hari.' },
+    { id: 'blue-flame-7', icon: '⚡', title: 'Pejuang Api Biru', desc: 'Capai Misi Penuh (6/6) selama 7 hari beruntun.' },
+    { id: 'day-30', icon: '📘', title: 'Lulus Foundation', desc: 'Selesaikan materi konsep hingga Day 30.' },
+    { id: 'day-60', icon: '🎯', title: 'Ahli Strategi', desc: 'Selesaikan materi konsep hingga Day 60.' },
+    { id: 'day-90-grad', icon: '🎓', title: 'Lulusan Day 90', desc: 'Tamatkan kurikulum 90 hari TOEFL ITP + iBT.' },
+    { id: 'infinite-master', icon: '∞', title: 'Infinite Master', desc: 'Aktifkan mode Infinite Mastery dan selesaikan review Error Log.' }
+  ];
 
   const RANK_TITLES = [
     { minXp: 0, title: 'Pemula Semangat' },
@@ -122,95 +151,162 @@
     return `https://generativelanguage.googleapis.com/v1beta/models/${safeModel}:generateContent?key=${safeKey}`;
   }
 
+  const ETS_SYSTEM_INSTRUCTION = `Anda adalah Senior Assessment Developer & Psychometrician resmi bergaya ETS (Educational Testing Service) yang menyusun soal TOEFL ITP + TOEFL iBT tingkat universitas serta wawancara beasiswa LPDP untuk pembelajar Indonesia.
+
+STANDAR KUALITAS WAJIB (BENCHMARK ETS):
+1. Gaya Bahasa & Kepadatan Kalimat:
+   - Gunakan register akademik autentik Amerika Utara (sains alam, geologi, ekologi, ekonomi perilaku, sejarah seni, astronomi, kebijakan publik, psikologi kognitif).
+   - Kepadatan kalimat harus setara soal resmi ETS: klausa bertingkat (subordinate/reduced clauses), appositive panjang, nominalisasi akademik, dan kosakata tingkat NAWL/AWL (mis. mitigate, corroborate, proliferation, ambiguous, anomaly, resilient).
+2. Kualitas Pengecoh (Distractor A/B/C/D) — KRITIS:
+   - DILARANG membuat opsi konyol, jelas salah, atau terlalu jauh dari topik.
+   - Keempat opsi A/B/C/D HARUS sangat mirip panjang kata, struktur gramatikal, register akademik, maupun kedekatan makna.
+   - Setiap pengecoh harus merepresentasikan kesalahan kognitif spesifik peserta tes: mis. distorsi ekstrem (always/never/exclusively), half-truth (benar sebagian tapi salah relasi sebab-akibat), out-of-scope yang terdengar ilmiah, word-echo trap (mengulang kata kunci dari teks/audio dengan makna berbeda), atau kesalahan tata bahasa tipis.
+3. Jebakan Khas TOEFL ITP Written Expression:
+   - Wajib menyertakan format "[A] frasa", "[B] frasa", "[C] frasa", "[D] frasa" di dalam kalimat dan tepat SATU bagian salah.
+   - Variasikan jebakan klasik ETS: Subject-Verb Agreement yang dipisahkan prepositional phrase panjang, Parallel Structure (not only... but also / both... and), Word Form (noun vs adjective vs adverb), Reduced Adjective/Adverb Clause (active -ing vs passive -ed), Tense Sequence (by the time + V2 → had + V3), Preposition Redundancy (despite of, discuss about), Double Comparative (the higher... the more...), atau korelatif neither...nor.
+4. Standar Listening (Part A ITP & Academic Talk iBT):
+   - Short Conversation (Part A): dialog 2 baris cepat antar mahasiswa/staf kampus. Speaker B WAJIB menggunakan idiom natural Amerika, understatement, inversi pengandaian, atau implikasi pragmatis (mis. "cut my losses", "tell me about it", "don't hold your breath", "I'll say", "had I known"). Jawaban benar harus berupa parafrase makna tersirat, BUKAN pengulangan kata harfiah; pengecoh harus memanfaatkan echo bunyi/kata yang mirip.
+   - Academic Talk (iBT): monolog dosen 4–6 kalimat dengan penanda wacana autentik ("Now, keep in mind—", "Wait a second, actually—", "Interestingly enough—", "Take X, for example—") yang menguji Function, Attitude, Inference, atau Cause-Effect.
+5. Standar Speaking (iBT & LPDP):
+   - Kombinasikan kalimat akademik TOEFL iBT (Task 1 Independent / Task 2 Campus / Task 3-4 Summary) dan pertanyaan wawancara beasiswa LPDP (rencana kontribusi bagi Indonesia, kepemimpinan STAR, urgensi riset/studi).
+6. Standar Writing:
+   - Variasikan antara latihan presisi pendek (Paraphrase & Grammar: sentence combining, reduced clause, conciseness repair) dan esai akademik / TOEFL Integrated Writing (kontras poin Reading vs Lecturer).
+7. Kepatuhan Format & Akurasi:
+   - Pastikan jawaban benar TIDAK ambigu (hanya tepat 1 opsi benar secara mutlak) dan "explanation" dalam Bahasa Indonesia mengupas secara tajam mengapa jawaban benar tepat DAN mengapa jebakan pengecoh salah.
+   - Sebarkan indeks "answer" secara merata antara 0, 1, 2, dan 3 (jangan selalu menaruh jawaban benar di indeks 0).`;
+
   function buildGenerationPrompt(moduleId, level, count, topic) {
     const topicLine = topic && topic.trim()
       ? `Fokus topik: "${topic.trim()}".`
-      : 'Gunakan topik beragam yang relevan (akademik, kehidupan sehari-hari, kerja, sains, atau budaya).';
+      : 'Gunakan topik akademik beragam standar ETS (biologi, geologi, astronomi, ekonomi perilaku, sejarah, kebijakan publik, kehidupan kampus, atau wawancara LPDP untuk Speaking).';
     const levelGuide = level === 'Basic'
-      ? 'Basic (CEFR A1-A2): kosakata umum, kalimat sederhana dan jelas.'
+      ? 'Basic (CEFR A2 - Foundation TOEFL): struktur kalimat bersih & akademik ringan, namun tetap dengan pengecoh gramatikal yang logis.'
       : level === 'Intermediate'
-        ? 'Intermediate (CEFR B1-B2): struktur kalimat majemuk, phrasal verbs, idiom umum, konteks diskusi/kerja.'
-        : 'TOEFL Prep (CEFR C1/Akademik): gaya akademik universitas, kosakata tingkat lanjut, struktur grammar kompleks (inversion, reduced clause, parallel structure).';
+        ? 'Intermediate (CEFR B2 - Target ITP 500-540): klausa majemuk, phrasal verbs, idiom kampus umum, dan pengecoh A/B/C/D yang sangat mirip.'
+        : 'TOEFL Prep (CEFR C1 - Benchmark Resmi ETS ITP 580-650+ / iBT 95-115+): bahasa akademik padat, idiom natural Part A, jebakan Written Expression klasik, dan pengecoh sangat halus.';
 
     const schemas = {
-      vocabulary: `Kembalikan JSON array berisi tepat ${count} objek dengan skema:
+      vocabulary: `Kembalikan JSON array berisi tepat ${count} objek kosakata akademik (prioritas NAWL/AWL) dengan skema:
 [
   {
-    "word": "kata bahasa Inggris (unik)",
+    "word": "kata akademik bahasa Inggris (unik)",
     "phonetic": "/IPA/",
     "pos": "noun|verb|adjective|adverb|phrase",
     "level": "${level}",
-    "category": "kategori singkat",
-    "meaningId": "arti bahasa Indonesia yang akurat",
-    "definitionEn": "definisi singkat bahasa Inggris",
-    "example": "1 kalimat contoh natural bahasa Inggris",
+    "category": "Academic|Science|Economics|Ecology|Research",
+    "meaningId": "arti bahasa Indonesia akademik yang presisi",
+    "definitionEn": "definisi ringkas setara kamus akademik bahasa Inggris",
+    "example": "1 kalimat akademik padat setara bacaan TOEFL",
     "exampleId": "terjemahan contoh ke bahasa Indonesia",
-    "synonyms": ["sinonim1", "sinonim2"]
+    "synonyms": ["sinonimAkademik1", "sinonimAkademik2"]
   }
 ]`,
-      reading: `Kembalikan JSON array berisi tepat ${count} objek soal pilihan ganda (Reading & Grammar) dengan skema:
+      reading: `Kembalikan JSON array berisi tepat ${count} objek soal pilihan ganda gabungan Reading Comprehension, Structure (rumpang _____), dan Written Expression ITP (format [A] ... [B] ... [C] ... [D] ...). Usahakan komposisi seimbang di antara ketiga tipe tersebut! Skema:
 [
   {
     "level": "${level}",
-    "type": "Grammar|Structure|Reading Comprehension",
-    "passage": "teks bacaan singkat 2-4 kalimat jika Reading Comprehension, atau string kosong jika murni Grammar/Structure",
-    "question": "pertanyaan atau kalimat rumpang (gunakan _____ untuk rumpang) dalam bahasa Inggris",
-    "options": ["opsi A", "opsi B", "opsi C", "opsi D"],
-    "answer": 0,
-    "explanation": "penjelasan detail & mudah dipahami dalam Bahasa Indonesia mengapa jawaban tersebut benar"
+    "type": "Reading Comprehension|Structure|Written Expression",
+    "passage": "teks akademik 3-5 kalimat padat jika Reading Comprehension, atau string kosong jika Structure/Written Expression",
+    "question": "pertanyaan ETS (Inference/Vocab/Rhetorical Purpose/NOT-EXCEPT), atau kalimat rumpang (_____), atau kalimat Written Expression lengkap bertanda [A] ... [B] ... [C] ... [D] ...",
+    "options": ["opsi A sangat mirip", "opsi B sangat mirip", "opsi C sangat mirip", "opsi D sangat mirip"],
+    "answer": 2,
+    "explanation": "analisis tajam Bahasa Indonesia: aturan grammar/bukti teks, mengapa jawaban benar tepat, dan mengapa jebakan pengecoh salah"
   }
-]`,
-      listening: `Kembalikan JSON array berisi tepat ${count} objek latihan Listening dengan skema:
+]
+Catatan untuk Written Expression: keempat opsi di array "options" harus persis menyalin penanda seperti "[A] frasa", "[B] frasa", "[C] frasa", "[D] frasa" dari kalimat "question".`,
+      listening: `Kembalikan JSON array berisi tepat ${count} objek latihan Listening gabungan "Short Conversation (Part A)" (ITP dengan idiom natural & makna tersirat) dan "Academic Talk (iBT)" (kuliah mini ber-discourse marker). Skema:
 [
   {
     "level": "${level}",
-    "title": "judul singkat",
-    "category": "Daily Conversation|Campus Life|Academic Lecture|Workplace",
-    "transcript": "dialog atau monolog natural bahasa Inggris (3-5 kalimat; untuk dialog gunakan format 'Speaker A: ... Speaker B: ...')",
-    "question": "pertanyaan pemahaman dalam bahasa Inggris",
-    "options": ["opsi A", "opsi B", "opsi C", "opsi D"],
-    "answer": 0,
-    "explanation": "penjelasan singkat dalam Bahasa Indonesia",
-    "tip": "tips listening singkat dalam Bahasa Indonesia"
+    "title": "judul akademik/kampus singkat",
+    "category": "Short Conversation (Part A)|Academic Talk (iBT)",
+    "transcript": "Untuk Part A: 'Speaker A: ... Speaker B: ...' (Speaker B wajib pakai idiom/implikasi natural). Untuk Academic Talk: monolog 'Speaker A: ...' 4-6 kalimat lengkap dengan penanda wacana dosen.",
+    "question": "pertanyaan inferensi, implikasi idiom, function, atau attitude dalam bahasa Inggris",
+    "options": ["opsi A mirip", "opsi B mirip", "opsi C mirip", "opsi D mirip"],
+    "answer": 1,
+    "explanation": "penjelasan Bahasa Indonesia termasuk arti idiom/penanda wacana dan mengapa pengecoh menjebak",
+    "tip": "strategi ETS Listening spesifik dalam Bahasa Indonesia"
   }
 ]`,
-      speaking: `Kembalikan JSON array berisi tepat ${count} objek latihan Speaking & Pronunciation dengan skema:
+      speaking: `Kembalikan JSON array berisi tepat ${count} objek latihan Speaking gabungan TOEFL iBT & Wawancara Beasiswa LPDP dengan skema:
 [
   {
     "level": "${level}",
-    "scenario": "konteks situasi singkat",
-    "phrase": "kalimat bahasa Inggris yang akan diucapkan (6-18 kata, natural & jelas)",
-    "phonetic": "/perkiraan IPA kata kunci atau intonasi/",
+    "scenario": "TOEFL iBT Speaking (Task 1)|TOEFL iBT Speaking (Task 2)|TOEFL iBT Speaking (Task 3/4)|Wawancara Beasiswa LPDP",
+    "phrase": "respons akademik/model sentence berstandar tinggi (14-26 kata, menggunakan klausa padat, verb akademik seperti refutes/mitigates/bridge/collaborate)",
+    "phonetic": "/IPA frasa kunci & intonasi utama/",
     "meaningId": "terjemahan natural ke Bahasa Indonesia",
-    "tip": "tips pengucapan, stress, atau linking sound dalam Bahasa Indonesia"
+    "tip": "tips struktur argumen (mis. STAR untuk LPDP / framing Task iBT) serta pelafalan/penekanan kata dalam Bahasa Indonesia"
   }
 ]`,
-      writing: `Kembalikan JSON array berisi tepat ${count} objek latihan Writing dengan skema:
+      writing: `Kembalikan JSON array berisi tepat ${count} objek latihan Writing (kombinasi "Paraphrase & Grammar" pendek DAN "Integrated Writing" atau "TOEFL Essay"). Skema:
 [
   {
     "level": "${level}",
-    "type": "Sentence Builder|Email Practice|Opinion Paragraph|TOEFL Essay",
-    "title": "judul tugas singkat",
-    "prompt": "instruksi menulis jelas (boleh campur Indonesia & Inggris agar mudah dipahami)",
-    "minWords": 30,
-    "maxWords": 150,
-    "keywords": ["kataKunci1", "kataKunci2", "kataKunci3"],
-    "starter": "kalimat pembuka opsional",
-    "sampleAnswer": "contoh jawaban ideal dalam bahasa Inggris yang sesuai level"
+    "type": "Paraphrase & Grammar|Integrated Writing|TOEFL Essay",
+    "title": "judul tugas spesifik",
+    "prompt": "instruksi tajam. Untuk Integrated Writing, sertakan ringkasan '[Reading]: ...' dan '[Lecturer]: ...' yang saling membantah. Untuk Paraphrase & Grammar, sertakan kalimat asli bermasalah/sederhana untuk diperbaiki.",
+    "minWords": 15,
+    "maxWords": 230,
+    "keywords": ["kataAkademik1", "kataAkademik2", "kataAkademik3", "kataAkademik4"],
+    "starter": "kalimat pembuka akademik opsional",
+    "sampleAnswer": "contoh jawaban ideal berstandar skor 5/5 ETS"
   }
 ]`
     };
 
-    return `Anda adalah tutor Bahasa Inggris & TOEFL profesional untuk pembelajar Indonesia.
-Buat ${count} item latihan BARU untuk modul "${moduleId}".
+    return `Buat tepat ${count} item latihan BARU untuk modul "${moduleId}".
 Tingkat kesulitan: ${levelGuide}
 ${topicLine}
 ${schemas[moduleId] || schemas.vocabulary}
 
 PENTING:
-- Kembalikan HANYA JSON array yang valid tanpa teks pengantar atau penutup.
-- Pastikan indeks "answer" valid sesuai panjang array "options" (integer 0 sampai 3 untuk 4 opsi A-D, atau 0 sampai 4 untuk 5 opsi A-E).
-- Pastikan semua isi edukatif, akurat secara tata bahasa, dan tidak menyinggung.`;
+- Kembalikan HANYA JSON array yang valid tanpa teks pengantar, penjelasan luar, atau markdown.
+- Pastikan indeks "answer" valid (integer 0–3 untuk A–D) dan tersebar acak/merata.
+- Pastikan setiap distractor sangat masuk akal secara grammar & makna (benchmark ETS sejati).`;
+  }
+
+  function buildWritingEvalPrompt(item, text) {
+    return `Evaluasi tulisan siswa berdasarkan rubrik resmi ETS TOEFL Writing (benchmark akademik universitas).
+Jenis tugas: ${item.type || 'Writing'} | Judul: ${item.title} | Level: ${item.level}
+Instruksi soal: ${item.prompt}
+Tulisan siswa:
+"""${text}"""
+
+Berikan evaluasi ringkas namun tajam dalam Bahasa Indonesia (teks rapi tanpa markdown rumit):
+1. Estimasi Skor ETS (0–100 dan padanan skala iBT 0–5 / ITP TWE 1–6)
+2. Kekuatan Utama (struktur klausa, kejelasan ide, kohesi)
+3. Koreksi Grammar, Word Form & Presisi Akademik (format: "sebelum" -> "sesudah" + alasan ETS singkat)
+4. Evaluasi Parafrase/Akurasi Konten (jika Integrated/Paraphrase)
+5. Revisi Ringkas Berstandar Skor Tinggi (1 paragraf atau kalimat hasil polesan).`;
+  }
+
+  function buildVocabEnrichPrompt(item) {
+    const levelLabel = item.level || 'TOEFL Prep';
+    const defHint = item.definitionEn ? `Definisi referensi: "${item.definitionEn}".` : '';
+    const meanHint = item.meaningId && String(item.meaningId).trim() ? `Arti Indonesia sudah ada (pertahankan): "${item.meaningId}".` : '';
+    const posHint = item.pos ? `Kelas kata: ${item.pos}.` : '';
+    return `Lengkapi data flashcard kosakata bahasa Inggris berikut untuk pembelajar Indonesia (level ${levelLabel}).
+Kata: "${item.word}"
+${posHint}
+${defHint}
+${meanHint}
+
+Kembalikan HANYA 1 objek JSON valid tanpa teks pengantar/markdown:
+{
+  "word": "${item.word}",
+  "phonetic": "/IPA akurat/",
+  "pos": "noun|verb|adjective|adverb|phrase",
+  "meaningId": "arti bahasa Indonesia yang presisi dan ringkas",
+  "definitionEn": "definisi singkat akademik bahasa Inggris",
+  "example": "1 kalimat contoh natural akademik setara konteks TOEFL yang memakai kata ini",
+  "exampleId": "terjemahan natural contoh kalimat ke Bahasa Indonesia",
+  "synonyms": ["sinonim1", "sinonim2", "sinonim3"]
+}
+
+WAJIB:
+- Field "example" TIDAK BOLEH kosong.
+- Field "synonyms" wajib berupa array berisi 2 sampai 4 sinonim bahasa Inggris yang valid (bukan "-").`;
   }
 
   function extractJsonArray(rawText) {
@@ -260,13 +356,16 @@ PENTING:
 
   global.AppConfig = {
     APP_NAME: 'LinguaFlow',
-    APP_VERSION: '1.0.0',
+    APP_VERSION: '2.0.0',
     STORAGE_KEYS,
     GEMINI_MODELS,
     DEFAULT_SETTINGS,
     LEVEL_INFO,
     MODULE_META,
+    MISSION_TARGETS,
     XP_RULES,
+    BADGE_DEFS,
+    ETS_SYSTEM_INSTRUCTION,
     safeStorageGet,
     safeStorageSet,
     getSettings,
@@ -274,6 +373,8 @@ PENTING:
     getRankForXp,
     getGeminiEndpoint,
     buildGenerationPrompt,
+    buildWritingEvalPrompt,
+    buildVocabEnrichPrompt,
     extractJsonArray,
     extractJsonObject
   };

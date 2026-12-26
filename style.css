@@ -747,6 +747,48 @@ a:hover {
   text-align: left;
 }
 .fc-example-id { margin: 4px 0 0; color: var(--text-muted); font-size: 12.5px; }
+.fc-example-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+  border-style: dashed;
+  padding: 12px 14px;
+}
+.fc-inline-spinner {
+  width: 14px;
+  height: 14px;
+  border-color: rgba(59, 91, 219, 0.22);
+  border-top-color: var(--primary);
+}
+.fc-autofill-btn {
+  font-style: normal;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.fc-syn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-link-inline {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.btn-link-inline:hover { color: var(--primary-hover); }
 .fc-hint { text-align: center; font-size: 12px; color: var(--text-muted); }
 
 .fc-controls {
@@ -1284,4 +1326,455 @@ a:hover {
   .fc-word { font-size: 28px; }
   .speak-phrase { font-size: 18px; }
   .toast-container { top: auto; bottom: calc(var(--bnav-h) + 12px); right: 12px; left: 12px; max-width: none; }
+}
+
+/* ==========================================================================
+   V2: DAILY MISSION DASHBOARD, 2-LEVEL STREAK, LEARN VIEW & ETS WRITTEN EXP
+   ========================================================================== */
+
+.mission-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.mission-hero .hero-content {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-progress-wrap {
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+.hero-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.94);
+}
+.hero-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.hero-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  transition: width 0.35s ease;
+}
+
+/* Dual 2-Level Streak Panel */
+.streak-dual-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-content: center;
+}
+
+.streak-tier-card {
+  background: rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.streak-tier-card.active.flame-orange {
+  background: linear-gradient(155deg, rgba(249, 115, 22, 0.42), rgba(234, 88, 12, 0.25));
+  border-color: rgba(253, 186, 116, 0.72);
+  box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+}
+.streak-tier-card.active.flame-blue {
+  background: linear-gradient(155deg, rgba(14, 165, 233, 0.48), rgba(56, 189, 248, 0.25));
+  border-color: rgba(125, 211, 252, 0.85);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.38);
+}
+.st-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.st-emoji { font-size: 20px; line-height: 1; }
+.st-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.st-num {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+.st-num span { font-size: 13px; font-weight: 600; opacity: 0.85; }
+.st-title { font-size: 12.5px; font-weight: 700; color: #fff; }
+.st-sub { font-size: 11px; color: rgba(255, 255, 255, 0.78); }
+
+/* 7-day Streak Strip */
+.streak-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+}
+.streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.sd-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.65);
+  border: 1px solid transparent;
+}
+.streak-day.today .sd-dot { border-color: rgba(255, 255, 255, 0.75); }
+.streak-day.minimal .sd-dot {
+  background: rgba(249, 115, 22, 0.38);
+  border-color: rgba(253, 186, 116, 0.7);
+}
+.streak-day.full .sd-dot {
+  background: rgba(14, 165, 233, 0.5);
+  border-color: rgba(125, 211, 252, 0.9);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+.sd-label { font-size: 10px; font-weight: 700; opacity: 0.85; text-transform: uppercase; }
+
+/* 6-Card Mission Checklist */
+.mission-section { margin-bottom: 22px; }
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.section-heading { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.mission-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.mission-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+.mission-card.completed {
+  border-color: rgba(5, 150, 105, 0.45);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--success-soft) 140%);
+}
+.mc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.module-card-icon.indigo { background: var(--primary-soft); color: var(--primary); }
+.module-card-icon.cyan { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
+[data-theme='dark'] .module-card-icon.cyan { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+
+.mc-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.tier-chip {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.tier-chip.tier-core {
+  background: rgba(249, 115, 22, 0.14);
+  color: #c2410c;
+}
+[data-theme='dark'] .tier-chip.tier-core {
+  background: rgba(251, 146, 60, 0.2);
+  color: #fdba74;
+}
+.tier-chip.tier-bonus {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369a1;
+}
+[data-theme='dark'] .tier-chip.tier-bonus {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+.mc-title { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+.mc-desc { margin: 0; font-size: 13px; color: var(--text-muted); flex: 1; }
+.mc-extra {
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.mc-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Mission Banner inside practice views */
+.mission-banner {
+  background: var(--primary-soft);
+  border: 1px solid rgba(59, 91, 219, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.mission-banner.done {
+  background: var(--success-soft);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+.mission-banner-left { flex: 1; min-width: 220px; }
+.mission-banner-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* Written Expression Markers [A] ... */
+.we-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0 2px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+}
+.we-letter, .we-letter-inline {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+}
+.we-phrase {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--primary);
+}
+
+/* Error Log & Badges Showcase */
+.error-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.error-log-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.el-q {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 440px;
+}
+.el-count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-rose);
+  background: var(--accent-rose-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.badge-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.ach-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+}
+.ach-badge.unlocked {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.14));
+  border-color: rgba(14, 165, 233, 0.45);
+  color: var(--text);
+}
+.ach-badge.locked {
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+.ach-icon { font-size: 14px; }
+
+/* Learn View */
+.day-select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  max-width: 240px;
+}
+.learn-title {
+  margin: 4px 0 10px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.learn-summary {
+  margin: 0 0 16px;
+  font-size: 15.5px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.learn-points-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+.learn-subhead {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary);
+}
+.learn-points-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.learn-day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 6px;
+}
+.day-cell {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.day-cell:hover { border-color: var(--primary); color: var(--primary); }
+.day-cell.done {
+  background: var(--success-soft);
+  border-color: rgba(5, 150, 105, 0.45);
+  color: var(--success);
+}
+.day-cell.today {
+  border-color: var(--accent-amber);
+  box-shadow: inset 0 0 0 1px var(--accent-amber);
+}
+.day-cell.viewing {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Responsive adjustments for new V2 blocks */
+@media (max-width: 1080px) {
+  .mission-hero { grid-template-columns: 1fr; }
+  .mission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .mission-grid { grid-template-columns: 1fr; }
+  .streak-dual-panel { grid-template-columns: 1fr 1fr; }
+  .st-num { font-size: 22px; }
+  .bnav-item { font-size: 9.5px; padding: 5px 1px; gap: 2px; }
+  .el-q { max-width: 220px; }
 }

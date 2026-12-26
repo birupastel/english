@@ -1,0 +1,1263 @@
+[
+  {
+    "day": 1,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Parts of Speech & Struktur Dasar Kalimat",
+    "summary": "Setiap kalimat TOEFL wajib memiliki minimal satu Subject dan satu Main Verb (finite verb). Mengenali kelas kata adalah kunci utama menjawab soal Structure & Written Expression.",
+    "points": [
+      "Subject selalu berupa Noun, Pronoun, Gerund (V-ing), atau To-Infinitive.",
+      "Verb utama menunjukkan tenses dan jumlah subjek (singular/plural).",
+      "Adjective menerangkan Noun; Adverb menerangkan Verb, Adjective, atau Adverb lain.",
+      "Waspadai frasa preposisi (in the morning, of the students) karena kata di dalamnya bukan Subject."
+    ],
+    "example": "The results of the experiment (S) clearly (Adv) demonstrate (V) a significant (Adj) trend (O).",
+    "quickTip": "Saat melihat soal Structure, selalu cari dulu mana Subject dan mana Main Verb-nya sebelum melihat pilihan jawaban."
+  },
+  {
+    "day": 2,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Subject-Verb Agreement: Dasar & Prepositional Phrases",
+    "summary": "Kata kerja harus selalu sesuai dengan subjek utamanya, meskipun di antara keduanya terdapat frasa preposisi yang panjang.",
+    "points": [
+      "Subjek tunggal (singular) membutuhkan verb berakhiran -s/-es pada Simple Present, atau is/was/has.",
+      "Frasa preposisi seperti 'of the...', 'in the...', 'with...' tidak mengubah jumlah subjek.",
+      "Abaikan ekspresi 'along with', 'together with', 'as well as', dan 'accompanied by' saat menentukan jumlah verb."
+    ],
+    "example": "The box of antique silver coins (S tunggal) is (V tunggal) locked in the safe.",
+    "quickTip": "Coret sementara semua frasa dari preposisi sampai kata benda setelahnya untuk melihat pasangan Subject-Verb yang asli."
+  },
+  {
+    "day": 3,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Subject-Verb Agreement: Indefinite Pronouns & Expressions of Quantity",
+    "summary": "Beberapa kata ganti dan penunjuk jumlah memiliki aturan kesesuaian tunggal atau jamak yang sangat sering dijebak dalam TOEFL ITP.",
+    "points": [
+      "Selalu tunggal: each, every, everyone, somebody, neither, either, nothing, no one.",
+      "Selalu jamak: both, few, many, several.",
+      "Fleksibel (tergantung noun setelah 'of'): all, most, some, half, none."
+    ],
+    "example": "Each of the research proposals has been reviewed by the committee.",
+    "quickTip": "Jika melihat 'each/every/either/neither' tanpa 'or/nor', pastikan verb-nya selalu tunggal."
+  },
+  {
+    "day": 4,
+    "phase": "Foundation",
+    "skill": "Reading",
+    "title": "Skimming untuk Menemukan Main Idea",
+    "summary": "Soal Main Idea selalu muncul di nomor awal bacaan TOEFL. Teknik skimming membantu menemukan gagasan utama tanpa membaca setiap kata.",
+    "points": [
+      "Baca kalimat pertama dan terakhir dari setiap paragraf (topic sentence).",
+      "Perhatikan kata kunci yang berulang secara konsisten di seluruh teks.",
+      "Hindari pilihan jawaban yang terlalu sempit (hanya membahas satu detail) atau terlalu luas."
+    ],
+    "example": "If paragraph 1 introduces coral bleaching, paragraph 2 explains ocean warming, and paragraph 3 discusses reef conservation, the main idea covers the causes and protection against coral bleaching.",
+    "quickTip": "Untuk bacaan pendek, biasanya kalimat pertama paragraf pertama adalah lokasi paling umum dari thesis statement."
+  },
+  {
+    "day": 5,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Present Tenses: Simple Present & Present Continuous",
+    "summary": "Membedakan fakta umum/kebiasaan dari aktivitas yang sedang berlangsung sementara di waktu sekarang.",
+    "points": [
+      "Simple Present (V1/V-s) dipakai untuk fakta ilmiah, rutinitas, dan keadaan permanen (sering muncul di teks akademik).",
+      "Present Continuous (is/am/are + V-ing) dipakai untuk aksi yang sedang terjadi saat ini atau bersifat sementara.",
+      "Stative verbs (know, believe, belong, seem, understand) umumnya tidak digunakan dalam bentuk continuous."
+    ],
+    "example": "Water boils at 100 degrees Celsius under normal atmospheric pressure.",
+    "quickTip": "Di soal Reading dan Structure TOEFL, fakta ilmiah dan teori klasik hampir selalu ditulis dalam Simple Present."
+  },
+  {
+    "day": 6,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Past Tenses: Simple Past & Past Continuous",
+    "summary": "Menggunakan penanda waktu lampau dengan tepat dan membedakan aksi selesai dari aksi yang sedang berlangsung lalu terinterupsi.",
+    "points": [
+      "Simple Past (V2) wajib dipakai bersama penanda waktu lampau spesifik: in 1998, yesterday, ago, last century.",
+      "Past Continuous (was/were + V-ing) sering dipasangkan dengan Simple Past menggunakan 'when' atau 'while'.",
+      "Jangan gunakan Present Perfect (have/has + V3) jika ada waktu lampau yang jelas."
+    ],
+    "example": "While the geologists were mapping the fault line, a minor tremor struck the valley.",
+    "quickTip": "Jika ada kata 'in 19xx' atau 'ago', langsung cek apakah verb-nya sudah dalam bentuk Simple Past (V2)."
+  },
+  {
+    "day": 7,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Perfect Tenses: Present Perfect vs Past Perfect",
+    "summary": "Perfect tenses menghubungkan dua titik waktu yang berbeda—sangat penting untuk memahami kronologi di bacaan dan soal Structure.",
+    "points": [
+      "Present Perfect (has/have + V3): aksi dimulai di masa lalu dan masih berlanjut atau berdampak ke sekarang (since, for, yet, recently).",
+      "Past Perfect (had + V3): dipakai untuk aksi yang terjadi lebih dulu sebelum aksi lampau lainnya.",
+      "Past Perfect biasanya muncul bersama Simple Past dalam satu kalimat."
+    ],
+    "example": "By the time the telescope was launched in 1990, astronomers had already planned its first observations.",
+    "quickTip": "Lihat pola 'by the time + S + V2' → klausa utamanya hampir pasti memakai 'had + V3'."
+  },
+  {
+    "day": 8,
+    "phase": "Foundation",
+    "skill": "Reading",
+    "title": "Scanning untuk Factual Information (Detail Questions)",
+    "summary": "Pertanyaan detail meminta informasi spesifik yang tertulis langsung di dalam teks (According to the passage...).",
+    "points": [
+      "Tentukan kata kunci (nama, tahun, angka, istilah unik) dari pertanyaan.",
+      "Gerakkan mata cepat (scan) mencari kata kunci tersebut atau sinonimnya di teks.",
+      "Baca satu kalimat sebelum dan sesudah kata kunci untuk menghindari jebakan parafrase."
+    ],
+    "example": "Question: 'What caused the decline in beaver populations?' → Scan for 'decline', 'decrease', 'drop', or 'beaver'.",
+    "quickTip": "Jawaban benar di TOEFL hampir selalu merupakan parafrase (kalimat beda, makna sama), bukan salinan kata persis."
+  },
+  {
+    "day": 9,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Active vs Passive Voice",
+    "summary": "Passive voice sangat dominan dalam teks ilmiah dan soal Written Expression TOEFL karena berfokus pada objek atau hasil penelitian.",
+    "points": [
+      "Rumus dasar pasif: be (am/is/are/was/were/been/being) + Past Participle (V3).",
+      "Kata kerja intransitif (happen, occur, appear, rise, exist, arrive) TIDAK bisa dipasifkan.",
+      "Petunjuk pasif yang kuat adalah kata 'by + pelaku' atau subjek berupa benda mati yang menerima aksi."
+    ],
+    "example": "The ancient manuscript was discovered by archaeologists in 1947.",
+    "quickTip": "Jika melihat frasa seperti 'was occurred' atau 'is existed' di Written Expression, itu hampir pasti salah."
+  },
+  {
+    "day": 10,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Modal Verbs & Modal Perfect",
+    "summary": "Modal auxiliaries (can, could, may, might, must, should, will, would) selalu diikuti bare infinitive (V1).",
+    "points": [
+      "Jangan tambahkan -s, -ed, atau 'to' setelah modal (Salah: must to go / cans go).",
+      "Modal Perfect (modal + have + V3) menyatakan spekulasi atau penyesalan di masa lampau.",
+      "Pola pasif modal: modal + be + V3 (present/future) atau modal + have been + V3 (past)."
+    ],
+    "example": "The bridge could have been damaged by the flooding if engineers had not reinforced the pillars.",
+    "quickTip": "Selalu periksa kata setelah modal: harus V1 murni, 'be + V3', atau 'have + V3'."
+  },
+  {
+    "day": 11,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Countable vs Uncountable Nouns & Quantifiers",
+    "summary": "Salah satu jebakan paling klasik di Written Expression adalah membedakan penunjuk jumlah untuk kata benda terhitung dan tak terhitung.",
+    "points": [
+      "Countable plural: many, few, a few, fewer, number of.",
+      "Uncountable (tanpa -s): much, little, a little, less, amount of.",
+      "Uncountable yang sering menipu di TOEFL: information, equipment, research, advice, furniture, news, progress, evidence, knowledge."
+    ],
+    "example": "Although the laboratory had little funding, the team produced much useful evidence.",
+    "quickTip": "Jika melihat kata 'equipments', 'informations', atau 'evidences' di Written Expression, langsung tandai sebagai jawaban salah."
+  },
+  {
+    "day": 12,
+    "phase": "Foundation",
+    "skill": "Reading",
+    "title": "Vocabulary in Context (Sinonim Kontekstual)",
+    "summary": "Menebak arti kata akademik yang asing berdasarkan petunjuk konteks di sekitarnya tanpa bergantung pada hafalan semata.",
+    "points": [
+      "Cari petunjuk definisi langsung: tanda koma appositive, tanda kurung, atau kata 'is defined as'.",
+      "Cari petunjuk kontras: although, however, whereas, unlike, in contrast.",
+      "Coba substitusikan setiap pilihan jawaban ke dalam kalimat untuk menguji apakah maknanya logis."
+    ],
+    "example": "Unlike its arid neighbor to the west, the coastal valley receives abundant rainfall year-round. ('arid' = very dry).",
+    "quickTip": "Pilih arti yang paling sesuai dengan konteks kalimat, bukan selalu arti kamus yang paling umum."
+  },
+  {
+    "day": 13,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Articles: A, An, The, dan Zero Article",
+    "summary": "Aturan penggunaan kata sandang pada noun tunggal, jamak, dan tak terhitung dalam tulisan akademik.",
+    "points": [
+      "A/An dipakai untuk singular countable noun yang disebut pertama kali (berdasarkan bunyi vokal/konsonan, bukan huruf: an hour, a university).",
+      "The dipakai untuk benda spesifik, unik (the sun, the equator), superlative (the tallest), atau yang sudah disebut sebelumnya.",
+      "Zero article dipakai saat membicarakan benda jamak atau uncountable secara umum."
+    ],
+    "example": "An honest researcher relies on the data collected during a controlled trial.",
+    "quickTip": "Ingat bunyi awalnya: 'a European country' (bunyi /y/) dan 'an MBA degree' (bunyi /e/)."
+  },
+  {
+    "day": 14,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Pronouns & Pronoun Reference",
+    "summary": "Kata ganti harus cocok dalam jumlah (singular/plural), jenis kelamin, dan fungsinya (subject, object, possessive, reflexive).",
+    "points": [
+      "Subject pronoun (he, she, they, it) vs Object pronoun (him, her, them, it).",
+      "Possessive adjective (their, its, our) diikuti noun; Possessive pronoun (theirs, ours) berdiri sendiri.",
+      "Hati-hati membedakan 'its' (kepunyaan) dan 'it's' (it is / it has)."
+    ],
+    "example": "The committee submitted its final recommendations after reviewing every proposal.",
+    "quickTip": "Saat melihat pronoun yang digarisbawahi di Written Expression, selalu tarik garis balik ke noun yang dirujuknya."
+  },
+  {
+    "day": 15,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Gerund vs To-Infinitive",
+    "summary": "Mengetahui kapan sebuah kata kerja harus diikuti bentuk V-ing (Gerund) atau to + V1 (Infinitive).",
+    "points": [
+      "Wajib Gerund (V-ing): enjoy, avoid, finish, suggest, consider, delay, mind, keep, admit.",
+      "Wajib To-Infinitive (to + V1): decide, plan, expect, refuse, agree, promise, manage, afford.",
+      "Setelah preposisi (in, on, at, of, for, by, without, about) selalu gunakan Gerund (V-ing)."
+    ],
+    "example": "Scientists avoid making hasty conclusions without verifying their data.",
+    "quickTip": "Pola 'look forward to', 'used to (terbiasa)', dan 'object to' diikuti V-ing karena 'to' di sana adalah preposisi."
+  },
+  {
+    "day": 16,
+    "phase": "Foundation",
+    "skill": "Reading",
+    "title": "Reference Questions (Pronoun Referent)",
+    "summary": "Pertanyaan jenis 'The word \"they\" in line 4 refers to...' menguji kemampuan melacak kohesi antar kalimat.",
+    "points": [
+      "Periksa apakah pronoun tersebut tunggal (it, this, that) atau jamak (they, them, these, those).",
+      "Cari kata benda (noun) dengan jumlah yang cocok di kalimat yang sama atau satu kalimat sebelumnya.",
+      "Masukkan noun kandidat ke posisi pronoun dan baca ulang apakah kalimatnya masuk akal."
+    ],
+    "example": "Early astronomers tracked planets with simple lenses, but they lacked the precision of modern optics. ('they' = early astronomers).",
+    "quickTip": "Eliminasi langsung pilihan jawaban yang jumlahnya (tunggal/jamak) tidak cocok dengan pronoun."
+  },
+  {
+    "day": 17,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Adjective vs Adverb (Word Form I)",
+    "summary": "Word Form adalah salah satu kesalahan terbanyak di bagian Written Expression TOEFL ITP.",
+    "points": [
+      "Adjective menerangkan noun atau muncul setelah linking verbs (be, seem, appear, become, feel, look, smell, taste).",
+      "Adverb (umumnya berakhiran -ly) menerangkan action verb, adjective, atau adverb lain.",
+      "Pengecualian adverb tanpa -ly: fast, hard, late, early, well."
+    ],
+    "example": "The turbine operates remarkably efficiently even under extreme temperatures.",
+    "quickTip": "Setelah 'be/seem/become', pastikan memakai Adjective; jika menjelaskan cara melakukan aksi (action verb), pakai Adverb."
+  },
+  {
+    "day": 18,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Word Form II: Noun, Verb, Adjective Suffixes",
+    "summary": "Mengenali akhiran kata (suffix) membantu menentukan fungsi kata secara instan bahkan jika kamu tidak tahu artinya.",
+    "points": [
+      "Akhiran Noun: -tion, -sion, -ment, -ness, -ity, -ance, -ence, -er/-or, -ist.",
+      "Akhiran Adjective: -al, -ic, -ive, -ous, -ful, -less, -able, -ible, -ent, -ant.",
+      "Akhiran Verb: -ize, -ify, -ate, -en."
+    ],
+    "example": "Economic (Adj) development (N) depends on the modernization (N) of rural infrastructure.",
+    "quickTip": "Lihat kata sebelum dan sesudah garis bawah: setelah 'the/a/an/possessive' sebelum preposisi biasanya harus berupa Noun."
+  },
+  {
+    "day": 19,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Participle Adjectives (-ing vs -ed)",
+    "summary": "Membedakan present participle (-ing) dan past participle (-ed) saat berfungsi sebagai kata sifat.",
+    "points": [
+      "V-ing (aktif): menyatakan hal yang melakukan aksi atau menimbulkan perasaan (an interesting book, a growing economy).",
+      "V3/-ed (pasif): menyatakan hal yang dikenai aksi atau merasakan sesuatu (a written report, an excited student).",
+      "Gunakan logika makna: apakah noun tersebut 'melakukan' atau 'dikenai'?"
+    ],
+    "example": "The newly discovered species thrives in rapidly warming ocean currents.",
+    "quickTip": "Tanya ke noun-nya: buku 'menarik' (interesting) vs siswa 'tertarik' (interested)."
+  },
+  {
+    "day": 20,
+    "phase": "Foundation",
+    "skill": "Reading",
+    "title": "Negative Factual Information (NOT / EXCEPT)",
+    "summary": "Pertanyaan 'All of the following are true EXCEPT...' meminta kamu mencari satu pilihan yang salah atau tidak disebutkan di teks.",
+    "points": [
+      "Pindai satu per satu pilihan jawaban (A–D) kembali ke dalam bacaan.",
+      "Coret tiga pilihan yang sesuai dengan isi teks; satu yang tersisa adalah jawabannya.",
+      "Hati-hati dengan kata ekstrem seperti 'always', 'never', 'only', 'all' di opsi jawaban."
+    ],
+    "example": "If the passage says 'some birds migrate south', an option saying 'all birds migrate south' is the EXCEPT answer.",
+    "quickTip": "Jangan terburu-buru memilih opsi pertama yang tampak asing—pastikan tiga opsi lainnya benar-benar didukung teks."
+  },
+  {
+    "day": 21,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Coordinating Conjunctions (FANBOYS)",
+    "summary": "Menghubungkan dua klausa setara (independent clauses) dengan benar tanpa membuat comma splice atau run-on sentence.",
+    "points": [
+      "FANBOYS: For, And, Nor, But, Or, Yet, So.",
+      "Wajib didahului koma jika menghubungkan dua kalimat lengkap (S + V, but S + V).",
+      "Dua kalimat tidak boleh hanya disambung dengan koma tanpa konjungsi (comma splice)."
+    ],
+    "example": "Solar energy is renewable, yet its initial installation cost remains relatively high.",
+    "quickTip": "Hitung jumlah Subject-Verb dalam satu kalimat: jika ada 2 klausa, wajib ada 1 connector."
+  },
+  {
+    "day": 22,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Subordinating Conjunctions (Adverb Clauses)",
+    "summary": "Menghubungkan klausa utama dan anak kalimat untuk menyatakan waktu, sebab-akibat, syarat, atau kontras.",
+    "points": [
+      "Kontras: although, even though, though, while, whereas (+ S + V).",
+      "Sebab: because, since, as (+ S + V) — bedakan dari 'because of' / 'due to' (+ Noun).",
+      "Waktu: before, after, until, as soon as, once, whenever (+ S + V)."
+    ],
+    "example": "Although the signal was weak, the rover successfully transmitted the panoramic images.",
+    "quickTip": "Selalu cek perbedaan: 'because/although' + S+V vs 'because of/despite/in spite of' + Noun/V-ing."
+  },
+  {
+    "day": 23,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Correlative Conjunctions & Paired Structures",
+    "summary": "Pasangan kata hubung yang harus selalu muncul bersama secara tepat dan menjaga struktur paralel.",
+    "points": [
+      "both ... and ... (verb selalu jamak jika jadi subjek).",
+      "either ... or ... / neither ... nor ... / not only ... but also ... (verb mengikuti subjek terdekat).",
+      "Bentuk kata setelah pasangan pertama dan kedua wajib sama (parallel)."
+    ],
+    "example": "Neither the professor nor the graduate assistants were aware of the schedule change.",
+    "quickTip": "Jika melihat 'either... and' atau 'both... or' di Written Expression, itu pasti salah pasangan."
+  },
+  {
+    "day": 24,
+    "phase": "Foundation",
+    "skill": "Reading",
+    "title": "Organization & Structure of Passages",
+    "summary": "Memahami hubungan antar paragraf (sebab-akibat, kronologi, perbandingan, masalah-solusi) untuk soal organisasi teks.",
+    "points": [
+      "Perhatikan kata transisi di awal paragraf: However, Furthermore, Consequently, In addition, For example.",
+      "Identifikasi pola umum: Definition → Example, Theory → Evidence, Problem → Solution.",
+      "Pahami fungsi paragraf kedua terhadap paragraf pertama."
+    ],
+    "example": "Paragraph 1 states a historical mystery; Paragraph 2 presents a modern hypothesis that explains it.",
+    "quickTip": "Baca cukup kalimat pertama tiap paragraf untuk melihat alur organisasi seluruh teks."
+  },
+  {
+    "day": 25,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Comparatives & Superlatives",
+    "summary": "Aturan perbandingan dua hal (comparative) dan lebih dari dua hal (superlative) yang kerap diuji di TOEFL.",
+    "points": [
+      "Kata pendek (1 suku kata): -er + than / the + -est. Kata panjang: more/less + adj + than / the most/least + adj.",
+      "Jangan gunakan double comparative (Salah: more faster, most tallest).",
+      "Gunakan 'the' + comparative untuk pola perbandingan ganda: The more..., the better..."
+    ],
+    "example": "The higher the altitude is, the lower the atmospheric pressure becomes.",
+    "quickTip": "Begitu melihat 'than', cari bentuk -er/more/less; begitu melihat 'of the three/in the world', cari bentuk -est/most/least."
+  },
+  {
+    "day": 26,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Parallel Structure",
+    "summary": "Semua item dalam sebuah daftar atau perbandingan wajib memiliki bentuk gramatikal yang sama persis.",
+    "points": [
+      "Seri noun: apples, oranges, and bananas.",
+      "Seri gerund: reading, writing, and speaking.",
+      "Seri infinitive: to analyze, to interpret, and to present (atau to analyze, interpret, and present)."
+    ],
+    "example": "Effective leaders must be able to communicate clearly, listen actively, and adapt quickly.",
+    "quickTip": "Saat melihat 'and', 'but', atau 'or', langsung periksa bentuk kata di kiri dan kanannya apakah sudah setara."
+  },
+  {
+    "day": 27,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Appositives & Eliminasi Subjek Ganda",
+    "summary": "Appositive adalah frasa kata benda yang memberi keterangan tambahan bagi subjek di sebelahnya dan biasanya diapit koma.",
+    "points": [
+      "Appositive bukan Subject kedua dan tidak membutuhkan verb sendiri.",
+      "Pola: Subject, appositive noun phrase, Verb...",
+      "Appositive juga bisa diletakkan di awal kalimat sebelum subjek utama: A skilled botanist, Dr. Lee discovered..."
+    ],
+    "example": "Mount Merapi, one of the most active volcanoes in Indonesia, erupts periodically.",
+    "quickTip": "Jika ada dua koma di tengah kalimat antara subjek dan verb, cek apakah isinya hanya informasi tambahan (appositive)."
+  },
+  {
+    "day": 28,
+    "phase": "Foundation",
+    "skill": "Reading",
+    "title": "Inference Dasar (Menyimpulkan Informasi Tersirat)",
+    "summary": "Soal inference menanyakan apa yang bisa disimpulkan secara logis dari teks meski tidak ditulis secara literal.",
+    "points": [
+      "Waspadai kata 'infer', 'imply', 'suggest', atau 'most likely'.",
+      "Kesimpulan harus berpegang ketat pada fakta di teks—jangan menambahkan asumsi pribadi dari luar.",
+      "Hindari pilihan yang terlalu ekstrem atau berlawanan dengan nada penulis."
+    ],
+    "example": "Text: 'The city built three new subway lines to ease traffic.' → Inference: 'Traffic congestion was previously a problem.'",
+    "quickTip": "Jawaban inference yang benar biasanya satu langkah logis sangat dekat dari kalimat di teks."
+  },
+  {
+    "day": 29,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Prepositions of Time, Place, & Idiomatic Prepositions",
+    "summary": "Preposisi sering kali tidak dapat diterjemahkan mentah dari Bahasa Indonesia dan harus dihafal sebagai kolokasi.",
+    "points": [
+      "Waktu: in (bulan, tahun, abad), on (hari, tanggal), at (jam spesifik).",
+      "Tempat: in (negara/kota/ruang tertutup), on (permukaan/jalan), at (titik spesifik/alamat lengkap).",
+      "Kolokasi umum TOEFL: depend on, consist of, capable of, responsible for, interested in, different from."
+    ],
+    "example": "The symposium will take place at the main auditorium on Monday morning in July.",
+    "quickTip": "Catat preposisi pasangan verb/adjective yang salah saat latihan ke dalam Error Log agar cepat hafal."
+  },
+  {
+    "day": 30,
+    "phase": "Foundation",
+    "skill": "Grammar",
+    "title": "Review & Evaluasi Fase Foundation (Day 1–30)",
+    "summary": "Saatnya menguji penguasaan fondasi grammar ITP, konektor kalimat, dan teknik dasar Reading sebelum masuk ke strategi tingkat lanjut.",
+    "points": [
+      "Pastikan kamu sudah refleks mencari Subject-Verb di setiap kalimat panjang.",
+      "Evaluasi topik yang paling sering salah di Error Log selama 30 hari pertama.",
+      "Target akurasi sebelum lanjut ke Fase Strategy: minimal 70% pada soal Structure dasar."
+    ],
+    "example": "Checklist: Agreement, Tenses, Passive, Word Form, Connectors, Parallel Structure, Main Idea & Detail Reading.",
+    "quickTip": "Luangkan waktu mengulang 2–3 hari materi tersulitmu sebelum melangkah ke Day 31."
+  },
+  {
+    "day": 31,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Adjective Clauses (Who, Whom, Which, That, Whose)",
+    "summary": "Adjective clause menerangkan noun di depannya dan wajib memiliki connector yang sesuai dengan jenis kata benda serta posisinya sebagai subjek atau objek.",
+    "points": [
+      "who (subjek orang), whom (objek orang), which (benda/hewan), that (orang atau benda pada klausa pembatas), whose (kepemilikan).",
+      "Setelah koma (non-restrictive clause), gunakan 'which' atau 'who', JANGAN gunakan 'that'.",
+      "Pastikan tidak ada pengulangan pronoun di dalam adjective clause (Salah: the book which I bought it)."
+    ],
+    "example": "The geologist who discovered the crater received an international award.",
+    "quickTip": "Lihat apakah di dalam klausa setelah connector sudah ada Subject dan Verb lengkap atau belum—jika belum ada Subject, pilih 'who/which/that'."
+  },
+  {
+    "day": 32,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Reduced Adjective Clauses (Active & Passive)",
+    "summary": "TOEFL ITP sangat sering memendekkan adjective clause dengan membuang connector dan auxiliary verb agar kalimat lebih padat.",
+    "points": [
+      "Makna aktif: hapus who/which/that (+ be), ubah verb menjadi V-ing (present participle).",
+      "Makna pasif: hapus who/which/that + be, sisakan V3 (past participle).",
+      "Cek apakah noun yang diterangkan 'melakukan' (V-ing) atau 'dikenai' (V3) aksi."
+    ],
+    "example": "The samples collected from the glacier (pasif, dari 'which were collected') revealed trapped carbon dioxide.",
+    "quickTip": "Hati-hati dengan jebakan dua Main Verb: jika sudah ada Main Verb di belakang, bagian yang rumpang di tengah biasanya berupa V-ing atau V3."
+  },
+  {
+    "day": 33,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Noun Clauses sebagai Subject & Object",
+    "summary": "Noun clause berfungsi sebagai satu kesatuan Subject atau Object dan sering diawali oleh that, what, how, why, when, where, whether, atau if.",
+    "points": [
+      "Urutan kata di dalam noun clause wajib berupa kalimat pernyataan (Connector + S + V), BUKAN urutan tanya (Connector + Aux + S + V).",
+      "Jika noun clause menjadi Subject, verb utama kalimat selalu tunggal (singular).",
+      "Kata 'what' berarti 'the thing that', sehingga sering menjadi subjek sekaligus connector dalam klausa itu sendiri."
+    ],
+    "example": "How the ancient builders transported the massive stones remains a mystery to archaeologists.",
+    "quickTip": "Jika melihat 'what/where/how' di tengah kalimat (bukan kalimat tanya), pastikan langsung diikuti Subject + Verb, bukan do/does/did/is."
+  },
+  {
+    "day": 34,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Reduced Adverb Clauses",
+    "summary": "Adverb clause (diawali although, while, when, before, after, if, because) dapat diringkas jika subjeknya sama dengan subjek di klausa utama.",
+    "points": [
+      "Hapus subjek di anak kalimat dan ubah verb menjadi V-ing (aktif) atau V3 (pasif).",
+      "Conjunction seperti although, while, when, before, after boleh tetap dipertahankan atau dihapus.",
+      "Subjek di klausa utama wajib cocok dengan pelaku aksi pada frasa yang diringkas."
+    ],
+    "example": "Although initially rejected by critics, the theory eventually gained widespread acceptance.",
+    "quickTip": "Setelah connector 'while/when/although/if' tanpa diikuti Subject, hanya V-ing, V3, atau Adjective yang benar."
+  },
+  {
+    "day": 35,
+    "phase": "Strategy",
+    "skill": "Listening",
+    "title": "Listening Part A: Focus on the Second Speaker",
+    "summary": "Pada Short Conversation TOEFL ITP Part A, hampir seluruh jawaban benar berasal dari makna kalimat yang diucapkan oleh pembicara kedua.",
+    "points": [
+      "Dengarkan pembicara pertama sebagai konteks situasi saja.",
+      "Pusatkan perhatian penuh pada ide utama, sikap, atau keputusan pembicara kedua.",
+      "Jangan memilih jawaban yang hanya mengulang kata dari pembicara pertama."
+    ],
+    "example": "M: Did you enjoy the chemistry lecture? W: I could barely keep my eyes open. → Meaning: She found the lecture boring.",
+    "quickTip": "Biasakan menandai kalimat pembicara kedua dalam pikiran sebagai satu kalimat simpulan singkat."
+  },
+  {
+    "day": 36,
+    "phase": "Strategy",
+    "skill": "Listening",
+    "title": "Listening Part A: Synonyms & Restatement",
+    "summary": "Jawaban benar di Listening Part A biasanya merupakan parafrase dari kalimat pembicara kedua menggunakan sinonim.",
+    "points": [
+      "Ubah kata kunci pembicara kedua menjadi sinonim yang paling umum.",
+      "Hati-hati dengan frasa negatif ganda atau antonim: 'not inexpensive' = 'expensive', 'hardly ever' = 'rarely'.",
+      "Pilihan yang mengulang kata persis dari audio justru paling sering menjadi pengecoh."
+    ],
+    "example": "W: I'm really tight on time this week. → Restatement: She has a very busy schedule.",
+    "quickTip": "Jika sebuah opsi terdengar 'terlalu mirip kata-katanya' dengan audio, curigai sebagai jebakan."
+  },
+  {
+    "day": 37,
+    "phase": "Strategy",
+    "skill": "Listening",
+    "title": "Listening Part A: Avoiding Similar Sounds",
+    "summary": "ETS sengaja menyisipkan kata yang terdengar mirip secara bunyi dengan kata di audio untuk menjebak pendengar yang kurang fokus pada makna.",
+    "points": [
+      "Waspadai pasangan bunyi mirip: desert/dessert, affect/effect, rent/tent, weak/week, check/tech, hair/air.",
+      "Dengarkan keseluruhan kalimat dan konteksnya, bukan satu kata tunggal.",
+      "Coret opsi yang mengandung kata berbunyi mirip namun maknanya melenceng dari topik."
+    ],
+    "example": "Audio mentions 'searching for a new apartment' → Trap option mentions 'departing for a trip' ('apartment' vs 'departing').",
+    "quickTip": "Selalu utamakan kesesuaian konteks kalimat secara utuh daripada menangkap satu kata yang terdengar akrab."
+  },
+  {
+    "day": 38,
+    "phase": "Strategy",
+    "skill": "Listening",
+    "title": "Listening Part A: Idioms & Two-Part Verbs",
+    "summary": "Dialog pendek kampus di TOEFL ITP dipenuhi idiom dan phrasal verb yang maknanya tidak bisa diartikan per kata.",
+    "points": [
+      "Idiom populer TOEFL: piece of cake (mudah), under the weather (kurang sehat), call it a day (berhenti kerja), on the tip of my tongue (hampir ingat).",
+      "Phrasal verb populer: put off (menunda), look up (mencari info), run out of (kehabisan), figure out (memahami), turn down (menolak).",
+      "Jika tidak tahu arti idiomnya, tebak dari nada suara (senang, kecewa, terkejut, ragu) dan konteks pembicara pertama."
+    ],
+    "example": "M: Are you going to submit your draft tonight? W: I'm still pulling it together. → Meaning: She hasn't finished organizing her draft yet.",
+    "quickTip": "Buat daftar khusus phrasal verb dan idiom yang muncul di Listening untuk dihafal di sela-sela flashcard."
+  },
+  {
+    "day": 39,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Inversion I: After Place Expressions & Negative Expressions",
+    "summary": "Pada kondisi tertentu, posisi Verb/Auxiliary diletakkan di depan Subject (dibalik seperti kalimat tanya) meskipun kalimatnya adalah pernyataan.",
+    "points": [
+      "Negative expressions di awal kalimat (Never, Rarely, Seldom, Hardly, Only, Not only, Little, Nowhere) → Auxiliary + S + V.",
+      "Place expressions di awal kalimat (On the hill, In the forest, Behind the desk) → Verb + S (jika tidak ada objek dan berupa verb intransitif/be).",
+      "Pastikan tanda bacanya tetap titik (.), bukan tanda tanya (?)."
+    ],
+    "example": "Rarely does such a well-preserved fossil appear in coastal sediment.",
+    "quickTip": "Begitu melihat 'Never / Rarely / Only when / Not only' di awal kalimat, langsung cari pilihan dengan urutan 'do/does/did/is/was/has/had + S'."
+  },
+  {
+    "day": 40,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Inversion II: Conditionals & Comparisons",
+    "summary": "Inversi juga sering muncul dalam kalimat pengandaian (menghilangkan 'if') dan sesudah struktur perbandingan.",
+    "points": [
+      "If S had V3 → Had S V3 (Type 3). If S should V1 → Should S V1 (Type 1). If S were → Were S (Type 2).",
+      "Di dalam perbandingan (than / as), inversi bersifat opsional namun sangat umum dalam bahasa tulis akademik.",
+      "Jangan pernah menggabungkan 'If' dengan bentuk inversi (Salah: If had he studied...)."
+    ],
+    "example": "Had the researchers calibrated the sensor earlier, the error would have been avoided.",
+    "quickTip": "Jika kalimat dimulai dengan 'Had / Were / Should' diikuti Subject dan ada 'would/will' di klausa kedua, itu adalah conditional tanpa 'if'."
+  },
+  {
+    "day": 41,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Conditional Sentences (Types 0, 1, 2, 3 & Mixed)",
+    "summary": "Memastikan pasangan tenses antara if-clause dan main clause selalu konsisten sesuai tingkat kenyataan situasi.",
+    "points": [
+      "Type 0 (fakta): If + V1, V1. Type 1 (nyata masa depan): If + V1, will/can + V1.",
+      "Type 2 (tidak nyata sekarang): If + V2/were, would/could + V1.",
+      "Type 3 (tidak nyata masa lalu): If + had V3, would/could have + V3."
+    ],
+    "example": "If the temperature drops below zero, the liquid solidifies rapidly.",
+    "quickTip": "Cek satu sisi klausa dulu: jika ada 'would have + V3', pasangan if-nya pasti 'had + V3' (bukan 'would have')."
+  },
+  {
+    "day": 42,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Wishes & Subjunctive Mood",
+    "summary": "Kata kerja seperti wish, demand, insist, suggest, recommend, dan adjective penting (essential, imperative, crucial) memicu aturan verb khusus.",
+    "points": [
+      "Wish: masa sekarang pakai V2/were (I wish I were there); masa lalu pakai had V3.",
+      "Subjunctive noun clause setelah suggest/demand/recommend/essential + that + S + V1 (bare infinitive, tanpa -s, tanpa -ed).",
+      "Bentuk negatif subjunctive: that + S + not + V1 (bukan 'don't/doesn't')."
+    ],
+    "example": "The board recommended that every applicant submit (bukan submits) the revised budget by Friday.",
+    "quickTip": "Pada pola 'essential/important/suggest + that + S', jangan terkecoh subjek tunggal—verb-nya selalu V1 murni atau 'be'."
+  },
+  {
+    "day": 43,
+    "phase": "Strategy",
+    "skill": "Reading",
+    "title": "Sentence Insertion Questions (iBT)",
+    "summary": "Soal ini meminta kamu menyisipkan satu kalimat ke salah satu dari 4 kotak [■] yang paling kohesif secara logika.",
+    "points": [
+      "Periksa petunjuk pronoun (this, these, such, they, it) di kalimat yang akan disisipkan—rujukannya harus ada di kalimat tepat sebelumnya.",
+      "Periksa kata transisi (However, For example, Therefore, Consequently) untuk melihat hubungan kontras/contoh/akibat.",
+      "Pastikan kalimat sebelum dan sesudah kotak membentuk jembatan ide yang mulus."
+    ],
+    "example": "Sentence: 'These instruments, however, were too fragile for field expeditions.' → Harus diletakkan tepat setelah kalimat yang menyebut nama alat-alatnya.",
+    "quickTip": "Cari pasangan 'kata benda umum' di kalimat sebelumnya dengan 'this/these + kata benda' di kalimat sisipan."
+  },
+  {
+    "day": 44,
+    "phase": "Strategy",
+    "skill": "Reading",
+    "title": "Sentence Simplification / Paraphrase (iBT)",
+    "summary": "Memilih satu kalimat pendek yang merangkum seluruh makna esensial dari satu kalimat panjang yang disorot (highlighted) di teks.",
+    "points": [
+      "Pecah kalimat asli menjadi inti: Subject + Verb + hubungan logis (sebab-akibat, kontras, syarat).",
+      "Coret pilihan yang menghilangkan ide utama atau mengubah hubungan logis (misal kontras diubah jadi sebab-akibat).",
+      "Coret pilihan yang menambahkan informasi baru yang tidak ada di kalimat asli."
+    ],
+    "example": "Original: 'Although glaciers retreat slowly, their melting poses severe long-term threats to coastal cities.' → Key: contrast (slow retreat vs serious coastal threat).",
+    "quickTip": "Selalu cek apakah kata hubung utama (although, because, unless) masih punya makna yang setara di pilihan jawaban."
+  },
+  {
+    "day": 45,
+    "phase": "Strategy",
+    "skill": "Reading",
+    "title": "Rhetorical Purpose (Why does the author mention...)",
+    "summary": "Pertanyaan ini tidak menanyakan APA isi kalimatnya, melainkan MENGAPA penulis memasukkannya ke paragraf tersebut.",
+    "points": [
+      "Baca kalimat tepat sebelum detail yang ditanyakan—biasanya berisi klaim atau ide utama yang sedang didukung.",
+      "Identifikasi fungsinya: to illustrate/give an example, to contrast, to refute a theory, to clarify a concept, to emphasize.",
+      "Hindari opsi yang hanya mengulang fakta tanpa menjelaskan tujuannya."
+    ],
+    "example": "If the author claims volcanic soil is fertile and then mentions Java's rice harvests, the purpose is 'to provide an example of the benefits of volcanic soil'.",
+    "quickTip": "Mulai analisis dengan bertanya: 'Apakah detail ini menjadi contoh, bukti, pengecualian, atau pembanding dari kalimat sebelumnya?'"
+  },
+  {
+    "day": 46,
+    "phase": "Strategy",
+    "skill": "Reading",
+    "title": "Tone, Attitude & Intended Audience",
+    "summary": "Menilai sikap penulis (netral, kritis, antusias, skeptis) dan sasaran pembaca melalui pilihan kata sifat serta kata keterangan di teks.",
+    "points": [
+      "Sebagian besar teks akademik TOEFL bersikap objective, informative, atau neutral.",
+      "Waspadai kata sifat bermuatan emosi: remarkably, unfortunately, flawed, impressive, doubtful.",
+      "Audience ditentukan dari tingkat kerumitan istilah (general public vs specialized scholars)."
+    ],
+    "example": "Words like 'documented', 'measured', and 'observed' signal an objective, analytical tone.",
+    "quickTip": "Coret opsi sikap yang ekstrem (angry, sarcastic, overly emotional) kecuali benar-benar terlihat jelas di teks."
+  },
+  {
+    "day": 47,
+    "phase": "Strategy",
+    "skill": "Listening",
+    "title": "Listening Part B: Anticipating Topics in Long Conversations",
+    "summary": "Dalam percakapan panjang (kampus), 10–15 detik pertama hampir selalu memberi tahu siapa pembicaranya, di mana, dan apa masalah utamanya.",
+    "points": [
+      "Identifikasi 3 hal sejak awal: Who, Where, dan Main Problem/Goal.",
+      "Catat perubahan rencana, jadwal, atau syarat yang disebutkan salah satu pembicara.",
+      "Urutan pertanyaan pada umumnya mengikuti alur kronologis percakapan."
+    ],
+    "example": "Student visits advisor about dropping a course → listen for the deadline, consequence on credits, and alternative course.",
+    "quickTip": "Pada TOEFL ITP, baca sekilas pilihan jawaban sebelum audio mulai untuk memprediksi topik yang akan dibahas."
+  },
+  {
+    "day": 48,
+    "phase": "Strategy",
+    "skill": "Listening",
+    "title": "Listening Part C & iBT Lectures: Note-Taking Framework",
+    "summary": "Kuliah akademik berlangsung beberapa menit; mencatat kata kunci dan struktur (bukan menyalin kalimat penuh) adalah kunci akurasi.",
+    "points": [
+      "Gunakan singkatan dan simbol: → (sebab-akibat), ↑/↓ (naik/turun), ≠ (berbeda), ex (contoh), w/ (dengan).",
+      "Bagi catatan menjadi 3 kolom sederhana: Main Topic, Key Points/Reasons, Examples/Exceptions.",
+      "Fokus pada definisi, perbandingan dua teori, dan penekanan dari dosen ('What's important here is...')."
+    ],
+    "example": "Bio: corals → algae symbio. temp↑ → bleach (lose color) → ex: 2016 event.",
+    "quickTip": "Jangan berhenti mendengarkan hanya karena gagal menulis satu kata; langsung lanjut ke ide berikutnya."
+  },
+  {
+    "day": 49,
+    "phase": "Strategy",
+    "skill": "Listening",
+    "title": "Speaker Attitude, Function & Organization (iBT)",
+    "summary": "Pada TOEFL iBT, beberapa pertanyaan memutar ulang cuplikan pendek untuk menanyakan maksud tersirat, sikap, atau fungsi ucapan dosen.",
+    "points": [
+      "Perhatikan intonasi suara: keraguan, antusiasme, penekanan, atau koreksi diri ('Wait, actually...').",
+      "Fungsi umum: memberi contoh, mengecek pemahaman mahasiswa, mengalihkan topik, atau menyangkal asumsi umum.",
+      "Gunakan konteks sebelum cuplikan tersebut diucapkan."
+    ],
+    "example": "Professor says: 'Now, don't mix this up with the earlier model.' → Function: to warn students against a common confusion.",
+    "quickTip": "Ucapkan ulang nada pembicara dalam hati untuk menangkap apakah ia setuju, skeptis, atau sekadar bercanda."
+  },
+  {
+    "day": 50,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Confusing Pairs: Make/Do, Other/Another, Like/Alike, Rise/Raise",
+    "summary": "Pasangan kata yang maknanya berdekatan namun penggunaannya berbeda secara gramatikal sangat sering diuji di Written Expression.",
+    "points": [
+      "make (menciptakan/keputusan: make progress, make a mistake) vs do (aktivitas/tugas: do research, do a favor).",
+      "another (+ singular countable) vs other (+ plural/uncountable) vs others (berdiri sendiri jamak).",
+      "rise (intransitif, tanpa objek: prices rise) vs raise (transitif, butuh objek: raise prices)."
+    ],
+    "example": "The agency decided to raise the grant limit because another group of researchers needed extra funding.",
+    "quickTip": "Jika melihat 'alike', pastikan posisinya setelah linking verb (tanpa noun langsung di belakangnya)."
+  },
+  {
+    "day": 51,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Causative Verbs (Make, Have, Let, Get, Help)",
+    "summary": "Causative verbs menyatakan seseorang menyuruh, membiarkan, atau meminta orang lain melakukan suatu aksi.",
+    "points": [
+      "make / let / have + person + V1 (bare infinitive).",
+      "get + person + to V1 (to-infinitive).",
+      "have / get + thing (pasif) + V3 (Past Participle)."
+    ],
+    "example": "The professor had the students revise their bibliography before submitting the paper.",
+    "quickTip": "Cek apakah objeknya orang (aktif) atau benda (pasif): 'have the report typed' (V3) vs 'have him type' (V1)."
+  },
+  {
+    "day": 52,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Dangling & Misplaced Modifiers",
+    "summary": "Frasa penjelas di awal kalimat harus langsung diikuti oleh kata benda (subjek) yang memang diterangkannya.",
+    "points": [
+      "Jika kalimat dimulai dengan 'Walking down the street,...', subjek setelah koma wajib manusia yang berjalan.",
+      "Salah: 'After completing the experiment, the results were published.' (results tidak bisa melakukan eksperimen).",
+      "Benar: 'After completing the experiment, the team published the results.'"
+    ],
+    "example": "Using satellite imagery, scientists accurately mapped the deforestation rate.",
+    "quickTip": "Selalu uji kecocokan logika antara frasa sebelum koma dan subjek tepat setelah koma."
+  },
+  {
+    "day": 53,
+    "phase": "Strategy",
+    "skill": "Speaking",
+    "title": "Independent Speaking: Struktur P-R-E-P (45 Detik)",
+    "summary": "Jawaban Speaking 45 detik membutuhkan kerangka yang jelas agar tidak kehabisan ide atau melenceng dari waktu.",
+    "points": [
+      "Point (5 detik): nyatakan posisi/pilihanmu secara langsung.",
+      "Reason 1 + Example 1 (18 detik): satu alasan jelas dengan contoh konkret pribadi.",
+      "Reason 2 + Example 2 (17 detik) + Conclusion singkat (5 detik)."
+    ],
+    "example": "I prefer studying in groups because it helps me stay motivated. For instance, when preparing for exams last semester...",
+    "quickTip": "Jangan buang waktu mengulang pertanyaan; langsung masuk ke kalimat posisi di detik ke-1."
+  },
+  {
+    "day": 54,
+    "phase": "Strategy",
+    "skill": "Speaking",
+    "title": "Integrated Speaking: Merangkum Bacaan & Dialog Kampus",
+    "summary": "Tugas ini menguji kemampuan menggabungkan pengumuman tertulis (bacaan) dan pendapat/alasan seorang mahasiswa (audio).",
+    "points": [
+      "Habiskan 10–15 detik pertama untuk merangkum inti perubahan di bacaan.",
+      "Gunakan sisa 45 detik untuk menjelaskan sikap pembicara (agrees/disagrees) beserta 2 alasan utamanya.",
+      "Hindari menambahkan opini pribadimu sendiri."
+    ],
+    "example": "The notice announces that the library will extend its hours. The man strongly supports this idea for two reasons. First...",
+    "quickTip": "Gunakan catatan sederhana berbentuk huruf T: kiri = bacaan, kanan = 2 alasan pembicara."
+  },
+  {
+    "day": 55,
+    "phase": "Strategy",
+    "skill": "Speaking",
+    "title": "Speaking Pronunciation, Intonation & Fluency Fillers",
+    "summary": "Penilai TOEFL iBT tidak menuntut aksen native, melainkan kejelasan artikulasi, ritme yang alami, dan alur bicara lancar.",
+    "points": [
+      "Kurangi jeda panjang dan 'uh/um'; ganti dengan jeda napas pendek atau transisi alami ('Actually,', 'In addition,').",
+      "Berikan penekanan suara pada kata benda, kata kerja utama, dan kata kunci kontras.",
+      "Rekam suaramu sendiri 1x sehari untuk mendengar apakah kecepatan bicaramu sudah nyaman."
+    ],
+    "example": "Focus on clear ending consonants (-s, -ed, -t, -d) so tense and plural forms stay audible.",
+    "quickTip": "Berbicara sedikit lebih lambat namun jelas jauh lebih tinggi skornya daripada cepat tapi banyak terpotong."
+  },
+  {
+    "day": 56,
+    "phase": "Strategy",
+    "skill": "Speaking",
+    "title": "LPDP Interview Angle: Study Plan & Career Vision",
+    "summary": "Menyelaraskan kemampuan bahasa Inggris akademik dengan kebutuhan menjawab pertanyaan wawancara beasiswa LPDP secara terstruktur.",
+    "points": [
+      "Hubungkan latar belakangmu saat ini → masalah nyata yang ingin diatasi → jurusan tujuan → dampak bagi Indonesia.",
+      "Gunakan action verbs yang kuat: initiate, implement, collaborate, evaluate, scale up.",
+      "Jawab secara ringkas dalam 60–90 detik agar pewawancara tetap fokus pada poin utamamu."
+    ],
+    "example": "I intend to pursue a master's degree in Educational Technology to address digital literacy gaps in regional schools.",
+    "quickTip": "Selalu siapkan satu contoh pencapaian nyata (angka atau hasil konkret) untuk membuktikan setiap klaimmu."
+  },
+  {
+    "day": 57,
+    "phase": "Strategy",
+    "skill": "Reading",
+    "title": "Prose Summary Questions (iBT)",
+    "summary": "Pertanyaan terakhir di Reading iBT ini bernilai lebih tinggi: memilih 3 dari 6 pernyataan yang merangkum ide utama seluruh teks.",
+    "points": [
+      "Tiga jawaban benar selalu mewakili ide besar yang dibahas panjang lebar (bukan detail minor satu kalimat).",
+      "Coret opsi yang mengandung fakta salah/bertentangan dengan teks.",
+      "Coret opsi yang benar secara fakta tetapi terlalu spesifik atau hanya contoh kecil."
+    ],
+    "example": "Tanyakan pada tiap opsi: 'Apakah teks ini memiliki minimal satu paragraf khusus yang mendukung ide ini?'",
+    "quickTip": "Gunakan catatan garis besar paragraf dari saat kamu menjawab soal Main Idea di nomor pertama."
+  },
+  {
+    "day": 58,
+    "phase": "Strategy",
+    "skill": "Listening",
+    "title": "Listening Part A: Negatives, Suggestions & Assumptions",
+    "summary": "Tiga pola khusus di Part A TOEFL ITP yang sangat sering menghasilkan jebakan jika didengar terburu-buru.",
+    "points": [
+      "Double negative / negative + comparative: 'nobody is taller than Tom' = 'Tom is the tallest'.",
+      "Suggestions: 'Why not...?', 'Let's...', 'How about...?' → jawabannya berupa saran aktivitas.",
+      "Assumptions ('So you DO have the ticket!'): menunjukkan keterkejutan pembicara karena tadinya mengira sebaliknya."
+    ],
+    "example": "M: I thought you weren't coming to the seminar! W: I changed my mind at the last minute. → Assumption: He didn't expect her to attend.",
+    "quickTip": "Kalau mendengar nada terkejut pada kalimat 'I thought...', selalu ingat bahwa fakta sebenarnya adalah kebalikan dari yang dipikirkan pembicara."
+  },
+  {
+    "day": 59,
+    "phase": "Strategy",
+    "skill": "Grammar",
+    "title": "Redundancy & Wordiness in Written Expression",
+    "summary": "Bahasa Inggris akademik menghindari pengulangan dua kata yang memiliki makna sama dalam satu frasa.",
+    "points": [
+      "Contoh salah yang umum: advance forward, repeat again, return back, same identical, very unique, completely unanimous.",
+      "Jangan gunakan 'the reason is because' — gunakan 'the reason is that'.",
+      "Hapus double modal atau double subject (The professor he said... → The professor said...)."
+    ],
+    "example": "Incorrect: The committee decided to repeat the experiment again. → Correct: ...to repeat the experiment.",
+    "quickTip": "Jika ada dua kata berdampingan yang artinya tampak berulang, besar kemungkinan salah satunya adalah error di Written Expression."
+  },
+  {
+    "day": 60,
+    "phase": "Strategy",
+    "skill": "Reading",
+    "title": "Review & Mid-Program Strategy Checkpoint (Day 31–60)",
+    "summary": "Evaluasi pertengahan program setelah menyelesaikan seluruh strategi inti Grammar lanjutan, Listening, Reading iBT, dan Speaking.",
+    "points": [
+      "Uji kembali soal-soal lama di Error Log dari Day 1–60.",
+      "Coba kerjakan satu bagian penuh (Reading atau Structure/Listening) dengan timer sesuai durasi ujian asli.",
+      "Catat 3 kelemahan terbesar yang harus diprioritaskan selama Fase Mastery (Day 61–90)."
+    ],
+    "example": "Target checkpoint: konsisten ≥ 75% akurasi di Structure dan Listening Part A, serta lancar bicara 45 detik tanpa jeda panjang.",
+    "quickTip": "Jika skor latihan sudah stabil naik, lanjut ke Fase Mastery; jika masih ada topik yang lemah, ulangi materi tersebut terlebih dahulu."
+  },
+  {
+    "day": 61,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "Sentence Variety & Academic Paraphrasing",
+    "summary": "Skor tinggi pada TOEFL Writing menuntut variasi struktur kalimat dan kemampuan memparafrase teks sumber tanpa mengubah maknanya.",
+    "points": [
+      "Kombinasikan simple, compound, dan complex sentences agar tulisan tidak terasa monoton.",
+      "Parafrase efektif menggabungkan tiga teknik: sinonim akademik, perubahan kelas kata (noun ↔ verb), dan perubahan kalimat aktif ↔ pasif.",
+      "Hindari menyalin frasa 4+ kata berturut-turut dari bacaan sumber."
+    ],
+    "example": "Original: 'Urban growth destroys natural habitats.' → Paraphrase: 'The rapid expansion of cities leads to the loss of native ecosystems.'",
+    "quickTip": "Ubah urutan klausa terlebih dahulu sebelum mengganti sinonim agar struktur kalimat benar-benar baru."
+  },
+  {
+    "day": 62,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "Cohesion & Cohesive Devices (Transition Words)",
+    "summary": "Kata transisi menjaga alur argumen antar kalimat dan paragraf tetap mulus serta logis di mata penilai.",
+    "points": [
+      "Menambah poin: Furthermore, Moreover, In addition.",
+      "Kontras: However, Nevertheless, On the other hand, Whereas.",
+      "Sebab-akibat: Consequently, Therefore, As a result, Thus."
+    ],
+    "example": "Solar panels require significant upfront capital. Nevertheless, they reduce electricity expenses over the long term.",
+    "quickTip": "Jangan gunakan transisi yang terlalu sering di setiap kalimat; cukup pakai saat benar-benar berpindah ide atau hubungan logis."
+  },
+  {
+    "day": 63,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "iBT Integrated Writing: Reading vs Lecture Template",
+    "summary": "Tugas Integrated Writing (20 menit) mengharuskan kamu merangkum bagaimana isi kuliah (lecture) menantang atau mendukung poin-poin dalam bacaan.",
+    "points": [
+      "Paragraf 1 (Intro): sebutkan topik utama dan nyatakan hubungan (lecture casts doubt on / contradicts the three points in the reading).",
+      "Paragraf 2–4 (Body): masing-masing bahas satu poin bacaan lalu langsung jelaskan sanggahan dosen secara rinci.",
+      "Hindari menulis opini pribadi atau kesimpulan panjang—fokus pada akurasi fakta."
+    ],
+    "example": "The reading claims that ancient ships could not cross open oceans. However, the lecturer challenges this view by pointing out...",
+    "quickTip": "Prioritaskan detail dari kuliah (lecture), karena sekitar 70% penilaian bertumpu pada kelengkapan poin dari audio."
+  },
+  {
+    "day": 64,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "iBT Integrated Writing: Reporting Verbs & Attribution",
+    "summary": "Menggunakan reporting verbs yang bervariasi membuat perbandingan antara penulis bacaan dan pembicara kuliah terdengar lebih akademik.",
+    "points": [
+      "Untuk bacaan: asserts, argues, suggests, states, contends, points out.",
+      "Untuk kuliah yang menyanggah: refutes, challenges, casts doubt on, counters, disputes.",
+      "Selalu gunakan Simple Present saat merujuk ke klaim penulis atau dosen."
+    ],
+    "example": "While the passage contends that the policy reduces congestion, the professor disputes this by citing recent traffic data.",
+    "quickTip": "Ganti kata 'says' yang berulang dengan minimal 3–4 reporting verbs berbeda dalam satu esai."
+  },
+  {
+    "day": 65,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "iBT Academic Discussion Writing: Strategi 10 Menit",
+    "summary": "Pada format Academic Discussion (minimal 100 kata dalam 10 menit), kamu harus menyumbangkan argumen baru yang tajam dalam forum kelas online.",
+    "points": [
+      "Menit 0–1: pilih posisi jelas (setuju dengan mahasiswa A/B atau ambil sudut pandang baru).",
+      "Menit 1–8: tulis 110–140 kata (1 kalimat posisi + 1–2 alasan logis + 1 contoh konkret + respons singkat terhadap pendapat teman).",
+      "Menit 8–10: cek typo, subject-verb agreement, dan tanda baca."
+    ],
+    "example": "While I understand Claire's concern about screen time, I believe digital tools prepare students more effectively for modern workplaces.",
+    "quickTip": "Jangan sekadar mengulang argumen mahasiswa lain—tambahkan satu sudut pandang atau bukti baru agar nilaimu maksimal."
+  },
+  {
+    "day": 66,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "Developing Strong Thesis Statements & Topic Sentences",
+    "summary": "Thesis statement dan topic sentence bertindak sebagai peta jalan sehingga pembaca langsung memahami arah tulisanmu dalam sekali baca.",
+    "points": [
+      "Thesis statement harus spesifik, bisa diperdebatkan (arguable), dan menjawab langsung pertanyaan prompt.",
+      "Setiap paragraf isi wajib dimulai dengan topic sentence yang menyatakan satu ide utama saja.",
+      "Pastikan seluruh kalimat penjelas di dalam paragraf benar-benar mendukung topic sentence tersebut."
+    ],
+    "example": "Weak: 'Technology is good for education.' → Strong: 'Integrating adaptive software improves student retention by personalizing feedback and pacing.'",
+    "quickTip": "Uji paragrafmu: jika pembaca hanya membaca kalimat pertama setiap paragraf, mereka tetap harus memahami keseluruhan argumenmu."
+  },
+  {
+    "day": 67,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "Supporting Ideas with Specific Examples & Data",
+    "summary": "Alasan yang abstrak dan umum hanya mendapat skor menengah; contoh yang konkret, spesifik, dan relevan membuat argumen jauh lebih meyakinkan.",
+    "points": [
+      "Gunakan pola PEEL: Point → Explain → Example → Link back to thesis.",
+      "Hindari kalimat terlalu umum seperti 'many people believe' atau 'nowadays things are better'.",
+      "Contoh pribadi, studi kasus historis, atau skenario logis yang detail sama-sama diterima selama mendukung argumen."
+    ],
+    "example": "For instance, when regional schools introduced offline digital modules, students in remote villages maintained consistent exam preparation despite unstable internet.",
+    "quickTip": "Tanyakan 'contoh nyatanya seperti apa?' setiap kali selesai menulis satu kalimat alasan."
+  },
+  {
+    "day": 68,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "Proofreading Checklist: Eliminasi Error Grammar Dasar",
+    "summary": "Menyisihkan 2 menit terakhir untuk menyunting kesalahan kecil dapat menyelamatkanmu dari penurunan skor yang tidak perlu.",
+    "points": [
+      "Cek Subject-Verb Agreement, konsistensi tenses, dan penggunaan article (a/an/the).",
+      "Cek kesalahan bentuk jamak pada uncountable nouns (information, research, equipment, advice).",
+      "Cek ejaan kata yang sering tertukar (their/there, affect/effect, its/it's)."
+    ],
+    "example": "Draft: 'There is many equipments in the lab.' → Revised: 'There is a lot of equipment in the lab.'",
+    "quickTip": "Baca tulisanmu perlahan dari kalimat terakhir ke pertama agar otak tidak otomatis melewatkan typo."
+  },
+  {
+    "day": 69,
+    "phase": "Mastery",
+    "skill": "Speaking",
+    "title": "Integrated Speaking Task 4: Academic Lecture Summary",
+    "summary": "Tugas ini meminta kamu merangkum konsep akademik dari kuliah singkat (tanpa bacaan) beserta dua contoh atau subtopik yang dijelaskan dosen.",
+    "points": [
+      "10–15 detik pertama: definisikan konsep utama yang diperkenalkan dosen.",
+      "45 detik berikutnya: jelaskan dua contoh/ilustrasi utama dan hubungkan kembali ke konsepnya.",
+      "Gunakan transisi jelas: 'The professor illustrates this with two examples. First,... Second,...'"
+    ],
+    "example": "The lecture explains biomimicry, which is designing technology inspired by nature. First, the professor describes how...",
+    "quickTip": "Saat mencatat audio, langsung gambar 2 kotak terpisah untuk Example 1 dan Example 2 agar urutan bicaramu rapi."
+  },
+  {
+    "day": 70,
+    "phase": "Mastery",
+    "skill": "Speaking",
+    "title": "Time Management & Pacing (15–30s Prep, 45–60s Speak)",
+    "summary": "Mengelola waktu persiapan dan durasi bicara mencegahmu kehabisan ide di tengah rekaman atau terpotong sebelum kesimpulan.",
+    "points": [
+      "Pada waktu persiapan (15–30 detik), cukup tulis kata kunci singkat—jangan menulis kalimat penuh.",
+      "Pantau timer di detik ke-30 (untuk tugas 45 detik) atau detik ke-45 (untuk tugas 60 detik) sebagai sinyal mulai menutup poin.",
+      "Selesaikan dengan satu kalimat penutup singkat 3–5 detik sebelum waktu habis."
+    ],
+    "example": "Prep notes (15s): 'Group study | 1. active recall → explain to peers | 2. motivation → stick to schedule'",
+    "quickTip": "Latih selalu dengan timer nyata di layar agar insting durasi 45 dan 60 detikmu terbiasa."
+  },
+  {
+    "day": 71,
+    "phase": "Mastery",
+    "skill": "Listening",
+    "title": "Academic Lecture Mastery: Signal Words & Digressions",
+    "summary": "Dalam kuliah akademik yang panjang, dosen tidak selalu bicara lurus—mereka kerap menyisipkan selingan (digression) sebelum kembali ke poin inti.",
+    "points": [
+      "Signal words penanda poin utama: 'The key point is...', 'What you need to remember...', 'This brings us to...'",
+      "Signal words penanda kembali dari selingan: 'Anyway...', 'Getting back to...', 'Now, where was I?'",
+      "Abaikan lelucon atau cerita sampingan kecuali memang menjadi contoh konsep utama."
+    ],
+    "example": "If the professor briefly mentions a trip to Peru and says 'Anyway, the point is the soil acidity', write down 'soil acidity'.",
+    "quickTip": "Begitu mendengar kata 'However' atau 'Interestingly', perbesar fokus catatanmu karena sering menjadi bahan soal."
+  },
+  {
+    "day": 72,
+    "phase": "Mastery",
+    "skill": "Listening",
+    "title": "Connecting Information & Inference in Listening",
+    "summary": "Pertanyaan tingkat lanjut menguji kemampuanmu menyatukan dua bagian berbeda dari kuliah (tabel klasifikasi, urutan proses, atau simpulan tersirat).",
+    "points": [
+      "Perhatikan perbandingan antara dua teori, spesies, atau era sejarah (catat dalam tabel mini).",
+      "Untuk soal inference, gunakan kombinasi fakta yang disebut dosen tanpa menambah asumsi di luar audio.",
+      "Perhatikan perubahan sikap dosen terhadap suatu hipotesis dari awal hingga akhir kuliah."
+    ],
+    "example": "Compare Theory A vs Theory B in two columns: 'Mechanism' and 'Evidence/Weakness'.",
+    "quickTip": "Pertanyaan 'What will the students probably do next?' biasanya dijawab oleh kalimat penutup di akhir audio."
+  },
+  {
+    "day": 73,
+    "phase": "Mastery",
+    "skill": "Reading",
+    "title": "Pacing Reading TOEFL ITP (55 Menit, 50 Soal)",
+    "summary": "Dengan 5 bacaan dan 50 soal dalam 55 menit, rata-rata waktu idealmu adalah sekitar 10–11 menit per bacaan.",
+    "points": [
+      "Jangan membaca seluruh teks dari awal sampai akhir secara perlahan—mulai dari skimming 1 menit lalu langsung ke soal.",
+      "Urutan pertanyaan detail hampir selalu berurutan sesuai paragraf dari atas ke bawah.",
+      "Jika satu soal memakan lebih dari 1,5 menit, tebak sementara, tandai, dan lanjut ke soal berikutnya."
+    ],
+    "example": "Checkpoint waktu: Teks 1 selesai menit ke-11, Teks 2 menit ke-22, Teks 3 menit ke-33, Teks 4 menit ke-44.",
+    "quickTip": "Pada TOEFL ITP tidak ada pengurangan nilai untuk jawaban salah—jangan pernah membiarkan lembar jawaban kosong."
+  },
+  {
+    "day": 74,
+    "phase": "Mastery",
+    "skill": "Reading",
+    "title": "Pacing Reading TOEFL iBT (Waktu Per Passage)",
+    "summary": "Manajemen waktu pada format digital iBT mengharuskanmu disiplin membagi menit agar soal bernilai tinggi (Prose Summary) di akhir tetap sempat dikerjakan.",
+    "points": [
+      "Alokasikan sekitar 17–18 menit per passage (untuk 10 soal) sehingga ada sisa waktu untuk memeriksa ulang.",
+      "Sisakan minimal 2 menit di setiap passage khusus untuk soal terakhir (Prose Summary).",
+      "Gunakan tombol 'Review' untuk menandai soal inference atau insertion yang masih meragukan."
+    ],
+    "example": "Target: 1 menit baca paragraf/pertanyaan pertama, ~1,5 menit per soal biasa, 2 menit untuk Prose Summary.",
+    "quickTip": "Biasakan membaca langsung di layar monitor tanpa menggerakkan kursor terus-menerus agar mata tidak cepat lelah."
+  },
+  {
+    "day": 75,
+    "phase": "Mastery",
+    "skill": "Grammar",
+    "title": "Pacing Structure & Written Expression (25 Menit, 40 Soal)",
+    "summary": "Bagian tersingkat di TOEFL ITP: kamu hanya punya rata-rata 37 detik per soal untuk menyelesaikan 15 soal Structure dan 25 soal Written Expression.",
+    "points": [
+      "Bagi waktu menjadi 10 menit untuk nomor 1–15 (Structure) dan 15 menit untuk nomor 16–40 (Written Expression).",
+      "Pada Written Expression, scan empat bagian yang digarisbawahi dulu—sering kali error grammar (word form, agreement, plural) langsung terlihat.",
+      "Jika dalam 30 detik belum yakin, eliminasi opsi yang jelas benar lalu pilih insting terbaik dan lanjut."
+    ],
+    "example": "Target: di menit ke-10 sudah masuk nomor 16; di menit ke-23 sudah di nomor 40 (sisa 2 menit untuk cek kosong).",
+    "quickTip": "Jangan buang 3 menit hanya untuk satu soal nomor 14–15 yang paling sulit; nilainya sama persis dengan soal nomor 16–20."
+  },
+  {
+    "day": 76,
+    "phase": "Mastery",
+    "skill": "Grammar",
+    "title": "Advanced Trap Review: Eliminasi Cepat Opsi Pengecoh",
+    "summary": "Mengetahui pola pengecoh favorit ETS mempercepat eliminasi dari 4 opsi menjadi 2 opsi hanya dalam hitungan detik.",
+    "points": [
+      "Jebakan umum: kalimat tanpa Main Verb, dua Main Verb tanpa connector, atau connector yang berlebihan.",
+      "Opsi yang berisi 'being + V3' atau 'that it is' di tengah kalimat sering kali salah karena bertele-tele.",
+      "Pada Written Expression, selalu curigai kata benda uncountable berakhiran -s dan verb intransitif dalam bentuk pasif."
+    ],
+    "example": "Cek cepat 3 langkah: (1) Hitung S & V → (2) Cek connector → (3) Cek bentuk kata/agreement.",
+    "quickTip": "Jika 3 dari 4 pilihan sudah jelas menyalahi aturan dasar, kamu tidak perlu bingung dengan arti kosakata di pilihan yang benar."
+  },
+  {
+    "day": 77,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "LPDP Personal Statement: Opening Hook & Motivation",
+    "summary": "Paragraf pembuka esai beasiswa LPDP harus langsung menunjukkan karakter, urgensi masalah nyata, dan motivasi kuatmu.",
+    "points": [
+      "Mulai dari pengalaman nyata atau momen titik balik spesifik (bukan definisi umum atau kutipan klise).",
+      "Tunjukkan celah masalah yang kamu temui di bidangmu saat ini.",
+      "Hubungkan secara mulus mengapa studi lanjut menjadi langkah paling logis untuk menjawab masalah tersebut."
+    ],
+    "example": "Instead of 'Education is important for a nation's future', start with a concrete classroom observation or project impact you personally witnessed.",
+    "quickTip": "Pastikan 150 kata pertama langsung membuat pembaca penasaran: 'Apa solusi yang dibawa orang ini?'"
+  },
+  {
+    "day": 78,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "LPDP Personal Statement: Contribution & Impact Plan",
+    "summary": "Esai LPDP menilai seberapa realistis, terukur, dan relevan rencana kontribusimu bagi Indonesia setelah lulus.",
+    "points": [
+      "Bagi rencana menjadi jangka pendek (1–2 tahun), menengah (3–5 tahun), dan jangka panjang.",
+      "Gunakan indikator konkret: siapa penerima manfaatnya, apa produk/programnya, dan bagaimana mengukur keberhasilannya.",
+      "Pastikan selaras dengan rekam jejakmu sebelumnya agar terasa realistis, bukan sekadar angan-angan."
+    ],
+    "example": "Within two years of graduating, I plan to pilot a scalable digital assessment framework in ten public high schools across West Java.",
+    "quickTip": "Hindari kalimat kabur seperti 'I want to contribute to Indonesia'—selalu tambahkan kata 'by doing [aksi spesifik] for [target jelas]'."
+  },
+  {
+    "day": 79,
+    "phase": "Mastery",
+    "skill": "Speaking",
+    "title": "LPDP Mock Interview: Handling Tough Follow-Up Questions",
+    "summary": "Pewawancara sering menguji ketenangan dan konsistensimu dengan pertanyaan tindak lanjut yang menantang atau skeptis.",
+    "points": [
+      "Gunakan teknik jeda 2 detik untuk bernapas dan menyusun struktur sebelum menjawab.",
+      "Jika dikritisi, akui sudut pandang pewawancara dengan tenang ('That is a valid concern; however,...') lalu sampaikan data/mitigasimu.",
+      "Jujurlah jika belum menguasai suatu aspek teknis dan tunjukkan rencana belajarnya."
+    ],
+    "example": "Follow-up: 'Why can't you do this project without studying abroad?' → Highlight the specific lab, curriculum, or mentorship gap only available at the target university.",
+    "quickTip": "Jaga nada suara tetap tenang, kolaboratif, dan tidak defensif."
+  },
+  {
+    "day": 80,
+    "phase": "Mastery",
+    "skill": "Reading",
+    "title": "Handling Difficult Scientific & Historical Passages",
+    "summary": "Teks astronomi, biologi molekuler, geologi, atau sejarah kuno sering dipenuhi istilah teknis yang dirancang agar pembaca panik.",
+    "points": [
+      "Kamu tidak perlu tahu arti setiap istilah ilmiah—cukup pahami fungsinya (nama proses, nama zat, teori A vs teori B).",
+      "Ganti sementara istilah sulit dengan label sederhana di kepala (misal 'Zat X' atau 'Proses Y').",
+      "Fokus pada kata kerja penghubung: causes, prevents, increases, contrasts with, transforms into."
+    ],
+    "example": "Text mentions 'chlorophyll-dependent photophosphorylation' → Read as 'Process X (needs chlorophyll) → produces energy'.",
+    "quickTip": "Semakin rumit istilah di teks, biasanya definisi atau petunjuknya justru diletakkan tepat di kalimat yang sama."
+  },
+  {
+    "day": 81,
+    "phase": "Mastery",
+    "skill": "Listening",
+    "title": "Overcoming Fatigue in Long Listening Sections",
+    "summary": "Ujian Listening menuntut konsentrasi penuh tanpa tombol ulang; kelelahan mental di paruh akhir adalah penyebab umum salah dengar.",
+    "points": [
+      "Latih stamina dengan mendengarkan audio akademik minimal 15–20 menit tanpa jeda.",
+      "Gunakan jeda antar soal (5–10 detik) untuk menutup mata sebentar, menarik napas, lalu langsung reset fokus ke nomor berikutnya.",
+      "Jika terlewat satu soal, segera lepaskan—jangan memikirkan soal sebelumnya saat audio berikutnya sudah mulai."
+    ],
+    "example": "Rule of thumb: losing 1 question due to distraction is acceptable; losing 4 questions because you kept regretting the first one is fatal.",
+    "quickTip": "Selalu posisikan pensil atau pandangan siap pada awal paragraf/audio baru untuk memicu fokus ulang secara otomatis."
+  },
+  {
+    "day": 82,
+    "phase": "Mastery",
+    "skill": "Grammar",
+    "title": "Full Error-Log Audit: Grammar & Structure",
+    "summary": "Evaluasi menyeluruh terhadap seluruh catatan kesalahan Structure & Written Expression yang terkumpul selama 81 hari.",
+    "points": [
+      "Kelompokkan kesalahanmu berdasarkan kategori (misal: Word Form, Reduced Clauses, Inversion, Articles).",
+      "Kerjakan ulang 20 soal tersulit dari kategori dengan tingkat kesalahan tertinggi.",
+      "Buat ringkasan 1 halaman berisi 5 aturan pribadi yang paling sering kamu lupakan."
+    ],
+    "example": "Contoh catatan pribadi: 'Selalu cek jumlah subjek sebelum kata \"of\"' dan 'Ingat \"another + singular\" vs \"other + plural\"'.",
+    "quickTip": "Menghilangkan kesalahan berulang di 2–3 topik lemah memberi lonjakan skor jauh lebih cepat dibanding mempelajari topik baru."
+  },
+  {
+    "day": 83,
+    "phase": "Mastery",
+    "skill": "Reading",
+    "title": "Full Error-Log Audit: Reading Comprehension",
+    "summary": "Audit pola kesalahan di Reading: apakah lebih banyak salah karena kehabisan waktu, salah tafsir parafrase, atau terjebak opsi ekstrem?",
+    "points": [
+      "Periksa apakah kesalahanmu terkonsentrasi di jenis soal tertentu (Inference, Vocabulary, NOT/EXCEPT, atau Prose Summary).",
+      "Bandingkan jawaban salahmu dengan jawaban benar: identifikasi kata kunci mana yang mengecohmu.",
+      "Uji kembali kecepatan membaca pada 2 passage penuh dengan timer ketat."
+    ],
+    "example": "Pattern found: 'Often chooses options with extreme words like ONLY or ALWAYS on inference questions.'",
+    "quickTip": "Catat 3 jenis jebakan opsi yang paling sering menipumu agar otak langsung waspada saat hari ujian."
+  },
+  {
+    "day": 84,
+    "phase": "Mastery",
+    "skill": "Listening",
+    "title": "Full Error-Log Audit: Listening Comprehension",
+    "summary": "Meninjau ulang transkrip dan kesalahan Listening untuk membedakan masalah kosakata, idiom, pelafalan cepat, atau kurang fokus.",
+    "points": [
+      "Dengarkan ulang bagian audio yang dulu salah sambil membaca transkripnya (shadowing singkat).",
+      "Tandai kata yang bunyinya terdengar menyatu (linking sounds: 'wanna', 'gonna', 'didja', 'should've').",
+      "Ulangi daftar idiom Part A yang belum hafal di luar kepala."
+    ],
+    "example": "Weakness check: 'Missed \"put off\" meaning postpone and confused \"rent\" with \"tent\".'",
+    "quickTip": "Membaca keras transkrip audio selama 5 menit membantu telingamu mengenali ritme dan intonasi penutur asli."
+  },
+  {
+    "day": 85,
+    "phase": "Mastery",
+    "skill": "Speaking",
+    "title": "Full Simulation Drill: Speaking Section",
+    "summary": "Jalankan simulasi penuh sesi Speaking tanpa jeda sesuai batas waktu resmi untuk melatih ketenangan di bawah tekanan.",
+    "points": [
+      "Kerjakan 4 prompt berturut-turut (kombinasi Independent dan Integrated) dengan timer ketat.",
+      "Jangan mengulang rekaman meski sempat terselip kata salah—latih kebiasaan terus melaju dengan percaya diri.",
+      "Dengarkan kembali rekamanmu dan nilai sendiri 3 hal: kejelasan pengucapan, struktur jawaban, dan kelengkapan poin."
+    ],
+    "example": "Self-check: Did I finish before the timer buzzed? Were my transitions clear? Did I avoid long silent pauses?",
+    "quickTip": "Fokus memperbaiki 1 kelemahan saja di putaran berikutnya (misal mengurangi 'um' atau memperjelas penekanan kata akhir)."
+  },
+  {
+    "day": 86,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "Full Simulation Drill: Writing Section",
+    "summary": "Simulasi penuh Writing dengan durasi ketat (20 menit Integrated + 10 menit Academic Discussion) tanpa membuka kamus atau bantuan AI.",
+    "points": [
+      "Patuhi alokasi waktu: sisakan selalu 2 menit terakhir di setiap tugas untuk proofreading.",
+      "Periksa jumlah kata (Integrated ideal: 225–300 kata; Academic Discussion: 110–150 kata).",
+      "Setelah selesai, baru minta evaluasi AI untuk menyoroti grammar, variasi kosakata, dan kekuatan argumen."
+    ],
+    "example": "Target: zero incomplete sentences, clear paragraph breaks, and at least 3 distinct reporting/transition verbs.",
+    "quickTip": "Gunakan waktu ini untuk menguji kecepatan mengetik sekaligus ketajaman berpikir di bawah tekanan waktu."
+  },
+  {
+    "day": 87,
+    "phase": "Mastery",
+    "skill": "Reading",
+    "title": "Mock Test ETS Resmi: Evaluasi & Skoring",
+    "summary": "Kerjakan satu set simulasi penuh menggunakan materi/PDF resmi ETS dalam kondisi tenang menyerupai hari ujian asli.",
+    "points": [
+      "Siapkan lingkungan bebas gangguan, matikan notifikasi HP, dan ikuti batas waktu tiap seksi tanpa jeda berlebih.",
+      "Hitung konversi skor kasarmu dan bandingkan dengan target minimal beasiswa LPDP.",
+      "Catat seksi mana yang masih di bawah target untuk pemantapan ringan di sisa hari."
+    ],
+    "example": "Evaluation metric: compare Listening, Structure/Writing, Reading, and Speaking scores against your target benchmark.",
+    "quickTip": "Skor mock test bukan vonis akhir—jadikan peta diagnostik paling jujur sebelum mendaftar atau menghadiri ujian resmi."
+  },
+  {
+    "day": 88,
+    "phase": "Mastery",
+    "skill": "Grammar",
+    "title": "Smart Guessing & Mental Stamina Saat Ujian",
+    "summary": "Strategi menghadapi soal tersulit agar tidak mengorbankan waktu, ketenangan, maupun peluang poin maksimal.",
+    "points": [
+      "Pilih satu huruf tebakan konsisten untuk soal yang benar-benar tidak sempat dibaca di detik terakhir.",
+      "Pada soal pilihan ganda yang ragu, eliminasi dulu 2 opsi yang paling tidak masuk akal untuk menaikkan peluang dari 25% ke 50%.",
+      "Terapkan teknik pernapasan 4-4-4 jika mulai panik di tengah seksi ujian."
+    ],
+    "example": "When 1 minute remains on 4 unanswered items, eliminate obvious errors quickly and fill in every bubble/choice.",
+    "quickTip": "Ketenangan mental sering menyumbang 15–30 poin lebih tinggi dibanding memaksakan hafalan di menit-menit terakhir."
+  },
+  {
+    "day": 89,
+    "phase": "Mastery",
+    "skill": "Speaking",
+    "title": "Final Light Review & Persiapan Hari-H",
+    "summary": "Sehari sebelum ujian, hindari belajar berat (cramming)—fokus pada review ringan, istirahat cukup, dan kesiapan logistik.",
+    "points": [
+      "Cukup baca ringkasan pribadi Error Log dan 15–20 kosakata penting selama maksimal 30–45 menit.",
+      "Siapkan identitas asli (KTP/Paspor), bukti pendaftaran ujian, serta cek lokasi/koneksi internet dan headset (untuk tes online).",
+      "Tidur cukup 7–8 jam agar daya fokus Listening dan Reading berada di puncak."
+    ],
+    "example": "Evening routine: light review → pack documents → early sleep (no late-night full mock tests).",
+    "quickTip": "Otak yang segar jauh lebih tajam menangkap jebakan halus ETS daripada otak yang kelelahan."
+  },
+  {
+    "day": 90,
+    "phase": "Mastery",
+    "skill": "Writing",
+    "title": "Day 90 Graduation & Transisi ke Infinite Mastery",
+    "summary": "Selamat! Kamu telah menyelesaikan seluruh kurikulum terstruktur 90 hari TOEFL ITP + iBT. Mulai besok, aplikasi beralih ke mode Infinite Mastery.",
+    "points": [
+      "Di mode Infinite Mastery, misi harian tetap berjalan tanpa batas: 10 Vocab, 10 Quiz, 1 Review topik dari Error Log, 5 Listening, 5 Speaking, dan 2 Writing.",
+      "Gunakan tombol 'Generate Soal Baru via AI' kapan pun stok latihan terasa akrab agar tantangan terus segar.",
+      "Lakukan simulasi resmi ETS secara berkala setiap 2–3 minggu sampai skor target LPDP benar-benar aman."
+    ],
+    "example": "Next phase: maintain your streak while sharpening weak areas until exam day and scholarship interview.",
+    "quickTip": "Konsistensi harian adalah aset terbesarmu—pertahankan ritme belajar ringan agar kemampuan bahasa Inggrismu terus menanjak bahkan setelah tes selesai."
+  }
+]
