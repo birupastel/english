@@ -20,7 +20,11 @@
     listening: './data/listening.json',
     speaking: './data/speaking.json',
     writing: './data/writing.json',
-    dictionary: './data/dictionary.json'
+    dictionary: './data/dictionary.json',
+    skillsStructure: './data/skills_structure.json',
+    skillsListening: './data/skills_listening.json',
+    listeningSampleQuiz: './data/listening_sample_quiz.json',
+    skillsWriting: './data/skills_writing.json'
   };
 
   // ---------- Application State ----------
@@ -36,6 +40,42 @@
     vocabAutoFillError: {},
 
     learnViewDay: 1,
+
+    // Skill-based TOEFL Learning Path & Quiz state
+    skillsStructure: null,
+    skillsListening: null,
+    skillsWriting: null,
+    pathPartFilter: 'all',
+    activeSkillId: 'str_01',
+    activeSkillQuiz: null,
+    activeSkillQuizAnswers: {},
+    activeSkillQuizLoading: false,
+    activeSkillQuizError: '',
+    activeSkillQuizSaved: false,
+    activeSkillQuizShowPanel: false,
+
+    // New Listening (Longman 2001 Part A/B/C) state
+    listeningPartTab: 'A',
+    listeningSkillId: 'lis_01',
+    listeningQuizIdx: 0,
+    listeningSkillSelected: null,
+    listeningSkillShowTranscript: false,
+    listeningSkillPlayingTurn: -1,
+    listeningSkillAiLoading: false,
+
+    // New Writing (Longman 2001 3 stages + essay prompt bank) state
+    writingStageTab: 'Before Writing',
+    writingPromptId: 'wp_01',
+    writingEssayDrafts: C.safeStorageGet('toefl_essay_drafts', {}),
+    writingEssayFeedback: null,
+    writingEssayLoading: false,
+
+    // Speaking iBT bonus prep/speak timer
+    speakingTimerPhase: 'idle',
+    speakingTimerPrepSec: 15,
+    speakingTimerSpeakSec: 45,
+    speakingTimerRemaining: 0,
+    speakingTimerHandle: null,
 
     missionMode: {
       vocabulary: false,
@@ -895,6 +935,23 @@
         ? loaded.dictionary
         : {};
 
+    // Load & merge Longman 2001 skill datasets (Structure 60, Listening 27 + sampleQuiz, Writing 8)
+    state.skillsStructure = loaded.skillsStructure || null;
+    state.skillsWriting = loaded.skillsWriting || null;
+    const rawListeningSkills = loaded.skillsListening || null;
+    const rawSampleQuizMap = loaded.listeningSampleQuiz || {};
+    if (window.InitialData && typeof window.InitialData.mergeListeningSampleQuiz === 'function') {
+      state.skillsListening = window.InitialData.mergeListeningSampleQuiz(rawListeningSkills, rawSampleQuizMap);
+    } else {
+      state.skillsListening = rawListeningSkills;
+    }
+    if (window.InitialData) {
+      window.InitialData.skillsStructure = state.skillsStructure;
+      window.InitialData.skillsListening = state.skillsListening;
+      window.InitialData.listeningSampleQuiz = rawSampleQuizMap;
+      window.InitialData.skillsWriting = state.skillsWriting;
+    }
+
     state.dataLoading = false;
 
     ensureDailyMission(false);
@@ -1190,12 +1247,18 @@
     const bar = document.getElementById('sidebar-xp-bar');
     if (bar) bar.style.width = `${rank.percent}%`;
 
-    setText('nav-count-learn', (state.baseData.learn || []).length || 90);
+    const allSkills = getAllStructureSkills();
+    const skillStats = getSkillMasteryStats();
+    const totalLisSkills = getAllListeningSkills().length || 27;
+    const totalWrtSkills = getAllWritingSkills().length || 8;
+
+    setText('nav-count-mastered', `${skillStats.mastered}/${skillStats.total || 60}`);
+    setText('nav-count-learn', allSkills.length || 60);
     setText('nav-count-vocab', getModuleItems('vocabulary', true).length);
     setText('nav-count-reading', getModuleItems('reading', true).length);
-    setText('nav-count-listening', getModuleItems('listening', true).length);
+    setText('nav-count-listening', totalLisSkills);
     setText('nav-count-speaking', getModuleItems('speaking', true).length);
-    setText('nav-count-writing', getModuleItems('writing', true).length);
+    setText('nav-count-writing', totalWrtSkills);
 
     const dot = document.getElementById('api-status-dot');
     if (dot) {
@@ -1207,13 +1270,13 @@
 
   // ---------- View Navigation ----------
   const VIEW_HEADERS = {
-    dashboard: ['Misi Hari Ini', 'Program TOEFL ITP + iBT harian • 2 level streak tanpa batas'],
-    learn: ['Konsep Harian (Day 1–90)', 'Materi inti kurikulum TOEFL ITP + iBT & Infinite Mastery'],
+    dashboard: ['Peta Alur Belajar', 'Penguasaan 60 Skill Structure & Written Expression (Longman 2001)'],
+    learn: ['Learn Berbasis Skill', 'Materi, rumus, jebakan, bedah kasus & kuis 10 soal per skill'],
     vocabulary: ['Kosakata & Flashcards', 'Prioritas TOEFL Prep / NAWL dengan audio & contoh kalimat'],
     reading: ['Reading, Structure & Written Expression', 'Klik kata sulit untuk kamus popup • Standar ETS'],
-    listening: ['Listening Comprehension', 'Short Conversation Part A ITP & Academic Talk iBT'],
-    speaking: ['Speaking Studio', 'TOEFL iBT Speaking & wawancara beasiswa LPDP'],
-    writing: ['Writing & TOEFL Essay', 'Latihan parafrase/grammar & esai akademik / Integrated']
+    listening: ['Listening Comprehension', 'Part A (1–17) • Part B (18–22) • Part C (23–27) — Audio Multi-Speaker'],
+    speaking: ['Speaking Studio (Bonus Modul iBT)', 'Modul bonus iBT dengan timer persiapan/bicara & Speech API'],
+    writing: ['Writing (Skills 1–8)', 'Before, While & After Writing + Evaluasi AI Checklist Skills 7 & 8']
   };
 
   function navigate(view, priorityIds) {
@@ -1221,7 +1284,9 @@
     Speech.stopSpeaking();
     Speech.stopListening();
     stopReadingTimer();
+    if (typeof stopSpeakingBonusTimer === 'function') stopSpeakingBonusTimer();
     state.listeningPlaying = false;
+    state.listeningSkillPlayingTurn = -1;
     state.speakingRecording = false;
     state.view = view;
 
@@ -1315,457 +1380,473 @@
     </div>`;
   }
 
-  // ---------- 1. DASHBOARD ("MISI HARI INI") ----------
-  function formatDateId(dateStr) {
-    try {
-      const d = new Date(dateStr + 'T00:00:00');
-      return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    } catch (_) {
-      return dateStr;
+  // ---------- SKILL DATA HELPERS (Longman Complete Course 2001) ----------
+  function getSkillProgressMap() {
+    if (window.SkillQuiz && typeof window.SkillQuiz.getAllSkillProgress === 'function') {
+      return window.SkillQuiz.getAllSkillProgress();
     }
+    return C.safeStorageGet('toefl_progress', {}) || {};
   }
 
-  function renderStreakHistoryStrip() {
-    const hist = state.streakState.history || {};
-    const days = [];
-    for (let i = 6; i >= 0; i--) {
-      const ds = dateOffsetStr(i);
-      const d = new Date(ds + 'T00:00:00');
-      const label = d.toLocaleDateString('id-ID', { weekday: 'short' }).slice(0, 2);
-      const entry = hist[ds] || {};
-      const cls = entry.full ? 'full' : entry.minimal ? 'minimal' : '';
-      const icon = entry.full ? '💎' : entry.minimal ? '🔥' : '·';
-      days.push(`<div class="streak-day ${cls} ${i === 0 ? 'today' : ''}" title="${escapeHtml(ds)}: ${entry.full ? 'Api Biru (6/6)' : entry.minimal ? 'Api Menyala (Minimal)' : 'Belum aktif'}">
-        <span class="sd-dot">${icon}</span>
-        <span class="sd-label">${escapeHtml(label)}</span>
-      </div>`);
-    }
-    return `<div class="streak-strip">${days.join('')}</div>`;
+  function getAllStructureSkills() {
+    const chapters = (state.skillsStructure && state.skillsStructure.chapters) || [];
+    const list = [];
+    chapters.forEach((ch) => {
+      (ch.skills || []).forEach((sk) => {
+        list.push({ skill: sk, chapter: ch });
+      });
+    });
+    return list;
   }
 
-  function renderDashboard() {
-    const m = state.dailyMission || ensureDailyMission(false);
-    const sum = getMissionSummary();
-    const totalLearnDays = (state.baseData.learn && state.baseData.learn.length) || 90;
-    const todayLearn = getLearnItemByDay(m.learnDay);
-    const vocabAll = getModuleItems('vocabulary', true);
-    const masteredCount = vocabAll.filter((v) => state.vocabState[v.id]).length;
-    const totalItems =
-      vocabAll.length +
-      getModuleItems('reading', true).length +
-      getModuleItems('listening', true).length +
-      getModuleItems('speaking', true).length +
-      getModuleItems('writing', true).length;
-    const accuracy = state.progress.quizAnswered > 0
-      ? Math.round((state.progress.quizCorrect / state.progress.quizAnswered) * 100)
-      : 0;
-    const hasKey = Boolean(state.settings.apiKey && state.settings.apiKey.trim());
-    const rank = C.getRankForXp(state.progress.xp || 0);
-    const weak = getWeaknessSummary();
+  function findStructureSkill(skillId) {
+    const all = getAllStructureSkills();
+    return all.find((x) => x.skill.id === skillId) || all[0] || null;
+  }
 
-    const minActive = state.streakState.lastMinimalDate === todayStr();
-    const fullActive = state.streakState.lastFullDate === todayStr();
-    const dayBadgeText = m.isInfiniteMastery
-      ? `∞ Infinite Mastery (Hari ke-${m.curriculumDay})`
-      : `Day ${m.curriculumDay} / ${totalLearnDays} • ${escapeHtml((todayLearn && todayLearn.phase) || 'Foundation')}`;
+  function getSkillMasteryStats() {
+    const all = getAllStructureSkills();
+    const prog = getSkillProgressMap();
+    let mastered = 0;
+    let learning = 0;
+    all.forEach(({ skill }) => {
+      const p = prog[skill.id];
+      if (!p) return;
+      if (p.status === 'mastered') mastered++;
+      else if (p.status === 'learning') learning++;
+    });
+    const total = all.length;
+    const untouched = Math.max(0, total - mastered - learning);
+    return {
+      total,
+      mastered,
+      learning,
+      untouched,
+      percent: total > 0 ? Math.round((mastered / total) * 100) : 0
+    };
+  }
 
-    const missionCards = [
-      {
-        key: 'vocabulary',
-        tier: 'Wajib Minimal',
-        tierClass: 'tier-core',
-        title: 'Vocab (Flashcard)',
-        desc: '10 kata acak — prioritas TOEFL Prep / NAWL belum hafal.',
-        done: sum.vocab,
-        target: C.MISSION_TARGETS.vocab,
-        completed: sum.vocabDone,
-        cta: sum.vocabDone ? 'Ulas Vocab' : sum.vocab > 0 ? 'Lanjutkan Vocab' : 'Mulai Vocab',
-        icon: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-        accent: ''
-      },
-      {
-        key: 'reading',
-        tier: 'Wajib Minimal',
-        tierClass: 'tier-core',
-        title: 'Quiz (Reading & Structure)',
-        desc: '10 soal campuran Reading, Structure & Written Expression ITP.',
-        done: sum.quiz,
-        target: C.MISSION_TARGETS.quiz,
-        completed: sum.quizDone,
-        cta: sum.quizDone ? 'Ulas Quiz' : sum.quiz > 0 ? 'Lanjutkan Quiz' : 'Mulai Quiz',
-        icon: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>',
-        accent: 'teal'
-      },
-      {
-        key: 'learn',
-        tier: 'Wajib Minimal',
-        tierClass: 'tier-core',
-        title: `Learn: Day ${m.learnDay}`,
-        desc: todayLearn ? todayLearn.title : '1 materi konsep harian dari kurikulum.',
-        extra: m.isInfiniteMastery ? m.learnReason : '',
-        done: sum.learn,
-        target: C.MISSION_TARGETS.learn,
-        completed: sum.learnDone,
-        cta: sum.learnDone ? 'Baca Ulang' : 'Buka Materi',
-        icon: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
-        accent: 'indigo'
-      },
-      {
-        key: 'listening',
-        tier: 'Bonus Api Biru',
-        tierClass: 'tier-bonus',
-        title: 'Listening (ITP + iBT)',
-        desc: '5 soal: Short Conversation Part A & Academic Talk iBT.',
-        done: sum.listening,
-        target: C.MISSION_TARGETS.listening,
-        completed: sum.listeningDone,
-        cta: sum.listeningDone ? 'Ulas Audio' : sum.listening > 0 ? 'Lanjutkan Audio' : 'Mulai Audio',
-        icon: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
-        accent: 'amber'
-      },
-      {
-        key: 'speaking',
-        tier: 'Bonus Api Biru',
-        tierClass: 'tier-bonus',
-        title: 'Speaking (iBT & LPDP)',
-        desc: '5 prompt: TOEFL iBT & wawancara beasiswa LPDP.',
-        done: sum.speaking,
-        target: C.MISSION_TARGETS.speaking,
-        completed: sum.speakingDone,
-        cta: sum.speakingDone ? 'Latih Lagi' : sum.speaking > 0 ? 'Lanjutkan Speaking' : 'Mulai Speaking',
-        icon: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>',
-        accent: 'rose'
-      },
-      {
-        key: 'writing',
-        tier: 'Bonus Api Biru',
-        tierClass: 'tier-bonus',
-        title: 'Writing (2 Tugas)',
-        desc: '1 latihan parafrase/grammar singkat + 1 esai/Integrated.',
-        done: sum.writing,
-        target: C.MISSION_TARGETS.writing,
-        completed: sum.writingDone,
-        cta: sum.writingDone ? 'Lihat Draf' : sum.writing > 0 ? 'Lanjutkan Writing' : 'Mulai Writing',
-        icon: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
-        accent: 'cyan'
+  function getAllListeningSkills() {
+    const chapters = (state.skillsListening && state.skillsListening.chapters) || [];
+    const list = [];
+    chapters.forEach((ch) => {
+      (ch.skills || []).forEach((sk) => {
+        list.push({ skill: sk, chapter: ch });
+      });
+    });
+    return list;
+  }
+
+  function findListeningSkill(skillId) {
+    const all = getAllListeningSkills();
+    return all.find((x) => x.skill.id === skillId) || all[0] || null;
+  }
+
+  function getAllWritingSkills() {
+    const chapters = (state.skillsWriting && state.skillsWriting.chapters) || [];
+    const list = [];
+    chapters.forEach((ch) => {
+      (ch.skills || []).forEach((sk) => {
+        list.push({ skill: sk, chapter: ch });
+      });
+    });
+    return list;
+  }
+
+  function formatSkillQuizSentenceHtml(sentence, part) {
+    const raw = String(sentence || '');
+    if (String(part).toUpperCase() === 'B') {
+      const parts = [];
+      const re = /\[([A-D])\]\s*([^\[,.;:]+?)(?=\s*(?:[,.;:]|\band\b|\bor\b|\bbut\b|\[[A-D]\]|$))/gi;
+      let lastIndex = 0;
+      let match;
+      while ((match = re.exec(raw)) !== null) {
+        if (match.index > lastIndex) {
+          parts.push(escapeHtml(raw.slice(lastIndex, match.index)));
+        }
+        parts.push(`<span class="inline-flex items-baseline gap-1 px-1.5 py-0.5 mx-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 border-b-2 border-indigo-500 font-semibold text-indigo-800 dark:text-indigo-200"><span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-300">[${escapeHtml(match[1].toUpperCase())}]</span> ${escapeHtml(match[2].trim())}</span>`);
+        lastIndex = re.lastIndex;
       }
-    ];
+      if (lastIndex < raw.length) {
+        parts.push(escapeHtml(raw.slice(lastIndex)));
+      }
+      return parts.join('');
+    }
+    return escapeHtml(raw).replace(
+      /_{2,}/g,
+      '<span class="inline-block min-w-[78px] mx-1 border-b-2 border-indigo-600 dark:border-indigo-400 text-center font-bold text-indigo-600 dark:text-indigo-300 align-baseline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'
+    );
+  }
 
-    const byLevel = (lv) => {
-      const items = [
-        ...getModuleItems('vocabulary', true),
-        ...getModuleItems('reading', true),
-        ...getModuleItems('listening', true),
-        ...getModuleItems('speaking', true),
-        ...getModuleItems('writing', true)
-      ];
-      return items.filter((i) => i.level === lv).length;
+  // ---------- 1. DASHBOARD: LEARNING PATH MAP (Menggantikan Streak) ----------
+  function renderDashboard() {
+    const chapters = (state.skillsStructure && state.skillsStructure.chapters) || [];
+    const prog = getSkillProgressMap();
+    const stats = getSkillMasteryStats();
+    const partA = chapters.filter((c) => c.part === 'A');
+    const partB = chapters.filter((c) => c.part === 'B');
+    const vocabAll = getModuleItems('vocabulary', true);
+    const vocabMastered = vocabAll.filter((v) => state.vocabState[v.id]).length;
+    const hasKey = Boolean(C.getApiKey && C.getApiKey());
+    const activeFilter = state.pathPartFilter || 'all';
+
+    const renderChapterGroup = (ch) => {
+      const chSkills = ch.skills || [];
+      const chMastered = chSkills.filter((sk) => prog[sk.id] && prog[sk.id].status === 'mastered').length;
+      const isPartB = ch.part === 'B';
+      return `
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-sm mb-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="badge ${isPartB ? 'badge-toefl' : 'badge-primary'}">Part ${escapeHtml(ch.part)} • ${isPartB ? 'Error Recognition' : 'Sentence Completion'}</span>
+                <span class="text-xs font-bold text-[var(--text-muted)]">${chMastered}/${chSkills.length} Dikuasai</span>
+              </div>
+              <h4 class="text-base font-bold m-0 text-[var(--text)]">${escapeHtml(ch.title)}</h4>
+              <p class="text-xs text-[var(--text-muted)] m-0 mt-0.5">${escapeHtml(ch.subtitle || '')}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+            ${chSkills.map((sk) => {
+              const p = prog[sk.id];
+              const status = p ? p.status : 'new';
+              const isMastered = status === 'mastered';
+              const isLearning = status === 'learning';
+              const best = p && Number.isFinite(p.bestScore) ? p.bestScore : 0;
+              const totalQ = (sk.quizConfig && sk.quizConfig.questionCount) || 10;
+
+              const nodeClasses = isMastered
+                ? 'border-emerald-500 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100 dark:border-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/50'
+                : isLearning
+                  ? 'border-blue-500 bg-blue-50 text-blue-950 dark:bg-blue-950/40 dark:text-blue-100 dark:border-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50'
+                  : 'border-slate-300 bg-slate-50 text-slate-800 dark:bg-slate-800/50 dark:text-slate-200 dark:border-slate-600 hover:border-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
+
+              const dotClass = isMastered
+                ? 'bg-emerald-500 text-white'
+                : isLearning
+                  ? 'bg-blue-500 text-white'
+                  : 'bg-slate-400 text-white';
+
+              const statusLabel = isMastered
+                ? `${best}/${totalQ}`
+                : isLearning
+                  ? 'Belajar'
+                  : 'Baru';
+
+              return `
+                <button type="button" data-open-skill="${escapeHtml(sk.id)}"
+                  class="text-left rounded-xl border-2 p-3 transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[104px] ${nodeClasses}"
+                  title="Skill ${sk.number}: ${escapeHtml(sk.title)}">
+                  <div class="flex items-center justify-between gap-1.5 w-full">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold ${dotClass}">${sk.number}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isMastered ? 'bg-emerald-600 text-white' : isLearning ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">${escapeHtml(statusLabel)}</span>
+                  </div>
+                  <div class="text-xs font-semibold leading-snug line-clamp-2">${escapeHtml(sk.title)}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
     };
 
-    const overallPct = Math.round((sum.completedTasks / 6) * 100);
-    const unlockedCount = Object.keys(state.badges || {}).length;
+    const nextSkillObj = (() => {
+      const all = getAllStructureSkills();
+      return all.find(({ skill }) => !prog[skill.id] || prog[skill.id].status !== 'mastered') || all[0] || null;
+    })();
 
     return `
       ${state.dataError ? `<div class="alert-box alert-warning" style="margin-bottom:16px;">${escapeHtml(state.dataError)}</div>` : ''}
 
-      <section class="hero-banner mission-hero">
+      <section class="hero-banner" style="grid-template-columns:1fr;margin-bottom:20px;">
         <div class="hero-content">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
-            <span class="hero-eyebrow" style="margin-bottom:0;">${dayBadgeText}</span>
-            <span class="hero-eyebrow" style="margin-bottom:0;">Reset otomatis: ${timeUntilMidnightLabel()}</span>
+            <span class="hero-eyebrow" style="margin-bottom:0;">Longman Complete Course (2001)</span>
+            <span class="hero-eyebrow" style="margin-bottom:0;">${hasKey ? 'Gemini AI Terhubung' : 'Mode Offline (Isi API Key untuk Kuis AI)'}</span>
           </div>
-          <h2 class="hero-title">Misi Hari Ini — ${escapeHtml(formatDateId(m.date))}</h2>
+          <h2 class="hero-title">Peta Alur Belajar — ${stats.mastered} / ${stats.total || 60} Skills Mastered</h2>
           <p class="hero-desc">
-            Paket harian dibuat <strong>1× sehari</strong> &amp; terkunci di localStorage agar progres aman saat refresh dan hemat kuota API.
-            Selesaikan <strong>3 Misi Wajib</strong> untuk menyalakan 🔥 Api Harian, atau <strong>6/6 Misi</strong> untuk 💎 Api Biru!
+            Klik setiap node skill untuk membuka kartu materi berbahasa Indonesia (Rumus, Jebakan, Bedah Kasus) lalu luluskan kuis 10 soal (skor minimal <strong>7/10</strong>) agar node berubah hijau.
           </p>
-          <div class="hero-progress-wrap">
+
+          <div class="hero-progress-wrap" style="margin-top:14px;">
             <div class="hero-progress-meta">
-              <span>Progres Harian: <strong>${sum.completedTasks} / 6 misi selesai</strong></span>
-              <span>${overallPct}%</span>
+              <span>Progres Penguasaan Keseluruhan: <strong>${stats.mastered} / ${stats.total || 60} Skills Mastered</strong></span>
+              <span>${stats.percent}%</span>
             </div>
-            <div class="hero-progress-track">
-              <div class="hero-progress-fill" style="width:${overallPct}%;"></div>
+            <div class="hero-progress-track" style="height:12px;">
+              <div class="hero-progress-fill" style="width:${stats.percent}%;background:#34d399;"></div>
             </div>
           </div>
+
+          <div class="flex flex-wrap items-center gap-3 mt-4 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span> Belum Dipelajari (${stats.untouched})</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15"><span class="w-2.5 h-2.5 rounded-full bg-blue-400 inline-block"></span> Sedang Dipelajari (${stats.learning})</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Dikuasai ≥ 7/10 (${stats.mastered})</span>
+          </div>
+
           <div class="hero-actions" style="margin-top:16px;">
-            <button class="btn btn-hero-white" type="button" data-mission-start="${sum.learnDone ? (sum.vocabDone ? (sum.quizDone ? 'listening' : 'reading') : 'vocabulary') : 'learn'}">
-              ${sum.fullReady ? '🎉 Semua Misi Selesai!' : 'Lanjutkan Misi Berikutnya →'}
-            </button>
-            <button class="btn btn-hero-glass" type="button" data-open-ai="reading">Generate Soal ETS via AI</button>
-          </div>
-        </div>
-
-        <div class="streak-dual-panel">
-          <div class="streak-tier-card flame-orange ${minActive ? 'active' : ''}">
-            <div class="st-top">
-              <span class="st-emoji">${minActive ? '🔥' : '🕯️'}</span>
-              <span class="st-badge">${minActive ? 'AKTIF HARI INI' : '3 WAJIB'}</span>
-            </div>
-            <div class="st-num">${state.streakState.minimalStreak || 0} <span>hari</span></div>
-            <div class="st-title">Streak Minimal (Api Menyala)</div>
-            <div class="st-sub">Vocab + Quiz + Learn • Rekor: ${state.streakState.bestMinimalStreak || 0}</div>
-          </div>
-
-          <div class="streak-tier-card flame-blue ${fullActive ? 'active' : ''}">
-            <div class="st-top">
-              <span class="st-emoji">${fullActive ? '💎' : '💠'}</span>
-              <span class="st-badge">${fullActive ? 'API BIRU AKTIF!' : 'BONUS 6/6'}</span>
-            </div>
-            <div class="st-num">${state.streakState.fullStreak || 0} <span>hari</span></div>
-            <div class="st-title">Misi Penuh (Api Biru)</div>
-            <div class="st-sub">+${C.XP_RULES.MISSION_FULL_BONUS} XP &amp; Badge • Rekor: ${state.streakState.bestFullStreak || 0}</div>
-          </div>
-
-          ${renderStreakHistoryStrip()}
-        </div>
-      </section>
-
-      <section class="mission-section">
-        <div class="section-head-row">
-          <div>
-            <h3 class="section-heading">Checklist 6 Misi Harian</h3>
-            <p class="muted-text">Klik kartu untuk membuka sesi misi harian yang sudah dikurasi khusus hari ini.</p>
-          </div>
-          <div class="inline-actions wrap">
-            <button class="btn btn-secondary btn-sm" type="button" id="btn-dash-rebuild-pack" title="Acak ulang paket harian lokal (tanpa API)">Acak Paket Baru</button>
-          </div>
-        </div>
-
-        <div class="mission-grid">
-          ${missionCards.map((c) => {
-            const pct = Math.min(100, Math.round((c.done / c.target) * 100));
-            return `
-              <div class="mission-card ${c.completed ? 'completed' : ''}">
-                <div class="mc-top">
-                  <div class="module-card-icon ${c.accent}">${c.icon}</div>
-                  <div class="mc-badges">
-                    <span class="tier-chip ${c.tierClass}">${c.tier}</span>
-                    ${c.completed ? '<span class="badge badge-success">✓ Selesai</span>' : `<span class="badge badge-neutral">${c.done}/${c.target}</span>`}
-                  </div>
-                </div>
-                <h4 class="mc-title">${escapeHtml(c.title)}</h4>
-                <p class="mc-desc">${escapeHtml(c.desc)}</p>
-                ${c.extra ? `<div class="mc-extra">${escapeHtml(c.extra)}</div>` : ''}
-                <div class="progress-track" style="margin:6px 0 12px;">
-                  <div class="progress-fill" style="width:${pct}%;${c.completed ? 'background:var(--success);' : ''}"></div>
-                </div>
-                <div class="mc-actions">
-                  <button class="btn ${c.completed ? 'btn-secondary' : 'btn-primary'} btn-sm" style="flex:1;" type="button" data-mission-start="${c.key}">
-                    ${escapeHtml(c.cta)}
-                  </button>
-                  ${c.key === 'learn' ? `
-                    <button class="btn btn-secondary btn-sm" type="button" data-learn-jump="${Math.max(1, m.learnDay - 1)}" title="Konsep sebelumnya">&larr;</button>
-                    <button class="btn btn-secondary btn-sm" type="button" data-learn-jump="${Math.min(totalLearnDays, m.learnDay + 1)}" title="Konsep berikutnya">&rarr;</button>
-                  ` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </section>
-
-      <section class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">Progres Kurikulum</div>
-          <div class="stat-value">${Object.keys(state.learnState.completedDays || {}).length}<span style="font-size:16px;color:var(--text-muted);">/${totalLearnDays}</span></div>
-          <div class="stat-foot">${m.isInfiniteMastery ? '∞ Mode Infinite Mastery aktif' : `Hari aktif: Day ${m.curriculumDay}`}</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Total XP &amp; Rank</div>
-          <div class="stat-value">${state.progress.xp || 0}</div>
-          <div class="stat-foot">${escapeHtml(rank.title)} (Lv. ${rank.levelNumber})</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Kosakata Hafal</div>
-          <div class="stat-value">${masteredCount}<span style="font-size:16px;color:var(--text-muted);">/${vocabAll.length}</span></div>
-          <div class="stat-foot">Termasuk bank NAWL / TOEFL Prep</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Akurasi Quiz</div>
-          <div class="stat-value">${accuracy}%</div>
-          <div class="stat-foot">${state.progress.quizCorrect}/${state.progress.quizAnswered} benar • ${weak.totalItems} item di Error Log</div>
-        </div>
-      </section>
-
-      <section class="dash-bottom-grid">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
-            <h3 style="margin:0;font-size:16px;">Error Log &amp; Topik Lemah</h3>
-            ${weak.totalItems > 0 ? `<button class="btn btn-secondary btn-sm" type="button" id="btn-drill-errors">Latih Error Log</button>` : ''}
-          </div>
-          ${weak.totalItems === 0 ? `
-            <p class="muted-text">Belum ada kesalahan tercatat! Soal yang dijawab salah pada Quiz atau Listening otomatis masuk ke sini untuk review <strong>Infinite Mastery</strong>.</p>
-          ` : `
-            <p class="muted-text" style="margin-bottom:10px;">
-              Topik paling sering salah: <strong>${escapeHtml(weak.topTopic ? weak.topTopic.name : '-')}</strong> (${weak.topTopic ? weak.topTopic.count : 0}× salah).
-              Jawab benar 2× berturut-turut untuk menghapus item dari Error Log.
-            </p>
-            <div class="error-log-list">
-              ${weak.entries.slice(0, 4).map((e) => `
-                <div class="error-log-row">
-                  <div style="min-width:0;">
-                    <span class="badge badge-toefl">${escapeHtml(e.topic)}</span>
-                    <div class="el-q">${escapeHtml(e.question)}</div>
-                  </div>
-                  <span class="el-count">${e.wrongCount}×</span>
-                </div>
-              `).join('')}
-            </div>
-          `}
-        </div>
-
-        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h3 style="margin:0;font-size:16px;">Badge Koleksi (${unlockedCount}/${(C.BADGE_DEFS || []).length})</h3>
-            </div>
-            <div class="badge-showcase">
-              ${(C.BADGE_DEFS || []).map((b) => {
-                const got = Boolean(state.badges[b.id]);
-                return `<div class="ach-badge ${got ? 'unlocked' : 'locked'}" title="${escapeHtml(b.desc)}">
-                  <span class="ach-icon">${b.icon}</span>
-                  <span class="ach-title">${escapeHtml(b.title)}</span>
-                </div>`;
-              }).join('')}
-            </div>
-          </div>
-          <div style="border-top:1px solid var(--border);padding-top:12px;">
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-              <span class="badge ${Speech.hasTTS ? 'badge-success' : 'badge-intermediate'}">TTS: ${Speech.hasTTS ? 'Aktif' : 'Fallback'}</span>
-              <span class="badge ${Speech.hasSTT ? 'badge-success' : 'badge-intermediate'}">STT: ${Speech.hasSTT ? 'Aktif' : 'Manual'}</span>
-              <span class="badge ${hasKey ? 'badge-success' : 'badge-neutral'}">Gemini ETS: ${hasKey ? 'Terhubung' : 'Offline'}</span>
-            </div>
-            <div class="inline-actions wrap">
-              <button class="btn btn-secondary btn-sm" type="button" id="dash-open-settings">Pengaturan API Key</button>
-              <button class="btn btn-primary btn-sm" type="button" id="dash-open-timer">Timer Fokus</button>
-            </div>
+            ${nextSkillObj ? `<button class="btn btn-hero-white" type="button" data-open-skill="${escapeHtml(nextSkillObj.skill.id)}">Lanjutkan Skill ${nextSkillObj.skill.number}: ${escapeHtml(nextSkillObj.skill.title.slice(0, 28))}${nextSkillObj.skill.title.length > 28 ? '…' : ''} →</button>` : ''}
+            <button class="btn btn-hero-glass" type="button" data-goto="vocabulary">Buka Vocab NGSL (${vocabMastered}/${vocabAll.length})</button>
+            <button class="btn btn-hero-glass" type="button" id="dash-open-settings">Pengaturan API Key</button>
           </div>
         </div>
       </section>
 
-      <section class="card" style="margin-top:16px;">
-        <h3 style="margin:0 0 4px;font-size:16px;">Bank Materi TOEFL (${totalItems} item)</h3>
-        <p class="muted-text">Termasuk ${Object.values(state.customData).reduce((a, b) => a + (b ? b.length : 0), 0)} item hasil AI/Bonus &amp; ${totalLearnDays} konsep kurikulum.</p>
-        ${['Basic', 'Intermediate', 'TOEFL Prep'].map((lv) => {
-          const cnt = byLevel(lv);
-          const pct = totalItems ? Math.round((cnt / totalItems) * 100) : 0;
-          const color = lv === 'Basic' ? 'var(--accent-teal)' : lv === 'Intermediate' ? 'var(--accent-amber)' : 'var(--accent-rose)';
-          return `<div class="level-row">
-            <div class="level-row-name">${escapeHtml(lv)}</div>
-            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div>
-            <div class="level-row-count">${cnt} item</div>
-          </div>`;
-        }).join('')}
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+        <button type="button" data-goto="listening" class="text-left card p-4 hover:border-indigo-400 transition cursor-pointer">
+          <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-1">LISTENING (OFFLINE + AI)</div>
+          <div class="text-lg font-extrabold text-[var(--text)]">${getAllListeningSkills().length || 27} Skills</div>
+          <div class="text-xs text-[var(--text-muted)]">Part A, B &amp; C dengan audio multi-speaker</div>
+        </button>
+        <button type="button" data-goto="writing" class="text-left card p-4 hover:border-indigo-400 transition cursor-pointer">
+          <div class="text-xs font-bold text-teal-600 dark:text-teal-400 mb-1">WRITING (SKILLS 1–8)</div>
+          <div class="text-lg font-extrabold text-[var(--text)]">3 Tahapan</div>
+          <div class="text-xs text-[var(--text-muted)]">Before, While, After + Evaluasi AI 7 &amp; 8</div>
+        </button>
+        <button type="button" data-goto="vocabulary" class="text-left card p-4 hover:border-indigo-400 transition cursor-pointer">
+          <div class="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">KOSAKATA NGSL</div>
+          <div class="text-lg font-extrabold text-[var(--text)]">${vocabMastered}/${vocabAll.length} Hafal</div>
+          <div class="text-xs text-[var(--text-muted)]">Flashcards bawaan (tidak berubah)</div>
+        </button>
+        <button type="button" data-goto="speaking" class="text-left card p-4 hover:border-indigo-400 transition cursor-pointer">
+          <div class="text-xs font-bold text-rose-600 dark:text-rose-400 mb-1">BONUS MODUL iBT</div>
+          <div class="text-lg font-extrabold text-[var(--text)]">Speaking</div>
+          <div class="text-xs text-[var(--text-muted)]">Timer persiapan/bicara &amp; Speech API</div>
+        </button>
       </section>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="pill-choice ${activeFilter === 'all' ? 'active' : ''}" data-path-filter="all">Semua (60 Skills)</button>
+          <button type="button" class="pill-choice ${activeFilter === 'A' ? 'active' : ''}" data-path-filter="A">Part A: Skills 1–19</button>
+          <button type="button" class="pill-choice ${activeFilter === 'B' ? 'active' : ''}" data-path-filter="B">Part B: Skills 20–60</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-dash-jump-settings">Atur API Key Gemini</button>
+      </div>
+
+      ${chapters.length === 0 ? `
+        <div class="empty-state">
+          <h3>Data skills_structure.json belum dimuat</h3>
+          <p class="muted-text">Pastikan aplikasi dijalankan lewat server lokal (mis. <code>http://localhost/english/</code>) agar file JSON dapat dibaca.</p>
+        </div>
+      ` : `
+        ${(activeFilter === 'all' || activeFilter === 'A') ? `
+          <section class="mb-6">
+            <h3 class="text-lg font-extrabold m-0 mb-2 text-[var(--text)]">Part A — Structure / Sentence Completion (Skills 1–19)</h3>
+            ${partA.map(renderChapterGroup).join('')}
+          </section>
+        ` : ''}
+        ${(activeFilter === 'all' || activeFilter === 'B') ? `
+          <section class="mb-6">
+            <h3 class="text-lg font-extrabold m-0 mb-2 text-[var(--text)]">Part B — Written Expression / Error Recognition (Skills 20–60)</h3>
+            ${partB.map(renderChapterGroup).join('')}
+          </section>
+        ` : ''}
+      `}
     `;
   }
 
-  // ---------- 1B. LEARN (KONSEP HARIAN DAY 1-90 & INFINITE MASTERY) ----------
+  // ---------- 1B. LEARN BERBASIS SKILL (SKILL CARD + KUIS 10 SOAL AI) ----------
   function renderLearn() {
-    const list = state.baseData.learn || [];
-    const total = list.length || 90;
-    const m = state.dailyMission || ensureDailyMission(false);
-    const dayNum = Math.max(1, Math.min(total, Number(state.learnViewDay) || m.learnDay || 1));
-    const item = getLearnItemByDay(dayNum);
-
-    if (!item) {
-      return `<div class="empty-state"><h3>Data learn.json belum tersedia</h3><p class="muted-text">Pastikan aplikasi dijalankan lewat server lokal agar ./data/learn.json dapat dimuat.</p></div>`;
+    const all = getAllStructureSkills();
+    if (!all.length) {
+      return `<div class="empty-state"><h3>Data skills_structure.json belum tersedia</h3><p class="muted-text">Pastikan aplikasi dijalankan melalui server lokal agar <code>./data/skills_structure.json</code> dapat dimuat.</p></div>`;
     }
 
-    const isTodayTarget = dayNum === m.learnDay;
-    const isCompleted = Boolean(state.learnState.completedDays[dayNum]);
-    const todayDone = isTodayTarget && m.progress.learnDone;
-    const phaseClass = item.phase === 'Foundation' ? 'badge-basic' : item.phase === 'Strategy' ? 'badge-intermediate' : 'badge-toefl';
+    const foundIdx = Math.max(0, all.findIndex((x) => x.skill.id === state.activeSkillId));
+    const current = all[foundIdx];
+    const { skill, chapter } = current;
+    const progMap = getSkillProgressMap();
+    const skProg = progMap[skill.id] || null;
+    const status = skProg ? skProg.status : 'new';
+    const totalQ = (skill.quizConfig && skill.quizConfig.questionCount) || 10;
+    const passing = (skill.quizConfig && skill.quizConfig.passingScore) || 7;
+    const isPartB = chapter.part === 'B';
+    const hasKey = Boolean(C.getApiKey && C.getApiKey());
+
+    const cachedQuiz = state.activeSkillQuiz || (window.SkillQuiz ? window.SkillQuiz.getCachedSkillQuiz(skill.id) : null);
+    const quizList = Array.isArray(cachedQuiz) ? cachedQuiz : [];
+    const answers = state.activeSkillQuizAnswers || {};
+    const answeredCount = Object.keys(answers).length;
+    const correctCount = quizList.reduce((acc, q, idx) => acc + (answers[idx] === q.correctIndex ? 1 : 0), 0);
+
+    const statusBadgeHtml = status === 'mastered'
+      ? `<span class="badge badge-success">✓ Dikuasai (${skProg.bestScore}/${totalQ})</span>`
+      : status === 'learning'
+        ? `<span class="badge badge-primary">Sedang Dipelajari${skProg && skProg.bestScore ? ` (Terbaik: ${skProg.bestScore}/${totalQ})` : ''}</span>`
+        : `<span class="badge badge-neutral">Belum Dipelajari</span>`;
 
     return `
-      ${m.isInfiniteMastery ? `
-        <div class="alert-box alert-info" style="margin-bottom:16px;">
-          <strong>∞ Mode Infinite Mastery Aktif!</strong> Kamu telah melewati Day ${total}. Materi hari ini dipilih otomatis dari topik terlemah di Error Log atau review acak: <em>${escapeHtml(m.learnReason)}</em>. Kamu tetap bisa menjelajah bebas seluruh Day 1–${total}!
-        </div>
-      ` : ''}
-
       <div class="module-toolbar">
         <div class="inline-actions wrap">
-          <button class="btn btn-secondary btn-sm" type="button" id="learn-prev" ${dayNum <= 1 ? 'disabled' : ''}>&larr; Sebelumnya</button>
-          <select class="day-select" id="learn-day-select" aria-label="Pilih Hari">
-            ${list.map((d) => `<option value="${d.day}" ${d.day === dayNum ? 'selected' : ''}>Day ${d.day}${state.learnState.completedDays[d.day] ? ' ✓' : ''} — ${escapeHtml(d.skill)}</option>`).join('')}
+          <button class="btn btn-secondary btn-sm" type="button" id="skill-prev" ${foundIdx <= 0 ? 'disabled' : ''}>&larr; Skill Sebelumnya</button>
+          <select class="day-select" id="skill-select" aria-label="Pilih Skill">
+            ${all.map(({ skill: s, chapter: c }) => {
+              const p = progMap[s.id];
+              const mark = p && p.status === 'mastered' ? ` ✓ (${p.bestScore}/${(s.quizConfig && s.quizConfig.questionCount) || 10})` : p && p.status === 'learning' ? ' •' : '';
+              return `<option value="${escapeHtml(s.id)}" ${s.id === skill.id ? 'selected' : ''}>Part ${escapeHtml(c.part)} • Skill ${s.number}: ${escapeHtml(s.title)}${mark}</option>`;
+            }).join('')}
           </select>
-          <button class="btn btn-secondary btn-sm" type="button" id="learn-next" ${dayNum >= total ? 'disabled' : ''}>Berikutnya &rarr;</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="skill-next" ${foundIdx >= all.length - 1 ? 'disabled' : ''}>Skill Berikutnya &rarr;</button>
         </div>
         <div class="toolbar-right">
-          ${!isTodayTarget ? `<button class="btn btn-primary btn-sm" type="button" id="learn-goto-today">Kembali ke Day Hari Ini (${m.learnDay})</button>` : ''}
-          <button class="btn btn-secondary btn-sm" type="button" data-goto="dashboard">&larr; Misi Hari Ini</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-goto="dashboard">&larr; Peta Alur Belajar</button>
         </div>
       </div>
 
-      <div class="card practice-card learn-card">
-        <div class="practice-meta">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="badge badge-primary">Day ${item.day} / ${total}</span>
-            <span class="badge ${phaseClass}">${escapeHtml(item.phase)}</span>
-            <span class="badge badge-neutral">${escapeHtml(item.skill)}</span>
-            ${isTodayTarget ? '<span class="badge badge-intermediate">Misi Hari Ini</span>' : ''}
-            ${(isCompleted || todayDone) ? '<span class="badge badge-success">✓ Dipahami</span>' : ''}
+      <article class="card practice-card space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge ${isPartB ? 'badge-toefl' : 'badge-primary'}">Part ${escapeHtml(chapter.part)} • ${isPartB ? 'Error Recognition' : 'Sentence Completion'}</span>
+            <span class="badge badge-neutral">${escapeHtml(chapter.title)}</span>
+            ${statusBadgeHtml}
           </div>
-          <span class="muted-text" style="font-weight:600;">${Object.keys(state.learnState.completedDays || {}).length}/${total} selesai</span>
+          <span class="text-xs font-bold text-[var(--text-muted)]">Skill ${skill.number} / ${all.length}</span>
         </div>
 
-        <h2 class="learn-title">${escapeHtml(item.title)}</h2>
-        <p class="learn-summary">${makeWordsClickable(item.summary)}</p>
-
-        <div class="learn-points-box">
-          <h3 class="learn-subhead">Poin Kunci Konsep</h3>
-          <ul class="learn-points-list">
-            ${(item.points || []).map((pt) => `<li>${makeWordsClickable(pt)}</li>`).join('')}
-          </ul>
+        <div>
+          <h2 class="text-2xl font-extrabold m-0 text-[var(--text)]">Skill ${skill.number}: ${escapeHtml(skill.title)}</h2>
+          ${skill.tagline ? `<p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 m-0 mt-1.5">💡 ${escapeHtml(skill.tagline)}</p>` : ''}
         </div>
 
-        ${item.example ? `
-          <div class="passage-box" style="margin-top:16px;">
-            <div class="wp-label" style="font-family:var(--font-sans);margin-bottom:6px;">Contoh Penerapan</div>
-            <div>${makeWordsClickable(item.example)}</div>
-          </div>
-        ` : ''}
+        <div class="rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] p-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-1">Ringkasan Konsep</div>
+          <p class="m-0 text-[var(--text)] leading-relaxed">${makeWordsClickable(skill.summary || '')}</p>
+        </div>
 
-        ${item.quickTip ? `
-          <div class="alert-box alert-info" style="margin-top:14px;">
-            <strong>Quick Tip ETS:</strong> ${escapeHtml(item.quickTip)}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/70 dark:bg-indigo-950/30 p-4">
+            <h3 class="text-sm font-extrabold text-indigo-800 dark:text-indigo-200 m-0 mb-2">📐 Rumus &amp; Pola Cepat</h3>
+            <ul class="m-0 pl-5 space-y-1.5 text-sm text-[var(--text)]">
+              ${(skill.formulas || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
+            </ul>
           </div>
-        ` : ''}
 
-        <div class="quiz-footer">
-          <div class="inline-actions wrap">
-            <button class="btn btn-secondary btn-sm" type="button" id="learn-listen-btn">Dengarkan Ringkasan</button>
-            <button class="btn btn-secondary btn-sm" type="button" data-mission-start="${item.skill === 'Listening' ? 'listening' : item.skill === 'Speaking' ? 'speaking' : item.skill === 'Writing' ? 'writing' : 'reading'}">
-              Latih ${escapeHtml(item.skill)} →
-            </button>
+          <div class="rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50/70 dark:bg-amber-950/30 p-4">
+            <h3 class="text-sm font-extrabold text-amber-800 dark:text-amber-200 m-0 mb-2">⚠️ Jebakan Umum ETS</h3>
+            <ul class="m-0 pl-5 space-y-1.5 text-sm text-[var(--text)]">
+              ${(skill.traps || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
+            </ul>
           </div>
-          <button class="btn ${(isCompleted && (!isTodayTarget || todayDone)) ? 'btn-success' : 'btn-primary'}" type="button" id="learn-mark-done">
-            ${todayDone ? '✓ Misi Learn Hari Ini Selesai' : isTodayTarget ? 'Tandai Selesai (Misi Hari Ini)' : isCompleted ? '✓ Sudah Dipelajari' : 'Tandai Dipahami'}
+        </div>
+
+        <div>
+          <h3 class="text-base font-extrabold m-0 mb-3 text-[var(--text)]">🔍 Bedah Kasus (Correct vs Incorrect)</h3>
+          <div class="space-y-3">
+            ${(skill.examples || []).map((ex) => {
+              const isOk = ex.status === 'correct';
+              return `
+                <div class="rounded-xl border-2 p-4 ${isOk ? 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-800 dark:bg-emerald-950/25' : 'border-rose-300 bg-rose-50/60 dark:border-rose-800 dark:bg-rose-950/25'}">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-xs font-extrabold uppercase px-2 py-0.5 rounded-full ${isOk ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${isOk ? '✓ Correct' : '✕ Incorrect'}</span>
+                  </div>
+                  <p class="font-serif text-[15px] m-0 text-[var(--text)] ${isOk ? '' : 'line-through decoration-rose-500/70'}">${makeWordsClickable(ex.sentence || '')}</p>
+                  ${(!isOk && ex.correction) ? `
+                    <p class="font-serif text-[15px] m-0 mt-1.5 font-semibold text-emerald-700 dark:text-emerald-300">→ ${makeWordsClickable(ex.correction)}</p>
+                  ` : ''}
+                  ${ex.analysis ? `
+                    <p class="text-xs sm:text-sm m-0 mt-2 text-[var(--text-secondary)]"><strong>Analisis:</strong> ${escapeHtml(ex.analysis)}</p>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="btn btn-secondary btn-sm" type="button" id="skill-listen-summary">🔊 Dengarkan Ringkasan</button>
+            ${quizList.length > 0 ? `<button class="btn btn-secondary btn-sm" type="button" id="skill-quiz-regenerate" ${state.activeSkillQuizLoading ? 'disabled' : ''}>↻ Generate 10 Soal Baru</button>` : ''}
+          </div>
+          <button class="btn btn-primary" type="button" id="btn-start-skill-quiz" ${state.activeSkillQuizLoading ? 'disabled' : ''}>
+            ${state.activeSkillQuizLoading ? '<span class="btn-spinner"></span><span>Membuat 10 Soal...</span>' : 'Latihan 10 Soal Skill Ini'}
           </button>
         </div>
-      </div>
+      </article>
 
-      <div class="learn-day-strip-wrap card" style="margin-top:16px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-          <h3 style="margin:0;font-size:15px;">Peta Kurikulum Day 1–${total}</h3>
-          <div class="inline-actions" style="font-size:12px;color:var(--text-muted);">
-            <span>1–30 Foundation</span> • <span>31–60 Strategy</span> • <span>61–90 Mastery</span>
+      ${(state.activeSkillQuizShowPanel || state.activeSkillQuizLoading || state.activeSkillQuizError) ? `
+        <section id="skill-quiz-panel" class="card practice-card mt-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold m-0 text-[var(--text)]">Kuis Skill ${skill.number} — Part ${escapeHtml(chapter.part)} (${isPartB ? 'Error Recognition' : 'Sentence Completion'})</h3>
+              <p class="text-xs text-[var(--text-muted)] m-0 mt-0.5">Target lulus: minimal <strong>${passing}/${totalQ}</strong> untuk menguasai node (hijau). Soal disimpan otomatis di browser.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge ${answeredCount === quizList.length && quizList.length > 0 ? (correctCount >= passing ? 'badge-success' : 'badge-intermediate') : 'badge-neutral'}">Skor: ${correctCount} / ${quizList.length || totalQ} (${answeredCount} dijawab)</span>
+              <button class="btn btn-secondary btn-sm" type="button" id="skill-quiz-regenerate-top" ${state.activeSkillQuizLoading ? 'disabled' : ''}>Generate 10 Soal Baru</button>
+            </div>
           </div>
-        </div>
-        <div class="learn-day-grid">
-          ${list.map((d) => {
-            const cls = [
-              'day-cell',
-              d.day === dayNum ? 'viewing' : '',
-              d.day === m.learnDay ? 'today' : '',
-              state.learnState.completedDays[d.day] ? 'done' : ''
-            ].filter(Boolean).join(' ');
-            return `<button class="${cls}" type="button" data-learn-cell="${d.day}" title="Day ${d.day}: ${escapeHtml(d.title)}">${d.day}</button>`;
-          }).join('')}
-        </div>
-      </div>
+
+          ${state.activeSkillQuizError ? `
+            <div class="alert-box alert-error flex flex-wrap items-center justify-between gap-3">
+              <span>${escapeHtml(state.activeSkillQuizError)}</span>
+              ${!hasKey ? `<button class="btn btn-secondary btn-sm" type="button" id="skill-quiz-open-settings">Buka Pengaturan API Key</button>` : ''}
+            </div>
+          ` : ''}
+
+          ${state.activeSkillQuizLoading ? `
+            <div class="text-center py-10">
+              <div class="btn-spinner" style="width:28px;height:28px;border-width:3px;border-color:rgba(59,91,219,0.2);border-top-color:var(--primary);margin:0 auto 12px;"></div>
+              <p class="font-semibold m-0">Menghubungi Gemini 2.5 Flash untuk membuat 10 soal Skill ${skill.number}...</p>
+              <p class="text-xs text-[var(--text-muted)] m-0 mt-1">Hasil akan di-cache di localStorage agar tidak perlu generate ulang saat refresh.</p>
+            </div>
+          ` : quizList.length > 0 ? `
+            <div class="space-y-4">
+              ${quizList.map((q, qIdx) => {
+                const chosen = answers[qIdx];
+                const isAnswered = chosen !== undefined;
+                const isRight = isAnswered && chosen === q.correctIndex;
+                return `
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-soft)]/50 p-4 space-y-3">
+                    <div class="flex items-start gap-2.5">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold shrink-0 mt-0.5 ${isAnswered ? (isRight ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white') : 'bg-indigo-600 text-white'}">${qIdx + 1}</span>
+                      <p class="m-0 text-[15px] leading-relaxed font-medium text-[var(--text)]">${formatSkillQuizSentenceHtml(q.sentence, chapter.part)}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-0 sm:pl-8">
+                      ${q.options.map((opt, optIdx) => {
+                        let cls = 'border-[var(--border)] bg-[var(--surface)] hover:border-indigo-400';
+                        if (isAnswered) {
+                          if (optIdx === q.correctIndex) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-100';
+                          else if (optIdx === chosen) cls = 'border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/50 dark:text-rose-100';
+                          else cls = 'border-[var(--border)] bg-[var(--surface)] opacity-70';
+                        }
+                        return `
+                          <button type="button" data-sq-q="${qIdx}" data-sq-opt="${optIdx}" ${isAnswered ? 'disabled' : ''}
+                            class="text-left rounded-lg border-2 px-3 py-2 text-sm flex items-start gap-2 transition cursor-pointer ${cls}">
+                            <span class="font-extrabold text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 shrink-0">${OPTION_LETTERS[optIdx]}</span>
+                            <span>${escapeHtml(opt)}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${isAnswered ? `
+                      <div class="sm:ml-8 rounded-lg p-3 text-xs sm:text-sm ${isRight ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-100' : 'bg-rose-50 border border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-100'}">
+                        <strong>${isRight ? '✓ Benar!' : `✕ Kurang tepat (Jawaban: ${OPTION_LETTERS[q.correctIndex]})`}</strong>
+                        ${q.explanation ? `<p class="m-0 mt-1">${escapeHtml(q.explanation)}</p>` : ''}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
+              <div class="text-sm font-semibold text-[var(--text)]">
+                Dijawab: <strong>${answeredCount}/${quizList.length}</strong> • Benar: <strong>${correctCount}/${quizList.length}</strong>
+                ${state.activeSkillQuizSaved ? `<span class="badge badge-success ml-2">Skor Tersimpan!</span>` : ''}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-secondary btn-sm" type="button" id="skill-quiz-reset-answers">Ulangi Kuis Ini</button>
+                <button class="btn btn-success" type="button" id="btn-save-skill-score">Selesai &amp; Simpan Skor</button>
+              </div>
+            </div>
+          ` : `
+            <p class="muted-text text-sm m-0">Klik <strong>Latihan 10 Soal Skill Ini</strong> untuk membuat kuis otomatis via Gemini 2.5 Flash.</p>
+          `}
+        </section>
+      ` : ''}
     `;
   }
 
@@ -2167,126 +2248,227 @@
     }
   }
 
-  // ---------- 4. LISTENING ----------
+  // ---------- 4. LISTENING (Longman 2001: Part A, B, C + sampleQuiz + AI) ----------
   function renderListening() {
-    const list = getSessionItems('listening');
-    if (state.listeningIndex >= list.length) state.listeningIndex = 0;
-    const item = list[state.listeningIndex];
-
-    if (!item) {
-      return `<div class="module-toolbar">${renderLevelFilters()}${renderAiButton('listening')}</div>
-        <div class="empty-state"><p class="muted-text">Belum ada latihan listening pada filter ini.</p></div>`;
+    const chapters = (state.skillsListening && state.skillsListening.chapters) || [];
+    if (!chapters.length) {
+      return `<div class="empty-state"><h3>Data skills_listening.json belum tersedia</h3><p class="muted-text">Pastikan aplikasi dijalankan lewat server lokal agar <code>./data/skills_listening.json</code> dan <code>./data/listening_sample_quiz.json</code> dapat dimuat.</p></div>`;
     }
 
-    const keys = OPTION_LETTERS;
-    const answered = state.listeningSelected !== null;
-    const isCorrect = state.listeningSelected === item.answer;
-    const showTranscript = state.listeningShowTranscript || !Speech.hasTTS;
+    const activePart = ['A', 'B', 'C'].includes(state.listeningPartTab) ? state.listeningPartTab : 'A';
+    const currentChapter = chapters.find((c) => c.part === activePart) || chapters[0];
+    const chSkills = currentChapter.skills || [];
+    let activeSkill = chSkills.find((s) => s.id === state.listeningSkillId);
+    if (!activeSkill) {
+      activeSkill = chSkills[0];
+      if (activeSkill) state.listeningSkillId = activeSkill.id;
+    }
+
+    const aiCached = activeSkill && window.SkillQuiz
+      ? window.SkillQuiz.getCachedListeningAiQuizzes(activeSkill.id)
+      : [];
+    const offlineSamples = (activeSkill && Array.isArray(activeSkill.sampleQuiz)) ? activeSkill.sampleQuiz : [];
+    const combinedQuiz = [...offlineSamples, ...aiCached];
+    if (state.listeningQuizIdx >= combinedQuiz.length) state.listeningQuizIdx = 0;
+    const quizItem = combinedQuiz[state.listeningQuizIdx] || null;
+    const hasKey = Boolean(C.getApiKey && C.getApiKey());
+    const answered = state.listeningSkillSelected !== null;
+    const isCorrect = quizItem && state.listeningSkillSelected === quizItem.correctIndex;
+    const showTranscript = state.listeningSkillShowTranscript || !Speech.hasTTS;
+
+    const speakerBadge = (spk) => {
+      const s = String(spk || 'narrator').toLowerCase();
+      if (s === 'man') return { label: 'Man', cls: 'bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200' };
+      if (s === 'woman') return { label: 'Woman', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200' };
+      return { label: 'Narrator', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200' };
+    };
 
     return `
-      ${renderMissionBanner('listening')}
-      ${state.missionMode.listening ? '' : `
-      <div class="module-toolbar">
-        ${renderLevelFilters()}
-        <div class="toolbar-right">
-          ${renderAiButton('listening')}
-        </div>
-      </div>
-      `}
-
-      <div class="card practice-card">
-        <div class="practice-meta">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            ${levelBadge(item.level)}
-            <span class="badge badge-neutral">${escapeHtml(item.category || 'Audio')}</span>
-          </div>
-          <span class="muted-text" style="font-weight:700;">Audio ${state.listeningIndex + 1} / ${list.length}</span>
-        </div>
-
-        <h2 style="margin:0 0 12px;font-size:20px;">${escapeHtml(item.title)}</h2>
-
-        ${!Speech.hasTTS ? `
-          <div class="alert-box alert-warning">
-            Browser ini tidak mendukung Text-to-Speech otomatis. Transkrip ditampilkan sebagai mode baca alternatif agar latihan tetap berjalan lancar.
-          </div>
-        ` : ''}
-
-        <div class="audio-player-box">
-          <div class="audio-row">
-            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-              <button class="btn btn-primary" type="button" id="listen-play-btn">
-                ${state.listeningPlaying ? 'Hentikan Audio' : 'Putar Audio'}
-              </button>
-              <div class="wave-bars ${state.listeningPlaying ? 'playing' : ''}" id="listen-waves" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              ${[0.75, 0.95, 1.15].map((r) => `
-                <button class="pill-choice ${Math.abs(state.listeningRate - r) < 0.05 ? 'active' : ''}" type="button" data-listen-rate="${r}">${r === 0.95 ? '1.0x' : r + 'x'}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="inline-actions wrap">
-            <button class="btn btn-secondary btn-sm" type="button" id="listen-toggle-transcript">
-              ${showTranscript ? 'Sembunyikan Transkrip' : 'Tampilkan Transkrip'}
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap gap-2">
+          ${chapters.map((ch) => `
+            <button type="button" data-lis-part="${escapeHtml(ch.part)}"
+              class="pill-choice ${ch.part === currentChapter.part ? 'active' : ''}">
+              Part ${escapeHtml(ch.part)}: ${ch.part === 'A' ? 'Short Dialogues (1–17)' : ch.part === 'B' ? 'Long Conversations (18–22)' : 'Long Talks (23–27)'}
             </button>
-            <span class="muted-text">Tip: Coba jawab dulu sebelum membuka transkrip!</span>
-          </div>
-
-          ${showTranscript ? `<div class="transcript-box">${makeWordsClickable(item.transcript)}</div>` : ''}
+          `).join('')}
         </div>
+        <button class="btn btn-secondary btn-sm" type="button" data-goto="dashboard">&larr; Peta Belajar</button>
+      </div>
 
-        <p class="question-text">${makeWordsClickable(item.question)}</p>
-
-        <div class="options-list">
-          ${item.options.map((opt, idx) => {
-            let cls = '';
-            if (answered) {
-              if (idx === item.answer) cls = 'correct';
-              else if (idx === state.listeningSelected) cls = 'wrong';
-            }
-            return `<button class="option-btn ${cls}" type="button" data-listen-opt="${idx}" ${answered ? 'disabled' : ''}>
-              <span class="option-key">${keys[idx] || idx + 1}</span>
-              <span>${escapeHtml(opt)}</span>
-            </button>`;
+      <div class="card p-4 mb-4">
+        <div class="mb-3">
+          <h2 class="text-lg font-extrabold m-0 text-[var(--text)]">${escapeHtml(currentChapter.title)}</h2>
+          <p class="text-xs text-[var(--text-muted)] m-0 mt-0.5">${escapeHtml(currentChapter.subtitle || '')}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${chSkills.map((sk) => {
+            const isActive = activeSkill && sk.id === activeSkill.id;
+            const hasOffline = Array.isArray(sk.sampleQuiz) && sk.sampleQuiz.length > 0;
+            return `
+              <button type="button" data-lis-skill="${escapeHtml(sk.id)}"
+                class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${isActive ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-[var(--surface-soft)] text-[var(--text)] border-[var(--border)] hover:border-indigo-400'}">
+                #${sk.number} ${escapeHtml(sk.title.slice(0, 26))}${sk.title.length > 26 ? '…' : ''} ${hasOffline ? '•' : ''}
+              </button>
+            `;
           }).join('')}
         </div>
-
-        ${answered ? `
-          <div class="feedback-box ${isCorrect ? 'ok' : 'err'}">
-            <p class="feedback-title">${isCorrect ? 'Mantap, pendengaranmu tajam!' : 'Jawaban tepat: ' + escapeHtml(keys[item.answer])}</p>
-            <p class="feedback-text">${escapeHtml(item.explanation || '')}</p>
-            ${item.tip ? `<p class="feedback-text" style="margin-top:6px;"><strong>Strategi:</strong> ${escapeHtml(item.tip)}</p>` : ''}
-          </div>
-        ` : ''}
-
-        <div class="quiz-footer">
-          <button class="btn btn-secondary btn-sm" type="button" id="listen-prev">&larr; Sebelumnya</button>
-          <div class="inline-actions">
-            <button class="btn btn-secondary btn-sm" type="button" id="listen-shuffle">Acak Ulang Sesi</button>
-            <button class="btn btn-primary btn-sm" type="button" id="listen-next">Latihan Berikutnya &rarr;</button>
-          </div>
-        </div>
       </div>
+
+      ${activeSkill ? `
+        <div class="card practice-card space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="badge badge-primary">Part ${escapeHtml(currentChapter.part)}</span>
+                <span class="badge badge-neutral">Skill ${activeSkill.number}</span>
+                ${quizItem && quizItem.isAi ? '<span class="badge badge-toefl">Soal AI (Gemini 2.5)</span>' : '<span class="badge badge-success">Latihan Offline</span>'}
+              </div>
+              <h3 class="text-xl font-extrabold m-0 text-[var(--text)]">Skill ${activeSkill.number}: ${escapeHtml(activeSkill.title)}</h3>
+              ${activeSkill.tagline ? `<p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 m-0 mt-1">💡 ${escapeHtml(activeSkill.tagline)}</p>` : ''}
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="lis-generate-ai-btn" ${state.listeningSkillAiLoading ? 'disabled' : ''}>
+              ${state.listeningSkillAiLoading ? '<span class="btn-spinner"></span><span>Membuat Soal...</span>' : '✨ Generate Soal Baru (AI)'}
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] p-3.5 text-sm space-y-1.5">
+            <p class="m-0 text-[var(--text)]">${escapeHtml(activeSkill.summary || '')}</p>
+            ${activeSkill.formula ? `<p class="m-0 font-semibold text-indigo-700 dark:text-indigo-300">📐 Rumus: ${escapeHtml(activeSkill.formula)}</p>` : ''}
+          </div>
+
+          ${!quizItem ? `
+            <div class="empty-state">
+              <p class="muted-text">Belum ada soal untuk skill ini. ${hasKey ? 'Klik "Generate Soal Baru (AI)" di atas.' : 'Isi API Key Gemini di Pengaturan untuk membuat soal AI.'}</p>
+            </div>
+          ` : `
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+              <span>Latihan ${state.listeningQuizIdx + 1} / ${combinedQuiz.length} (${offlineSamples.length} offline${aiCached.length ? ` + ${aiCached.length} AI` : ''})</span>
+              ${combinedQuiz.length > 1 ? `
+                <div class="flex gap-1.5">
+                  <button type="button" class="btn btn-secondary btn-sm" id="lis-quiz-prev">&larr; Soal Sebelumnya</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="lis-quiz-next">Soal Berikutnya &rarr;</button>
+                </div>
+              ` : ''}
+            </div>
+
+            ${!Speech.hasTTS ? `
+              <div class="alert-box alert-warning">
+                Browser ini tidak mendukung Text-to-Speech otomatis. Transkrip ditampilkan sebagai alternatif agar latihan tetap berjalan lancar.
+              </div>
+            ` : ''}
+
+            <div class="audio-player-box">
+              <div class="audio-row">
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <button class="btn btn-primary" type="button" id="listen-play-btn">
+                    ${state.listeningPlaying ? '⏹ Hentikan Audio' : '▶ Putar Audio Dialog'}
+                  </button>
+                  <div class="wave-bars ${state.listeningPlaying ? 'playing' : ''}" id="listen-waves" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  ${[0.75, 0.95, 1.15].map((r) => `
+                    <button class="pill-choice ${Math.abs(state.listeningRate - r) < 0.05 ? 'active' : ''}" type="button" data-listen-rate="${r}">${r === 0.95 ? '1.0x' : r + 'x'}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="inline-actions wrap">
+                <button class="btn btn-secondary btn-sm" type="button" id="listen-toggle-transcript">
+                  ${showTranscript ? 'Sembunyikan Transkrip' : 'Tampilkan Transkrip'}
+                </button>
+                <span class="muted-text text-xs">Audio dibacakan bergantian sesuai speaker (man, woman, narrator).</span>
+              </div>
+
+              ${showTranscript ? `
+                <div class="transcript-box space-y-2">
+                  ${(quizItem.script || []).map((line, li) => {
+                    const sb = speakerBadge(line.speaker);
+                    const isSpeakingNow = state.listeningSkillPlayingTurn === li;
+                    return `
+                      <div class="flex items-start gap-2 rounded-lg p-2 transition ${isSpeakingNow ? 'bg-indigo-100/80 dark:bg-indigo-900/40 ring-2 ring-indigo-500' : ''}">
+                        <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${sb.cls}">${sb.label}</span>
+                        <span class="text-sm text-[var(--text)]">${makeWordsClickable(line.text || '')}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <p class="question-text">${makeWordsClickable(quizItem.question || '')}</p>
+
+            <div class="options-list">
+              ${(quizItem.options || []).map((opt, idx) => {
+                let cls = '';
+                if (answered) {
+                  if (idx === quizItem.correctIndex) cls = 'correct';
+                  else if (idx === state.listeningSkillSelected) cls = 'wrong';
+                }
+                return `<button class="option-btn ${cls}" type="button" data-lis-opt="${idx}" ${answered ? 'disabled' : ''}>
+                  <span class="option-key">${OPTION_LETTERS[idx] || idx + 1}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>`;
+              }).join('')}
+            </div>
+
+            ${answered ? `
+              <div class="feedback-box ${isCorrect ? 'ok' : 'err'}">
+                <p class="feedback-title">${isCorrect ? '✓ Mantap, pendengaranmu tajam!' : '✕ Jawaban tepat: ' + escapeHtml(OPTION_LETTERS[quizItem.correctIndex])}</p>
+                <p class="feedback-text">${escapeHtml(quizItem.explanation || '')}</p>
+              </div>
+            ` : ''}
+          `}
+        </div>
+      ` : ''}
     `;
   }
 
-  // ---------- 5. SPEAKING ----------
+  // ---------- 5. SPEAKING (Bonus Modul iBT) ----------
   function renderSpeaking() {
     const list = getSessionItems('speaking');
     if (state.speakingIndex >= list.length) state.speakingIndex = 0;
     const item = list[state.speakingIndex];
 
+    const phaseLabel = state.speakingTimerPhase === 'prep'
+      ? '⏳ Persiapan'
+      : state.speakingTimerPhase === 'speak'
+        ? '🎙️ Waktu Bicara!'
+        : 'Siap Dimulai';
+
+    const ibtBanner = `
+      <div class="rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/35 p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="badge badge-toefl">Bonus Modul iBT</span>
+            <span class="text-xs font-bold text-[var(--text-muted)]">Longman 2001 tidak memuat sesi Speaking</span>
+          </div>
+          <p class="text-xs sm:text-sm m-0 text-[var(--text-secondary)]">Gunakan timer persiapan &amp; bicara ala TOEFL iBT di samping latihan pengucapan Speech API yang sudah tersedia.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-lg font-extrabold px-3 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)]" id="spk-timer-display">
+            ${phaseLabel}: ${state.speakingTimerPhase === 'idle' ? `${state.speakingTimerPrepSec}d` : `${state.speakingTimerRemaining}d`}
+          </span>
+          <button class="btn btn-primary btn-sm" type="button" id="spk-timer-start">${state.speakingTimerPhase === 'idle' ? 'Mulai Prep→Bicara' : 'Reset Timer'}</button>
+          <select id="spk-timer-preset" class="day-select" style="min-width:auto;padding:6px 8px;font-size:12px;" aria-label="Preset Timer Speaking">
+            <option value="15-45" ${state.speakingTimerPrepSec === 15 ? 'selected' : ''}>15d / 45d (Task 1)</option>
+            <option value="30-60" ${state.speakingTimerPrepSec === 30 ? 'selected' : ''}>30d / 60d (Task 2–4)</option>
+          </select>
+        </div>
+      </div>
+    `;
+
     if (!item) {
-      return `<div class="module-toolbar">${renderLevelFilters()}${renderAiButton('speaking')}</div>
+      return `${ibtBanner}<div class="module-toolbar">${renderLevelFilters()}${renderAiButton('speaking')}</div>
         <div class="empty-state"><p class="muted-text">Belum ada frasa speaking pada filter ini.</p></div>`;
     }
 
     const res = state.speakingResult;
 
     return `
+      ${ibtBanner}
       ${renderMissionBanner('speaking')}
       ${state.missionMode.speaking ? '' : `
       <div class="module-toolbar">
@@ -2300,6 +2482,7 @@
       <div class="card practice-card">
         <div class="practice-meta">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-toefl">Bonus Modul iBT</span>
             ${levelBadge(item.level)}
             <span class="badge badge-neutral">${escapeHtml(item.scenario || 'Speaking')}</span>
           </div>
@@ -2373,89 +2556,129 @@
     `;
   }
 
-  // ---------- 6. WRITING ----------
+  // ---------- 6. WRITING (Longman 2001: Before, While, After + Essay Prompt Bank) ----------
   function renderWriting() {
-    const list = getSessionItems('writing');
-    if (state.writingIndex >= list.length) state.writingIndex = 0;
-    const item = list[state.writingIndex];
+    const data = state.skillsWriting;
+    const chapters = (data && data.chapters) || [];
+    const promptBank = (data && data.essayPromptBank) || [];
 
-    if (!item) {
-      return `<div class="module-toolbar">${renderLevelFilters()}${renderAiButton('writing')}</div>
-        <div class="empty-state"><p class="muted-text">Belum ada tugas writing pada filter ini.</p></div>`;
+    if (!chapters.length) {
+      return `<div class="empty-state"><h3>Data skills_writing.json belum tersedia</h3><p class="muted-text">Pastikan aplikasi dijalankan lewat server lokal agar <code>./data/skills_writing.json</code> dapat dimuat.</p></div>`;
     }
 
-    const draft = state.writingDrafts[item.id] || '';
+    const activeStage = chapters.find((c) => c.stage === state.writingStageTab) || chapters[0];
+    const selectedPrompt = promptBank.find((p) => p.id === state.writingPromptId) || promptBank[0] || null;
+    const draft = selectedPrompt ? (state.writingEssayDrafts[selectedPrompt.id] || '') : '';
     const words = countWords(draft);
-    const hasKey = Boolean(state.settings.apiKey && state.settings.apiKey.trim());
+    const hasKey = Boolean(C.getApiKey && C.getApiKey());
 
     return `
-      ${renderMissionBanner('writing')}
-      ${state.missionMode.writing ? '' : `
-      <div class="module-toolbar">
-        ${renderLevelFilters()}
-        <div class="toolbar-right">
-          ${renderAiButton('writing')}
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap gap-2">
+          ${chapters.map((ch) => `
+            <button type="button" data-wrt-stage="${escapeHtml(ch.stage)}"
+              class="pill-choice ${ch.stage === activeStage.stage ? 'active' : ''}">
+              ${escapeHtml(ch.stage)} (${(ch.skills || []).length > 0 ? `Skills ${ch.skills[0].number}–${ch.skills[ch.skills.length - 1].number}` : ''})
+            </button>
+          `).join('')}
         </div>
+        <button class="btn btn-secondary btn-sm" type="button" data-goto="dashboard">&larr; Peta Belajar</button>
       </div>
-      `}
 
-      <div class="card practice-card">
-        <div class="practice-meta">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            ${levelBadge(item.level)}
-            <span class="badge badge-primary">${escapeHtml(item.type || 'Writing')}</span>
+      <section class="mb-5 space-y-3">
+        <div class="mb-2">
+          <h2 class="text-lg font-extrabold m-0 text-[var(--text)]">${escapeHtml(activeStage.title)}</h2>
+          <p class="text-xs text-[var(--text-muted)] m-0 mt-0.5">${escapeHtml(activeStage.subtitle || '')}</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          ${(activeStage.skills || []).map((sk) => `
+            <article class="card p-4 space-y-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="badge badge-primary">Skill ${sk.number}</span>
+                  <span class="badge badge-neutral">${escapeHtml(activeStage.stage)}</span>
+                </div>
+                <h3 class="text-base font-extrabold m-0 text-[var(--text)]">${escapeHtml(sk.title)}</h3>
+                ${sk.tagline ? `<p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 m-0 mt-1">💡 ${escapeHtml(sk.tagline)}</p>` : ''}
+              </div>
+              <p class="text-sm m-0 text-[var(--text)]">${escapeHtml(sk.summary || '')}</p>
+              ${(sk.formulas && sk.formulas.length) ? `
+                <div class="rounded-lg bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 p-3">
+                  <div class="text-[11px] font-extrabold uppercase text-indigo-700 dark:text-indigo-300 mb-1">Rumus / Langkah</div>
+                  <ul class="m-0 pl-4 space-y-1 text-xs text-[var(--text)]">
+                    ${sk.formulas.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+              ${(sk.traps && sk.traps.length) ? `
+                <div class="rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-3">
+                  <div class="text-[11px] font-extrabold uppercase text-amber-700 dark:text-amber-300 mb-1">Jebakan Umum</div>
+                  <ul class="m-0 pl-4 space-y-1 text-xs text-[var(--text)]">
+                    ${sk.traps.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+              ${sk.sampleTask ? `
+                <div class="rounded-lg bg-[var(--surface-soft)] border border-[var(--border)] p-3 text-xs space-y-1">
+                  <div class="font-extrabold text-[var(--text-muted)] uppercase">Contoh Latihan</div>
+                  <p class="m-0 font-serif text-[var(--text)]">${escapeHtml(sk.sampleTask.prompt || '')}</p>
+                  <p class="m-0 text-emerald-700 dark:text-emerald-300"><strong>Catatan:</strong> ${escapeHtml(sk.sampleTask.analysis || '')}</p>
+                </div>
+              ` : ''}
+            </article>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="card practice-card space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <h3 class="text-lg font-extrabold m-0 text-[var(--text)]">✍️ Latihan Esai (Essay Prompt Bank)</h3>
+            <p class="text-xs text-[var(--text-muted)] m-0 mt-0.5">Pilih topik lalu evaluasi tulisanmu berdasarkan checklist <strong>Skills 7 &amp; 8</strong> (variasi struktur kalimat, S-V agreement, tenses, &amp; saran perbaikan).</p>
           </div>
-          <span class="muted-text" style="font-weight:700;">Tugas ${state.writingIndex + 1} / ${list.length}</span>
+          <span class="badge ${hasKey ? 'badge-success' : 'badge-neutral'}">${hasKey ? 'AI Evaluasi Siap' : 'Mode Checklist Lokal'}</span>
         </div>
 
-        <h2 style="margin:0 0 8px;font-size:21px;">${escapeHtml(item.title)}</h2>
-        <p style="margin:0 0 10px;color:var(--text-secondary);">${makeWordsClickable(item.prompt)}</p>
+        <label class="field">
+          <span>Pilih Topik Esai</span>
+          <select id="wrt-prompt-select" class="day-select" style="width:100%;">
+            ${promptBank.map((p, idx) => `
+              <option value="${escapeHtml(p.id)}" ${selectedPrompt && p.id === selectedPrompt.id ? 'selected' : ''}>
+                #${idx + 1} [${escapeHtml((p.type || 'essay').replace(/_/g, ' ').toUpperCase())}] ${escapeHtml(p.prompt.slice(0, 80))}${p.prompt.length > 80 ? '…' : ''}
+              </option>
+            `).join('')}
+          </select>
+        </label>
 
-        <div class="muted-text" style="font-size:12.5px;">Kata kunci target (klik akan menyala saat dipakai):</div>
-        <div class="keyword-chips" id="writing-keywords">
-          ${(item.keywords || []).map((kw) => {
-            const used = draft.toLowerCase().includes(kw.toLowerCase());
-            return `<span class="kw-chip ${used ? 'used' : ''}">${escapeHtml(kw)}</span>`;
-          }).join('')}
-        </div>
-
-        <textarea class="writing-area" id="writing-textarea" placeholder="${escapeHtml(item.starter || 'Mulai menulis jawaban bahasa Inggris kamu di sini...')}">${escapeHtml(draft)}</textarea>
-
-        <div class="writing-stats">
-          <span id="writing-word-count"><strong>${words}</strong> kata (target ${item.minWords || 30}–${item.maxWords || 150} kata)</span>
-          <span id="writing-saved-label" class="muted-text">Draf otomatis tersimpan</span>
-        </div>
-
-        <div class="inline-actions wrap">
-          <button class="btn btn-primary" type="button" id="writing-check-btn" ${state.writingAiLoading ? 'disabled' : ''}>
-            ${state.writingAiLoading ? '<span class="btn-spinner"></span><span>Memeriksa...</span>' : (hasKey ? 'Cek Grammar &amp; Skor via AI' : 'Cek Tulisan (Analisis Lokal)')}
-          </button>
-          <button class="btn btn-secondary" type="button" id="writing-use-starter">Pakai Kalimat Pembuka</button>
-          <button class="btn btn-secondary" type="button" id="writing-toggle-sample">${state.writingShowSample ? 'Sembunyikan Contoh' : 'Lihat Contoh Ideal'}</button>
-        </div>
-
-        ${state.writingFeedback ? `
-          <div class="feedback-box ok" style="margin-top:16px;">
-            <p class="feedback-title">${escapeHtml(state.writingFeedback.title)}</p>
-            <div class="feedback-text" style="white-space:pre-line;">${escapeHtml(state.writingFeedback.body)}</div>
+        ${selectedPrompt ? `
+          <div class="rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] p-4">
+            <span class="badge badge-primary mb-2 inline-block">${escapeHtml((selectedPrompt.type || 'essay').replace(/_/g, ' '))}</span>
+            <p class="m-0 font-serif text-[15px] text-[var(--text)] leading-relaxed">${makeWordsClickable(selectedPrompt.prompt)}</p>
           </div>
+
+          <textarea class="writing-area" id="wrt-essay-textarea" style="min-height:220px;" placeholder="Mulai tulis esai TOEFL kamu di sini (minimal 1 paragraf untuk evaluasi AI yang optimal)...">${escapeHtml(draft)}</textarea>
+
+          <div class="writing-stats">
+            <span id="wrt-essay-word-count"><strong>${words}</strong> kata (target esai TOEFL: 250–300 kata)</span>
+            <span class="muted-text">Draf otomatis tersimpan di browser</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="btn btn-primary" type="button" id="wrt-eval-ai-btn" ${state.writingEssayLoading ? 'disabled' : ''}>
+              ${state.writingEssayLoading ? '<span class="btn-spinner"></span><span>Mengevaluasi...</span>' : (hasKey ? 'Evaluasi AI (Checklist Skills 7 & 8)' : 'Cek Esai (Checklist Lokal)')}
+            </button>
+            <button class="btn btn-secondary btn-sm" type="button" id="wrt-clear-draft">Bersihkan Draf</button>
+          </div>
+
+          ${state.writingEssayFeedback ? `
+            <div class="feedback-box ok" style="margin-top:12px;">
+              <p class="feedback-title">${escapeHtml(state.writingEssayFeedback.title)}</p>
+              <div class="feedback-text" style="white-space:pre-line;line-height:1.65;">${escapeHtml(state.writingEssayFeedback.body)}</div>
+            </div>
+          ` : ''}
         ` : ''}
-
-        ${state.writingShowSample ? `
-          <div class="feedback-box" style="margin-top:14px;">
-            <p class="feedback-title">Contoh Jawaban Ideal (${escapeHtml(item.level)})</p>
-            <p class="feedback-text" style="font-style:italic;line-height:1.65;">${makeWordsClickable(item.sampleAnswer || '')}</p>
-          </div>
-        ` : ''}
-
-        <div class="quiz-footer">
-          <button class="btn btn-secondary btn-sm" type="button" id="writing-prev">&larr; Sebelumnya</button>
-          <div class="inline-actions">
-            <button class="btn btn-secondary btn-sm" type="button" id="writing-shuffle">Acak Ulang Sesi</button>
-            <button class="btn btn-primary btn-sm" type="button" id="writing-next">Tugas Berikutnya &rarr;</button>
-          </div>
-        </div>
-      </div>
+      </section>
     `;
   }
 
@@ -2543,99 +2766,99 @@
       });
     });
 
-    // Dashboard buttons
-    document.querySelectorAll('[data-mission-start]').forEach((el) => {
-      el.addEventListener('click', () => startMissionModule(el.dataset.missionStart));
+    // Dashboard Learning Path Map bindings
+    document.querySelectorAll('[data-open-skill]').forEach((el) => {
+      el.addEventListener('click', () => openSkillCard(el.dataset.openSkill));
     });
-    document.querySelectorAll('[data-exit-mission]').forEach((el) => {
-      el.addEventListener('click', () => exitMissionMode(el.dataset.exitMission));
-    });
-    document.querySelectorAll('[data-learn-jump]').forEach((el) => {
+    document.querySelectorAll('[data-path-filter]').forEach((el) => {
       el.addEventListener('click', () => {
-        state.learnViewDay = Number(el.dataset.learnJump) || 1;
-        navigate('learn');
+        state.pathPartFilter = el.dataset.pathFilter || 'all';
+        renderView();
       });
     });
-    const rebuildBtn = document.getElementById('btn-dash-rebuild-pack');
-    if (rebuildBtn) {
-      rebuildBtn.addEventListener('click', () => {
-        askConfirm(
-          'Acak Ulang Paket Harian?',
-          'Daftar soal hari ini akan diacak ulang secara lokal (tanpa memakai kuota API Gemini). Progres streak & badge tidak hilang.',
-          () => {
-            ensureDailyMission(true);
-            showToast('Paket harian baru siap dikerjakan!', 'success');
-            renderView();
-          }
-        );
-      });
-    }
-    const drillErrBtn = document.getElementById('btn-drill-errors');
-    if (drillErrBtn) {
-      drillErrBtn.addEventListener('click', () => {
-        const weak = getWeaknessSummary();
-        const rIds = weak.entries.filter((e) => e.module === 'reading').map((e) => e.id);
-        const lIds = weak.entries.filter((e) => e.module === 'listening').map((e) => e.id);
-        if (rIds.length > 0) {
-          state.missionMode.reading = false;
-          state.levelFilter = 'all';
-          state.readingSubFilter = 'all';
-          navigate('reading', rIds);
-          showToast(`Membuka ${rIds.length} soal Error Log di urutan teratas!`, 'info');
-        } else if (lIds.length > 0) {
-          state.missionMode.listening = false;
-          state.levelFilter = 'all';
-          navigate('listening', lIds);
-          showToast(`Membuka ${lIds.length} audio Error Log di urutan teratas!`, 'info');
-        }
-      });
-    }
     const dSet = document.getElementById('dash-open-settings');
     if (dSet) dSet.addEventListener('click', openSettingsModal);
+    const dSet2 = document.getElementById('btn-dash-jump-settings');
+    if (dSet2) dSet2.addEventListener('click', openSettingsModal);
     const dTim = document.getElementById('dash-open-timer');
     if (dTim) dTim.addEventListener('click', () => openModal('timer-modal'));
 
-    // Learn view bindings
+    // Learn (Skill Card + 10-question quiz) bindings
     if (state.view === 'learn') {
-      const list = state.baseData.learn || [];
-      const total = list.length || 90;
-      const curDay = Math.max(1, Math.min(total, Number(state.learnViewDay) || 1));
-      const item = getLearnItemByDay(curDay);
-      const lPrev = document.getElementById('learn-prev');
-      if (lPrev) lPrev.addEventListener('click', () => {
-        if (curDay > 1) { state.learnViewDay = curDay - 1; renderView(); }
+      const all = getAllStructureSkills();
+      const foundIdx = Math.max(0, all.findIndex((x) => x.skill.id === state.activeSkillId));
+      const curObj = all[foundIdx];
+      const sPrev = document.getElementById('skill-prev');
+      if (sPrev) sPrev.addEventListener('click', () => {
+        if (foundIdx > 0) openSkillCard(all[foundIdx - 1].skill.id);
       });
-      const lNext = document.getElementById('learn-next');
-      if (lNext) lNext.addEventListener('click', () => {
-        if (curDay < total) { state.learnViewDay = curDay + 1; renderView(); }
+      const sNext = document.getElementById('skill-next');
+      if (sNext) sNext.addEventListener('click', () => {
+        if (foundIdx < all.length - 1) openSkillCard(all[foundIdx + 1].skill.id);
       });
-      const lSel = document.getElementById('learn-day-select');
-      if (lSel) lSel.addEventListener('change', (e) => {
-        state.learnViewDay = Number(e.target.value) || 1;
-        renderView();
+      const sSel = document.getElementById('skill-select');
+      if (sSel) sSel.addEventListener('change', (e) => openSkillCard(e.target.value));
+      const sListen = document.getElementById('skill-listen-summary');
+      if (sListen && curObj) sListen.addEventListener('click', () => {
+        speakWithToast(`Skill ${curObj.skill.number}. ${curObj.skill.title}. ${curObj.skill.summary}`, state.settings.speechRate);
       });
-      const lToday = document.getElementById('learn-goto-today');
-      if (lToday && state.dailyMission) lToday.addEventListener('click', () => {
-        state.learnViewDay = state.dailyMission.learnDay || 1;
-        renderView();
-      });
-      const lListen = document.getElementById('learn-listen-btn');
-      if (lListen && item) lListen.addEventListener('click', () => {
-        speakWithToast(`${item.title}. ${item.summary} ${item.example || ''}`, state.settings.speechRate);
-      });
-      const lDone = document.getElementById('learn-mark-done');
-      if (lDone && item) lDone.addEventListener('click', () => {
-        const awarded = markDailyLearnDone(item.day);
-        if (!awarded) {
-          showToast(`Day ${item.day} ditandai sudah dipelajari.`, 'success');
-        }
-        renderView();
-      });
-      document.querySelectorAll('[data-learn-cell]').forEach((btn) => {
+      const startQuizBtn = document.getElementById('btn-start-skill-quiz');
+      if (startQuizBtn && curObj) startQuizBtn.addEventListener('click', () => runSkillQuizGeneration(curObj.skill, curObj.chapter.part, false));
+      const regenBtn1 = document.getElementById('skill-quiz-regenerate');
+      if (regenBtn1 && curObj) regenBtn1.addEventListener('click', () => runSkillQuizGeneration(curObj.skill, curObj.chapter.part, true));
+      const regenBtn2 = document.getElementById('skill-quiz-regenerate-top');
+      if (regenBtn2 && curObj) regenBtn2.addEventListener('click', () => runSkillQuizGeneration(curObj.skill, curObj.chapter.part, true));
+      const sqSettings = document.getElementById('skill-quiz-open-settings');
+      if (sqSettings) sqSettings.addEventListener('click', openSettingsModal);
+
+      document.querySelectorAll('[data-sq-q]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.learnViewDay = Number(btn.dataset.learnCell) || 1;
+          const qIdx = Number(btn.dataset.sqQ);
+          const optIdx = Number(btn.dataset.sqOpt);
+          if (state.activeSkillQuizAnswers[qIdx] !== undefined) return;
+          const list = state.activeSkillQuiz || (curObj && window.SkillQuiz ? window.SkillQuiz.getCachedSkillQuiz(curObj.skill.id) : null) || [];
+          const q = list[qIdx];
+          if (!q) return;
+          state.activeSkillQuizAnswers[qIdx] = optIdx;
+          state.activeSkillQuizSaved = false;
+          if (optIdx === q.correctIndex) {
+            Speech.playChime('success', state.settings.soundEffects);
+            addXp(C.XP_RULES.QUIZ_CORRECT, 'Jawaban kuis skill tepat');
+          } else {
+            Speech.playChime('error', state.settings.soundEffects);
+            addXp(C.XP_RULES.QUIZ_ATTEMPT);
+          }
           renderView();
         });
+      });
+
+      const resetQuizAns = document.getElementById('skill-quiz-reset-answers');
+      if (resetQuizAns) resetQuizAns.addEventListener('click', () => {
+        state.activeSkillQuizAnswers = {};
+        state.activeSkillQuizSaved = false;
+        renderView();
+      });
+
+      const saveScoreBtn = document.getElementById('btn-save-skill-score');
+      if (saveScoreBtn && curObj) saveScoreBtn.addEventListener('click', () => {
+        const list = state.activeSkillQuiz || (window.SkillQuiz ? window.SkillQuiz.getCachedSkillQuiz(curObj.skill.id) : null) || [];
+        if (!list.length) return;
+        const answers = state.activeSkillQuizAnswers || {};
+        const score = list.reduce((acc, q, idx) => acc + (answers[idx] === q.correctIndex ? 1 : 0), 0);
+        const total = list.length;
+        const passing = (curObj.skill.quizConfig && curObj.skill.quizConfig.passingScore) || 7;
+        const saved = window.SkillQuiz
+          ? window.SkillQuiz.saveSkillProgress(curObj.skill.id, score, total, passing)
+          : null;
+        state.activeSkillQuizSaved = true;
+        updateSidebarMeta();
+        if (saved && saved.status === 'mastered') {
+          Speech.playChime('success', state.settings.soundEffects);
+          showToast(`🎉 Skill ${curObj.skill.number} DIKUASAI! Skor: ${score}/${total} (Terbaik: ${saved.bestScore}/${total})`, 'success');
+        } else {
+          showToast(`Skor disimpan: ${score}/${total}. Capai ≥ ${passing}/${total} untuk menguasai skill ini!`, 'info');
+        }
+        renderView();
       });
     }
 
@@ -2821,110 +3044,196 @@
       }
     }
 
-    // Listening bindings
+    // Listening (Longman 2001 Part A/B/C + multi-speaker TTS + AI) bindings
     if (state.view === 'listening') {
-      const list = getSessionItems('listening');
-      const item = list[state.listeningIndex];
+      const chapters = (state.skillsListening && state.skillsListening.chapters) || [];
+      const curCh = chapters.find((c) => c.part === state.listeningPartTab) || chapters[0];
+      const chSkills = (curCh && curCh.skills) || [];
+      const activeSkill = chSkills.find((s) => s.id === state.listeningSkillId) || chSkills[0] || null;
+      const aiCached = activeSkill && window.SkillQuiz
+        ? window.SkillQuiz.getCachedListeningAiQuizzes(activeSkill.id)
+        : [];
+      const combinedQuiz = [...((activeSkill && activeSkill.sampleQuiz) || []), ...aiCached];
+      const quizItem = combinedQuiz[state.listeningQuizIdx] || null;
+
+      document.querySelectorAll('[data-lis-part]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          Speech.stopSpeaking();
+          state.listeningPlaying = false;
+          state.listeningSkillPlayingTurn = -1;
+          state.listeningPartTab = btn.dataset.lisPart;
+          const nextCh = chapters.find((c) => c.part === state.listeningPartTab);
+          state.listeningSkillId = (nextCh && nextCh.skills && nextCh.skills[0] && nextCh.skills[0].id) || '';
+          state.listeningQuizIdx = 0;
+          state.listeningSkillSelected = null;
+          state.listeningSkillShowTranscript = false;
+          renderView();
+        });
+      });
+
+      document.querySelectorAll('[data-lis-skill]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          Speech.stopSpeaking();
+          state.listeningPlaying = false;
+          state.listeningSkillPlayingTurn = -1;
+          state.listeningSkillId = btn.dataset.lisSkill;
+          state.listeningQuizIdx = 0;
+          state.listeningSkillSelected = null;
+          state.listeningSkillShowTranscript = false;
+          renderView();
+        });
+      });
+
       const playBtn = document.getElementById('listen-play-btn');
-      if (playBtn && item) {
+      if (playBtn && quizItem) {
         playBtn.addEventListener('click', () => {
           if (state.listeningPlaying) {
             Speech.stopSpeaking();
             state.listeningPlaying = false;
+            state.listeningSkillPlayingTurn = -1;
             renderView();
             return;
           }
-          const ok = Speech.speak(item.transcript, {
+          const ok = Speech.speakDialogue(quizItem.script || [], {
             rate: state.listeningRate,
             voiceName: state.settings.voiceName,
             onStart: () => {
               state.listeningPlaying = true;
               const b = document.getElementById('listen-play-btn');
               const w = document.getElementById('listen-waves');
-              if (b) b.textContent = 'Hentikan Audio';
+              if (b) b.textContent = '⏹ Hentikan Audio';
               if (w) w.classList.add('playing');
+            },
+            onTurn: (turnIdx) => {
+              state.listeningSkillPlayingTurn = turnIdx;
+              if (state.listeningSkillShowTranscript) renderView();
             },
             onEnd: () => {
               state.listeningPlaying = false;
+              state.listeningSkillPlayingTurn = -1;
               const b = document.getElementById('listen-play-btn');
               const w = document.getElementById('listen-waves');
-              if (b) b.textContent = 'Putar Audio';
+              if (b) b.textContent = '▶ Putar Audio Dialog';
               if (w) w.classList.remove('playing');
+              if (state.listeningSkillShowTranscript) renderView();
             },
             onError: (msg) => {
               state.listeningPlaying = false;
-              state.listeningShowTranscript = true;
+              state.listeningSkillPlayingTurn = -1;
+              state.listeningSkillShowTranscript = true;
               showToast(msg, 'warning');
               renderView();
             }
           });
           if (!ok) {
-            state.listeningShowTranscript = true;
+            state.listeningSkillShowTranscript = true;
             renderView();
           }
         });
       }
+
       document.querySelectorAll('[data-listen-rate]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.listeningRate = Number(btn.dataset.listenRate);
           Speech.stopSpeaking();
           state.listeningPlaying = false;
+          state.listeningSkillPlayingTurn = -1;
           renderView();
         });
       });
+
       const trBtn = document.getElementById('listen-toggle-transcript');
       if (trBtn) trBtn.addEventListener('click', () => {
-        state.listeningShowTranscript = !state.listeningShowTranscript;
+        state.listeningSkillShowTranscript = !state.listeningSkillShowTranscript;
         renderView();
       });
-      document.querySelectorAll('[data-listen-opt]').forEach((btn) => {
+
+      document.querySelectorAll('[data-lis-opt]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          if (state.listeningSelected !== null || !item) return;
-          const chosen = Number(btn.dataset.listenOpt);
-          state.listeningSelected = chosen;
-          state.progress.listeningDone = (state.progress.listeningDone || 0) + 1;
-          if (chosen === item.answer) {
-            recordQuizOutcome('listening', item, true);
+          if (state.listeningSkillSelected !== null || !quizItem) return;
+          const chosen = Number(btn.dataset.lisOpt);
+          state.listeningSkillSelected = chosen;
+          if (chosen === quizItem.correctIndex) {
             Speech.playChime('success', state.settings.soundEffects);
             addXp(C.XP_RULES.LISTENING_CORRECT, 'Listening benar');
           } else {
-            recordQuizOutcome('listening', item, false);
             Speech.playChime('error', state.settings.soundEffects);
             addXp(C.XP_RULES.QUIZ_ATTEMPT);
           }
-          markMissionItemDone('listening', item.id);
           renderView();
         });
       });
-      const prev = document.getElementById('listen-prev');
-      if (prev && list.length) prev.addEventListener('click', () => {
+
+      const prevQ = document.getElementById('lis-quiz-prev');
+      if (prevQ && combinedQuiz.length > 1) prevQ.addEventListener('click', () => {
         Speech.stopSpeaking();
         state.listeningPlaying = false;
-        state.listeningIndex = (state.listeningIndex - 1 + list.length) % list.length;
-        state.listeningSelected = null;
-        state.listeningShowTranscript = false;
+        state.listeningSkillPlayingTurn = -1;
+        state.listeningQuizIdx = (state.listeningQuizIdx - 1 + combinedQuiz.length) % combinedQuiz.length;
+        state.listeningSkillSelected = null;
+        state.listeningSkillShowTranscript = false;
         renderView();
       });
-      const lShuf = document.getElementById('listen-shuffle');
-      if (lShuf && list.length) lShuf.addEventListener('click', () => {
-        Speech.stopSpeaking();
-        startPracticeSession('listening');
-        showToast('Urutan audio & pilihan jawaban diacak ulang!', 'info');
-        renderView();
-      });
-      const next = document.getElementById('listen-next');
-      if (next && list.length) next.addEventListener('click', () => {
+
+      const nextQ = document.getElementById('lis-quiz-next');
+      if (nextQ && combinedQuiz.length > 1) nextQ.addEventListener('click', () => {
         Speech.stopSpeaking();
         state.listeningPlaying = false;
-        state.listeningIndex = (state.listeningIndex + 1) % list.length;
-        state.listeningSelected = null;
-        state.listeningShowTranscript = false;
+        state.listeningSkillPlayingTurn = -1;
+        state.listeningQuizIdx = (state.listeningQuizIdx + 1) % combinedQuiz.length;
+        state.listeningSkillSelected = null;
+        state.listeningSkillShowTranscript = false;
         renderView();
       });
+
+      const genAiBtn = document.getElementById('lis-generate-ai-btn');
+      if (genAiBtn && activeSkill && curCh) {
+        genAiBtn.addEventListener('click', async () => {
+          const apiKey = C.getApiKey ? C.getApiKey() : '';
+          if (!apiKey) {
+            showToast('Masukkan API Key Gemini terlebih dahulu di Pengaturan.', 'warning');
+            openSettingsModal();
+            return;
+          }
+          state.listeningSkillAiLoading = true;
+          renderView();
+          try {
+            await window.SkillQuiz.generateListeningQuizForSkill(activeSkill, curCh.part, apiKey);
+            const offlineLen = (activeSkill.sampleQuiz || []).length;
+            state.listeningQuizIdx = offlineLen; // newest AI item is prepended at index 0 of aiCached
+            state.listeningSkillSelected = null;
+            state.listeningSkillShowTranscript = false;
+            Speech.playChime('success', state.settings.soundEffects);
+            showToast('Soal Listening AI baru berhasil dibuat!', 'success');
+          } catch (err) {
+            showToast(err.message || 'Gagal membuat soal Listening AI.', 'error');
+          } finally {
+            state.listeningSkillAiLoading = false;
+            renderView();
+          }
+        });
+      }
     }
 
-    // Speaking bindings
+    // Speaking bindings (plus Bonus iBT Prep→Speak timer)
     if (state.view === 'speaking') {
+      const spkTimerBtn = document.getElementById('spk-timer-start');
+      if (spkTimerBtn) {
+        spkTimerBtn.addEventListener('click', () => {
+          if (state.speakingTimerPhase === 'idle') startSpeakingBonusTimer();
+          else { stopSpeakingBonusTimer(); renderView(); }
+        });
+      }
+      const spkPreset = document.getElementById('spk-timer-preset');
+      if (spkPreset) {
+        spkPreset.addEventListener('change', (e) => {
+          const [p, s] = String(e.target.value || '15-45').split('-').map(Number);
+          stopSpeakingBonusTimer();
+          state.speakingTimerPrepSec = p || 15;
+          state.speakingTimerSpeakSec = s || 45;
+          renderView();
+        });
+      }
       const list = getSessionItems('speaking');
       const item = list[state.speakingIndex];
       const sNorm = document.getElementById('speak-listen-normal');
@@ -3041,68 +3350,243 @@
       });
     }
 
-    // Writing bindings
+    // Writing (Longman 2001 3 stages + Essay Prompt Bank + AI Checklist 7 & 8) bindings
     if (state.view === 'writing') {
-      const list = getSessionItems('writing');
-      const item = list[state.writingIndex];
-      const ta = document.getElementById('writing-textarea');
-      if (ta && item) {
-        ta.addEventListener('input', () => {
-          state.writingDrafts[item.id] = ta.value;
-          C.safeStorageSet(C.STORAGE_KEYS.WRITING_DRAFTS, state.writingDrafts);
-          const wc = document.getElementById('writing-word-count');
-          if (wc) {
-            wc.innerHTML = `<strong>${countWords(ta.value)}</strong> kata (target ${item.minWords || 30}–${item.maxWords || 150} kata)`;
-          }
-          const kwWrap = document.getElementById('writing-keywords');
-          if (kwWrap) {
-            kwWrap.innerHTML = (item.keywords || []).map((kw) => {
-              const used = ta.value.toLowerCase().includes(kw.toLowerCase());
-              return `<span class="kw-chip ${used ? 'used' : ''}">${escapeHtml(kw)}</span>`;
-            }).join('');
-          }
-        });
-      }
-      const starterBtn = document.getElementById('writing-use-starter');
-      if (starterBtn && item && ta) {
-        starterBtn.addEventListener('click', () => {
-          if (!ta.value.trim()) {
-            ta.value = item.starter || '';
-            state.writingDrafts[item.id] = ta.value;
-            C.safeStorageSet(C.STORAGE_KEYS.WRITING_DRAFTS, state.writingDrafts);
-            ta.dispatchEvent(new Event('input'));
-          }
-          ta.focus();
-        });
-      }
-      const sampleBtn = document.getElementById('writing-toggle-sample');
-      if (sampleBtn) sampleBtn.addEventListener('click', () => {
-        state.writingShowSample = !state.writingShowSample;
-        renderView();
-      });
-      const checkBtn = document.getElementById('writing-check-btn');
-      if (checkBtn && item) checkBtn.addEventListener('click', () => checkWriting(item));
+      const promptBank = (state.skillsWriting && state.skillsWriting.essayPromptBank) || [];
+      const selectedPrompt = promptBank.find((p) => p.id === state.writingPromptId) || promptBank[0] || null;
 
-      const prev = document.getElementById('writing-prev');
-      if (prev && list.length) prev.addEventListener('click', () => {
-        state.writingIndex = (state.writingIndex - 1 + list.length) % list.length;
-        state.writingFeedback = null;
-        state.writingShowSample = false;
-        renderView();
+      document.querySelectorAll('[data-wrt-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.writingStageTab = btn.dataset.wrtStage;
+          renderView();
+        });
       });
-      const wShuf = document.getElementById('writing-shuffle');
-      if (wShuf && list.length) wShuf.addEventListener('click', () => {
-        startPracticeSession('writing');
-        showToast('Urutan tugas Writing diacak ulang!', 'info');
+
+      const promptSel = document.getElementById('wrt-prompt-select');
+      if (promptSel) {
+        promptSel.addEventListener('change', (e) => {
+          state.writingPromptId = e.target.value;
+          state.writingEssayFeedback = null;
+          renderView();
+        });
+      }
+
+      const ta = document.getElementById('wrt-essay-textarea');
+      if (ta && selectedPrompt) {
+        ta.addEventListener('input', () => {
+          state.writingEssayDrafts[selectedPrompt.id] = ta.value;
+          C.safeStorageSet('toefl_essay_drafts', state.writingEssayDrafts);
+          const wc = document.getElementById('wrt-essay-word-count');
+          if (wc) {
+            wc.innerHTML = `<strong>${countWords(ta.value)}</strong> kata (target esai TOEFL: 250–300 kata)`;
+          }
+        });
+      }
+
+      const clearBtn = document.getElementById('wrt-clear-draft');
+      if (clearBtn && selectedPrompt) {
+        clearBtn.addEventListener('click', () => {
+          askConfirm('Bersihkan Draf Esai?', 'Teks esai pada topik ini akan dikosongkan.', () => {
+            delete state.writingEssayDrafts[selectedPrompt.id];
+            C.safeStorageSet('toefl_essay_drafts', state.writingEssayDrafts);
+            state.writingEssayFeedback = null;
+            renderView();
+          });
+        });
+      }
+
+      const evalBtn = document.getElementById('wrt-eval-ai-btn');
+      if (evalBtn && selectedPrompt) {
+        evalBtn.addEventListener('click', () => evaluateSkillEssay(selectedPrompt));
+      }
+    }
+  }
+
+  // ---------- Helpers for Learning Path, Skill Quiz, Speaking Timer & Writing Eval ----------
+  function openSkillCard(skillId) {
+    const found = findStructureSkill(skillId);
+    if (!found) return;
+    if (window.SkillQuiz && typeof window.SkillQuiz.markSkillLearning === 'function') {
+      window.SkillQuiz.markSkillLearning(found.skill.id);
+    }
+    state.activeSkillId = found.skill.id;
+    const cached = window.SkillQuiz ? window.SkillQuiz.getCachedSkillQuiz(found.skill.id) : null;
+    state.activeSkillQuiz = cached;
+    state.activeSkillQuizShowPanel = Boolean(cached && cached.length > 0);
+    state.activeSkillQuizAnswers = {};
+    state.activeSkillQuizError = '';
+    state.activeSkillQuizSaved = false;
+    state.activeSkillQuizLoading = false;
+    updateSidebarMeta();
+    navigate('learn');
+  }
+
+  async function runSkillQuizGeneration(skill, part, forceRefresh) {
+    if (!skill) return;
+    if (!forceRefresh && window.SkillQuiz) {
+      const cached = window.SkillQuiz.getCachedSkillQuiz(skill.id);
+      if (cached && cached.length > 0) {
+        state.activeSkillQuiz = cached;
+        state.activeSkillQuizShowPanel = true;
+        state.activeSkillQuizError = '';
         renderView();
+        const panel = document.getElementById('skill-quiz-panel');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+
+    const apiKey = C.getApiKey ? C.getApiKey() : '';
+    if (!apiKey) {
+      state.activeSkillQuizShowPanel = true;
+      state.activeSkillQuizError = 'API Key Gemini belum diisi. Masukkan API Key di Pengaturan untuk men-generate 10 soal otomatis.';
+      showToast('Masukkan API Key Gemini terlebih dahulu di Pengaturan.', 'warning');
+      renderView();
+      return;
+    }
+
+    state.activeSkillQuizShowPanel = true;
+    state.activeSkillQuizLoading = true;
+    state.activeSkillQuizError = '';
+    state.activeSkillQuizAnswers = {};
+    state.activeSkillQuizSaved = false;
+    renderView();
+    const panel = document.getElementById('skill-quiz-panel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    try {
+      const questions = await window.SkillQuiz.generateSkillQuiz(skill, part, apiKey, Boolean(forceRefresh));
+      state.activeSkillQuiz = questions;
+      Speech.playChime('success', state.settings.soundEffects);
+      showToast(`10 soal Skill ${skill.number} berhasil dibuat & disimpan di cache!`, 'success');
+    } catch (err) {
+      state.activeSkillQuizError = err.message || 'Gagal mengambil soal dari Gemini API.';
+      showToast(state.activeSkillQuizError, 'error');
+    } finally {
+      state.activeSkillQuizLoading = false;
+      renderView();
+    }
+  }
+
+  function stopSpeakingBonusTimer() {
+    if (state.speakingTimerHandle) {
+      clearInterval(state.speakingTimerHandle);
+      state.speakingTimerHandle = null;
+    }
+    state.speakingTimerPhase = 'idle';
+    state.speakingTimerRemaining = 0;
+  }
+
+  function startSpeakingBonusTimer() {
+    stopSpeakingBonusTimer();
+    state.speakingTimerPhase = 'prep';
+    state.speakingTimerRemaining = state.speakingTimerPrepSec || 15;
+    renderView();
+    state.speakingTimerHandle = setInterval(() => {
+      state.speakingTimerRemaining--;
+      if (state.speakingTimerRemaining <= 0) {
+        if (state.speakingTimerPhase === 'prep') {
+          state.speakingTimerPhase = 'speak';
+          state.speakingTimerRemaining = state.speakingTimerSpeakSec || 45;
+          Speech.playChime('timer', state.settings.soundEffects);
+          showToast('Waktu persiapan habis — mulai bicara sekarang!', 'info');
+        } else {
+          Speech.playChime('timer', state.settings.soundEffects);
+          showToast('Waktu bicara selesai!', 'success');
+          stopSpeakingBonusTimer();
+        }
+      }
+      const disp = document.getElementById('spk-timer-display');
+      if (disp) {
+        const label = state.speakingTimerPhase === 'prep'
+          ? '⏳ Persiapan'
+          : state.speakingTimerPhase === 'speak'
+            ? '🎙️ Waktu Bicara!'
+            : 'Siap Dimulai';
+        disp.textContent = `${label}: ${state.speakingTimerPhase === 'idle' ? `${state.speakingTimerPrepSec}d` : `${state.speakingTimerRemaining}d`}`;
+      } else {
+        stopSpeakingBonusTimer();
+      }
+    }, 1000);
+  }
+
+  function analyzeEssayChecklistLocally(text) {
+    const words = countWords(text);
+    const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
+    const hasTransitions = /\b(first|furthermore|in addition|however|on the other hand|for example|for instance|in conclusion|therefore|moreover|finally)\b/i.test(text);
+    const hasComplex = /\b(because|although|though|while|whereas|which|that|who|if|unless|since|when)\b/i.test(text);
+    const hasCompound = /,\s*(and|but|or|so|yet|nor)\b/i.test(text);
+    const checks = [
+      `Jumlah kata: ${words} kata (${words >= 200 ? 'Baik' : 'Coba kembangkan hingga 250–300 kata'}).`,
+      `Jumlah kalimat: ${sentences.length} kalimat.`,
+      `Skill 7B (Compound/FANBOYS): ${hasCompound ? 'Terdeteksi ✓' : 'Belum terlihat — coba hubungkan ide dengan ", and / , but / , so".'}`,
+      `Skill 7C (Complex Clauses): ${hasComplex ? 'Terdeteksi ✓' : 'Belum terlihat — tambahkan adverb/adjective clause (because, although, which).'}`,
+      `Skill 6 (Transisi Paragraf): ${hasTransitions ? 'Terdeteksi ✓' : 'Tambahkan penanda seperti First of all, However, In conclusion.'}`,
+      `Skill 8 (Grammar/Agreement/Tenses): Untuk koreksi kalimat per kalimat otomatis, masukkan API Key Gemini di Pengaturan.`
+    ];
+    return {
+      title: 'Analisis Checklist Lokal (Mode Offline — Skills 7 & 8)',
+      body: checks.join('\n')
+    };
+  }
+
+  async function evaluateSkillEssay(promptObj) {
+    const text = (state.writingEssayDrafts[promptObj.id] || '').trim();
+    if (countWords(text) < 10) {
+      showToast('Tulis minimal 10 kata terlebih dahulu.', 'warning');
+      return;
+    }
+
+    const apiKey = C.getApiKey ? C.getApiKey() : '';
+    if (!apiKey) {
+      state.writingEssayFeedback = analyzeEssayChecklistLocally(text);
+      renderView();
+      return;
+    }
+
+    state.writingEssayLoading = true;
+    renderView();
+    try {
+      const evalPrompt = C.buildWritingChecklistEvalPrompt(promptObj.prompt, text);
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: evalPrompt }] }],
+          generationConfig: { temperature: 0.45 }
+        })
       });
-      const next = document.getElementById('writing-next');
-      if (next && list.length) next.addEventListener('click', () => {
-        state.writingIndex = (state.writingIndex + 1) % list.length;
-        state.writingFeedback = null;
-        state.writingShowSample = false;
-        renderView();
-      });
+      if (!resp.ok) {
+        let detail = `HTTP ${resp.status}`;
+        try {
+          const e = await resp.json();
+          if (e && e.error && e.error.message) detail = e.error.message;
+        } catch (_) {}
+        throw new Error(`Gagal evaluasi AI: ${detail}`);
+      }
+      const data = await resp.json();
+      const reply =
+        data &&
+        data.candidates &&
+        data.candidates[0] &&
+        data.candidates[0].content &&
+        data.candidates[0].content.parts &&
+        data.candidates[0].content.parts.map((p) => p.text || '').join('\n');
+      if (!reply) throw new Error('Respons evaluasi AI kosong.');
+
+      state.writingEssayFeedback = {
+        title: 'Evaluasi AI — Checklist Skills 7 & 8 (Gemini 2.5 Flash)',
+        body: reply.trim()
+      };
+      Speech.playChime('success', state.settings.soundEffects);
+      addXp(C.XP_RULES.WRITING_SUBMIT, 'Evaluasi esai selesai');
+    } catch (err) {
+      showToast(`${err.message} Menampilkan checklist lokal.`, 'warning');
+      state.writingEssayFeedback = analyzeEssayChecklistLocally(text);
+    } finally {
+      state.writingEssayLoading = false;
+      renderView();
     }
   }
 

@@ -1,0 +1,280 @@
+{
+  "section": "Listening Comprehension",
+  "reference": "Longman Complete Course (Deborah Phillips) - Paper Listening (Skills 1-27)",
+  "chapters": [
+    {
+      "chapterId": "lis_part_a",
+      "part": "A",
+      "title": "Part A: Short Dialogues (Skills 1–17)",
+      "subtitle": "Percakapan singkat 2 baris: fokus pada pembicara kedua, sinonim, dan makna tersirat",
+      "skills": [
+        {
+          "id": "lis_01",
+          "number": 1,
+          "title": "Focus on the Last Line",
+          "tagline": "Jawaban Hampir Selalu Ada di Baris Pembicara Kedua!",
+          "summary": "Pada Short Dialogues, fokus utamamu adalah memahami apa yang dikatakan pembicara kedua (baris terakhir). Pembicara pertama hanya memberi konteks.",
+          "formula": "Dengarkan baris terakhir → Pahami inti maknanya → Cari parafrasenya di opsi A–D.",
+          "sampleQuiz": [
+            {
+              "script": [
+                { "speaker": "man", "text": "Billy really made a big mistake this time." },
+                { "speaker": "woman", "text": "Yes, he forgot to turn in his research paper." }
+              ],
+              "question": "What does the woman say about Billy?",
+              "options": [
+                "It was the first time he made a mistake.",
+                "He forgot to write his paper.",
+                "He turned in the paper in the wrong place.",
+                "He didn't remember to submit his assignment."
+              ],
+              "correctIndex": 3,
+              "explanation": "'forgot to turn in his research paper' memiliki makna yang sama dengan 'didn't remember to submit his assignment'."
+            }
+          ]
+        },
+        {
+          "id": "lis_02",
+          "number": 2,
+          "title": "Choose Answers with Synonyms",
+          "tagline": "Hindari Kata yang Terdengar Persis Sama, Cari Sinonimnya!",
+          "summary": "Jawaban benar hampir selalu memparafrase kata kunci dari pembicara kedua menggunakan sinonim (persamaan kata).",
+          "formula": "Tangkap kata kunci di baris kedua → Cari opsi yang maknanya sama dengan kata berbeda.",
+          "sampleQuiz": [
+            {
+              "script": [
+                { "speaker": "woman", "text": "Why is Barbara feeling so happy?" },
+                { "speaker": "man", "text": "She just started working in a real estate agency." }
+              ],
+              "question": "What does the man say about Barbara?",
+              "options": [
+                "She always liked her work in real estate.",
+                "She began a new job.",
+                "She just bought some real estate.",
+                "She bought a real estate agency."
+              ],
+              "correctIndex": 1,
+              "explanation": "Sinonim dari 'started working' adalah 'began a new job'."
+            }
+          ]
+        },
+        {
+          "id": "lis_03",
+          "number": 3,
+          "title": "Avoid Similar Sounds",
+          "tagline": "Awas Jebakan Kata yang Bunyinya Mirip Tapi Beda Arti!",
+          "summary": "Opsi pengecoh sering memakai kata yang mirip bunyinya dengan kata di audio (misal: apartment vs appointment, search vs church). Coret opsi seperti itu jika maknanya tidak sesuai.",
+          "formula": "Jika opsi berisi kata yang terlalu mirip bunyinya → cek ulang maknanya, kemungkinan besar pengecoh."
+        },
+        {
+          "id": "lis_04",
+          "number": 4,
+          "title": "Draw Conclusions About Who, What, Where",
+          "tagline": "Tebak Profesi, Aktivitas, atau Lokasi dari Petunjuk Konteks",
+          "summary": "Kamu sering diminta menyimpulkan siapa yang berbicara, apa yang akan dilakukan selanjutnya, atau di mana percakapan terjadi meski tidak disebut secara eksplisit.",
+          "formula": "Kumpulkan kata petunjuk (misal: 'deposit', 'check', 'account' → Bank)."
+        },
+        {
+          "id": "lis_05",
+          "number": 5,
+          "title": "Listen for Who and What in Passives",
+          "tagline": "Audio Pasif → Opsi Aktif (dan Sebaliknya)!",
+          "summary": "Hati-hati siapa pelaku dan siapa penerima tindakan saat pembicara menggunakan kalimat pasif.",
+          "formula": "Cek posisi pelaku: 'Sally got a gift from Tom' = 'Tom gave Sally a gift'."
+        },
+        {
+          "id": "lis_06",
+          "number": 6,
+          "title": "Listen for Who and What with Multiple Nouns",
+          "tagline": "Jangan Tertukar Siapa Melakukan Apa!",
+          "summary": "Ketika ada lebih dari satu orang/benda dalam satu kalimat, lacak dengan teliti mana subjek yang melakukan aksi.",
+          "formula": "Catat secara mental: [A] menyuruh [B] untuk melakukan [C]."
+        },
+        {
+          "id": "lis_07",
+          "number": 7,
+          "title": "Listen for Negative Expressions",
+          "tagline": "Kalimat Negatif → Jawaban Berupa Sinonim Positif (atau Sebaliknya)",
+          "summary": "Ungkapan negatif seperti not, n't, nobody, none, never, un-, in-, dis- sering diparafrase menjadi kalimat positif dengan kata berlawanan arti.",
+          "formula": "'not very happy' ≈ 'sad' | 'nobody came' ≈ 'everyone stayed away'."
+        },
+        {
+          "id": "lis_08",
+          "number": 8,
+          "title": "Listen for Double Negative Expressions",
+          "tagline": "Negatif + Negatif = Makna POSITIF!",
+          "summary": "Dua unsur negatif dalam satu klausa (misal 'not impossible' atau 'doesn't lack') menghasilkan makna positif.",
+          "formula": "'It isn't impossible' = 'It is possible'."
+        },
+        {
+          "id": "lis_09",
+          "number": 9,
+          "title": "Listen for 'Almost Negative' Expressions",
+          "tagline": "Hardly, Barely, Scarcely, Rarely, Seldom = Hampir Tidak",
+          "summary": "Kata-kata ini memberi nuansa negatif lemah (sangat jarang/sedikit) meskipun tidak memakai kata 'not'.",
+          "formula": "'rarely rains' ≈ 'almost never rains'."
+        },
+        {
+          "id": "lis_10",
+          "number": 10,
+          "title": "Listen for Negatives with Comparatives",
+          "tagline": "Negative + Comparative = Makna SUPERLATIVE!",
+          "summary": "Menggabungkan kata negatif dengan bentuk perbandingan (-er/more) berarti 'yang paling'.",
+          "formula": "'No one is taller than Tom' = 'Tom is the tallest'."
+        },
+        {
+          "id": "lis_11",
+          "number": 11,
+          "title": "Listen for Expressions of Agreement",
+          "tagline": "Kenali Cara Setuju Tanpa Mengatakan 'I Agree'",
+          "summary": "Pernyataan setuju sering memakai ungkapan seperti 'So do I', 'Me too', 'I'll say!', 'Isn't it!', atau 'You can say that again!' (untuk kalimat positif) dan 'Neither do I' / 'Me neither' (untuk kalimat negatif).",
+          "formula": "'You can say that again!' = Setuju sekali!"
+        },
+        {
+          "id": "lis_12",
+          "number": 12,
+          "title": "Listen for Expressions of Uncertainty and Suggestion",
+          "tagline": "Kenali Nada Ragu & Ajakan Halus",
+          "summary": "Ketidakpastian sering diungkapkan dengan 'isn't it?' atau 'as far as I know'. Saran sering menggunakan 'Why not...?', 'Let's...'.",
+          "formula": "'Why not take a break?' = Saran untuk istirahat."
+        },
+        {
+          "id": "lis_13",
+          "number": 13,
+          "title": "Listen for Emphatic Expressions of Surprise",
+          "tagline": "Intonasi Kaget = Fakta Sebenarnya Justru Sebaliknya!",
+          "summary": "Saat pembicara kedua kaget ('Then he did pass!'), kenyataannya berbeda dari dugaan awalnya ('I thought he failed').",
+          "formula": "Cek kata kerja yang diberi penekanan nada (did/does/is/are)."
+        },
+        {
+          "id": "lis_14",
+          "number": 14,
+          "title": "Listen for Wishes",
+          "tagline": "Harapan (Wish) = Fakta Sebenarnya Adalah Kebalikannya!",
+          "summary": "Kalimat dengan 'wish' selalu menyatakan kondisi yang tidak terjadi di kenyataan.",
+          "formula": "Wish + Past ('I wish I had time') → Fakta: Tidak punya waktu sekarang."
+        },
+        {
+          "id": "lis_15",
+          "number": 15,
+          "title": "Listen for Untrue Conditions",
+          "tagline": "If-Clause Pengandaian = Fakta Berlawanan!",
+          "summary": "Kalimat pengandaian tipe 2 atau 3 menyatakan situasi yang bertolak belakang dengan kenyataan.",
+          "formula": "'If I had known, I would have gone' → Fakta: Tidak tahu & tidak pergi."
+        },
+        {
+          "id": "lis_16",
+          "number": 16,
+          "title": "Listen for Two- and Three-Part Verbs",
+          "tagline": "Hati-Hati Phrasal Verbs: Artinya Berbeda dari Kata Dasarnya!",
+          "summary": "Gabungan kata kerja + preposisi/adverb seperti 'call off' (membatalkan), 'put off' (menunda), 'turn down' (menolak), atau 'run out of' (kehabisan).",
+          "formula": "Fokus pada makna idiomatisnya, bukan arti kata per kata."
+        },
+        {
+          "id": "lis_17",
+          "number": 17,
+          "title": "Listen for Idioms",
+          "tagline": "Pahami Makna Kiasan dari Konteks Kalimat!",
+          "summary": "Idiom seperti 'piece of cake' (sangat mudah) atau 'hit the books' (belajar keras) tidak bisa diartikan secara harfiah.",
+          "formula": "Gunakan konteks pembicara pertama untuk menebak maksud idiom."
+        }
+      ]
+    },
+    {
+      "chapterId": "lis_part_b",
+      "part": "B",
+      "title": "Part B: Long Conversations (Skills 18–22)",
+      "subtitle": "Percakapan lebih panjang (2–3 menit) dengan 4–5 soal berurutan",
+      "skills": [
+        {
+          "id": "lis_18",
+          "number": 18,
+          "title": "Anticipate the Topics",
+          "tagline": "Baca Pilihan Jawaban Sebelum Audio Dimulai",
+          "summary": "Sekilas melihat pilihan A–D saat jeda waktu membantumu menebak topik besar percakapan sebelum pembicara mulai bicara.",
+          "formula": "Cek kata benda yang berulang di opsi soal 1–4."
+        },
+        {
+          "id": "lis_19",
+          "number": 19,
+          "title": "Anticipate the Questions",
+          "tagline": "Tebak Jenis Pertanyaan dari Pola Opsi A–D",
+          "summary": "Jika opsi berisi nama tempat, pertanyaannya kemungkinan besar 'Where'. Jika berisi profesi, kemungkinan 'Who'.",
+          "formula": "Pola opsi = petunjuk jenis pertanyaan."
+        },
+        {
+          "id": "lis_20",
+          "number": 20,
+          "title": "Determine the Topic",
+          "tagline": "Topik Utama Umumnya Muncul di 1–2 Kalimat Pertama",
+          "summary": "Dengarkan pembukaan percakapan untuk langsung menangkap topik utamanya.",
+          "formula": "Simpulkan ide utama dari pembukaan dialog."
+        },
+        {
+          "id": "lis_21",
+          "number": 21,
+          "title": "Draw Conclusions About Who, What, When, Where",
+          "tagline": "Catat Petunjuk Lokasi, Waktu, dan Peran Pembicara",
+          "summary": "Identifikasi konteks percakapan (misalnya mahasiswa dengan dosen di kantor jurusan tentang jadwal ujian).",
+          "formula": "Perhatikan istilah kampus/akademik yang disebut."
+        },
+        {
+          "id": "lis_22",
+          "number": 22,
+          "title": "Listen for Answers in Order",
+          "tagline": "Urutan Soal Mengikuti Urutan Munculnya Informasi di Audio!",
+          "summary": "Jawaban soal nomor 1 hampir selalu terdengar lebih dulu daripada jawaban nomor 2, dan seterusnya.",
+          "formula": "Fokus ke satu pertanyaan saat ini; kalau terlewat, langsung lanjut ke pertanyaan berikutnya."
+        }
+      ]
+    },
+    {
+      "chapterId": "lis_part_c",
+      "part": "C",
+      "title": "Part C: Long Talks (Skills 23–27)",
+      "subtitle": "Monolog atau kuliah pendek (satu pembicara) dengan 4–5 soal berurutan",
+      "skills": [
+        {
+          "id": "lis_23",
+          "number": 23,
+          "title": "Anticipate the Topics",
+          "tagline": "Tebak Topik Kuliah dari Opsi A–D",
+          "summary": "Scan cepat pilihan jawaban selama jeda untuk menyiapkan kosakata topik akademik (biologi, sejarah, astronomi, dll.).",
+          "formula": "Perhatikan kata kunci ilmiah yang berulang."
+        },
+        {
+          "id": "lis_24",
+          "number": 24,
+          "title": "Anticipate the Questions",
+          "tagline": "Pola Opsi Mengungkap Pertanyaan yang Akan Ditanyakan",
+          "summary": "Jika semua opsi diawali kata kerja (To explain..., To describe...), pertanyaannya menanyakan tujuan pembicara.",
+          "formula": "Kenali bentuk opsi sebelum monolog dimulai."
+        },
+        {
+          "id": "lis_25",
+          "number": 25,
+          "title": "Determine the Topic",
+          "tagline": "Tangkap Topik Besar di Kalimat Pembuka Kuliah",
+          "summary": "Dosen atau pemandu biasanya langsung memperkenalkan topik di 1–2 kalimat pertama monolog.",
+          "formula": "Fokus pada pembukaan: 'Today we are going to discuss...'."
+        },
+        {
+          "id": "lis_26",
+          "number": 26,
+          "title": "Draw Conclusions About Who, What, When, Where",
+          "tagline": "Kenali Siapa Pembicaranya dan Di Mana Kuliah Berlangsung",
+          "summary": "Tentukan apakah pembicara adalah dosen, pemandu tur, atau pustakawan dari gaya bahasa dan konteks informasi.",
+          "formula": "Perhatikan sapaan awal dan referensi tempat/waktu."
+        },
+        {
+          "id": "lis_27",
+          "number": 27,
+          "title": "Listen for Answers in Order",
+          "tagline": "Ikuti Alur Monolog Sambil Mencocokkan Opsi Secara Berurutan",
+          "summary": "Sama seperti Part B, jawaban soal 1 sampai terakhir muncul berurutan mengikuti jalannya monolog.",
+          "formula": "Dengarkan detail sambil tetap melihat opsi pertanyaan saat ini."
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 /* ==========================================================================
    LinguaFlow - Service Worker (Offline App Shell Cache)
    ========================================================================== */
-const CACHE_NAME = 'linguaflow-v5';
+const CACHE_NAME = 'linguaflow-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,8 +10,13 @@ const APP_SHELL = [
   './js/config.js',
   './js/data.js',
   './js/speech.js',
+  './js/quiz.js',
   './js/app.js',
   './data/learn.json',
+  './data/skills_structure.json',
+  './data/skills_listening.json',
+  './data/listening_sample_quiz.json',
+  './data/skills_writing.json',
   './data/vocab.json',
   './data/reading.json',
   './data/structure.json',

@@ -1,0 +1,209 @@
+{
+  "section": "Writing",
+  "reference": "Longman Complete Course (Deborah Phillips) - Section Four: Writing (Skills 1-8)",
+  "chapters": [
+    {
+      "chapterId": "wrt_ch1",
+      "stage": "Before Writing",
+      "title": "Tahap 1: Sebelum Menulis (Skills 1–2)",
+      "subtitle": "Membedah soal esai dan menyusun kerangka ide sebelum mulai mengetik",
+      "skills": [
+        {
+          "id": "wrt_01",
+          "number": 1,
+          "title": "Decode the Topic",
+          "tagline": "Baca Pertanyaan dengan Teliti: Jangan Sampai Melenceng!",
+          "summary": "Sebelum menulis, tentukan tiga hal dari soal: apakah kamu diminta memilih satu sisi (agree/disagree), membandingkan dua opsi (prefer A or B), atau menjelaskan sebab-akibat/pengalaman.",
+          "formulas": [
+            "Langkah 1: Lingkari/catat kata kunci topik",
+            "Langkah 2: Tentukan jenis tugas (opinion / preference / explanation)",
+            "Langkah 3: Pastikan kamu menjawab SEMUA bagian pertanyaan"
+          ],
+          "traps": [
+            "Menulis panjang lebar tapi tidak menjawab inti pertanyaan yang diminta.",
+            "Hanya memilih satu bagian dari soal yang punya dua pertanyaan."
+          ],
+          "sampleTask": {
+            "prompt": "Some people prefer to study alone, while others prefer to study in a group. Which do you prefer? Use specific reasons and examples to support your answer.",
+            "analysis": "Kata kunci: 'study alone' vs 'study in a group'. Tugas: pilih SATU sisi yang paling mudah diberi contoh nyata."
+          }
+        },
+        {
+          "id": "wrt_02",
+          "number": 2,
+          "title": "Develop Supporting Ideas",
+          "tagline": "1 Posisi Jelas + 2–3 Alasan Kuat + Contoh Spesifik",
+          "summary": "Kembangkan outline cepat (maksimal 3–5 menit) berisi pernyataan sikap (thesis) dan 2 atau 3 paragraf isi yang masing-masing punya 1 ide utama beserta contoh konkret.",
+          "formulas": [
+            "Outline: Thesis Statement → Reason 1 + Example → Reason 2 + Example → (Reason 3 + Example)"
+          ],
+          "traps": [
+            "Hanya menulis alasan abstrak tanpa contoh nyata (misal 'because it is good for students').",
+            "Memasukkan terlalu banyak ide dalam satu paragraf sehingga tidak fokus."
+          ],
+          "sampleTask": {
+            "prompt": "Develop a quick outline for: 'Do you agree or disagree that technology makes students more productive?'",
+            "analysis": "Thesis: Agree. Reason 1: Faster access to learning resources (e.g., online journals). Reason 2: Better time management tools (e.g., digital calendars)."
+          }
+        }
+      ]
+    },
+    {
+      "chapterId": "wrt_ch2",
+      "stage": "While Writing",
+      "title": "Tahap 2: Saat Menulis (Skills 3–6)",
+      "subtitle": "Menyusun paragraf pembuka, isi, penutup, dan menjaga kohesi antar kalimat",
+      "skills": [
+        {
+          "id": "wrt_03",
+          "number": 3,
+          "title": "Write the Introductory Paragraph",
+          "tagline": "Hook Singkat → Konteks Topik → Thesis Statement yang Jelas",
+          "summary": "Paragraf pembuka tidak perlu panjang (3–4 kalimat cukup). Mulailah dari gambaran umum topik, lalu akhiri dengan Thesis Statement yang menegaskan posisi dan arah esaimu.",
+          "formulas": [
+            "General Background (1–2 kalimat) + Direct Thesis Statement (1 kalimat)"
+          ],
+          "traps": [
+            "Menyalin ulang kalimat soal persis kata per kata tanpa parafrase.",
+            "Lupa menuliskan pendirian (thesis) di akhir paragraf pertama."
+          ],
+          "sampleTask": {
+            "prompt": "Write a 3-sentence introduction about whether university education should be free for all students.",
+            "analysis": "Pastikan ada parafrase topik + kalimat posisi jelas seperti 'In my view, free university education benefits society because...'."
+          }
+        },
+        {
+          "id": "wrt_04",
+          "number": 4,
+          "title": "Write Unified Supporting Paragraphs",
+          "tagline": "1 Paragraf = 1 Topic Sentence + Penjelasan + Contoh Spesifik",
+          "summary": "Setiap paragraf isi wajib dibuka dengan Topic Sentence yang langsung terhubung ke Thesis, diikuti kalimat penjelas dan detail/contoh yang relevan.",
+          "formulas": [
+            "Topic Sentence + Supporting Detail + Specific Example"
+          ],
+          "traps": [
+            "Menyelipkan ide yang tidak nyambung dengan Topic Sentence (melanggar unity).",
+            "Paragraf terlalu pendek (hanya 1–2 kalimat) tanpa elaborasi."
+          ],
+          "sampleTask": {
+            "prompt": "Write one unified body paragraph supporting the idea that learning English opens better career opportunities.",
+            "analysis": "Cek apakah semua kalimat di paragraf itu hanya membahas topik karier, bukan melebar ke hiburan/traveling."
+          }
+        },
+        {
+          "id": "wrt_05",
+          "number": 5,
+          "title": "Write the Concluding Paragraph",
+          "tagline": "Ulangi Thesis dengan Kata Berbeda + Rangkum Poin Utama",
+          "summary": "Paragraf penutup (2–3 kalimat) menyimpulkan kembali posisi dan alasan utamamu menggunakan parafrase, tanpa membuka argumen baru.",
+          "formulas": [
+            "Transition (In conclusion, / To sum up,) + Restated Thesis + Summary of Main Reasons"
+          ],
+          "traps": [
+            "Memperkenalkan alasan atau contoh yang sama sekali baru di kesimpulan.",
+            "Menulis kalimat yang identik persis dengan paragraf pembuka."
+          ],
+          "sampleTask": {
+            "prompt": "Write a short conclusion summarizing two reasons why reading daily improves writing skills: stronger vocabulary and better sentence structure.",
+            "analysis": "Gunakan sinonim/parafrase seperti 'expanding word choice' dan 'mastering grammatical patterns'."
+          }
+        },
+        {
+          "id": "wrt_06",
+          "number": 6,
+          "title": "Connect the Supporting Paragraphs in the Essay",
+          "tagline": "Gunakan Transition Words agar Alur Antar Paragraf Mulus",
+          "summary": "Tautkan setiap paragraf dengan kata transisi yang jelas sehingga pembaca mudah mengikuti urutan logika argumenmu.",
+          "formulas": [
+            "Urutan: First of all, / Furthermore, / In addition, / Finally,",
+            "Kontras: However, / On the other hand,",
+            "Contoh: For example, / For instance,"
+          ],
+          "traps": [
+            "Memulai semua paragraf isi tanpa penanda transisi sehingga terasa melompat-lompat.",
+            "Salah memakai kata transisi (misal memakai 'However' untuk menambahkan alasan yang searah)."
+          ],
+          "sampleTask": {
+            "prompt": "Combine these ideas using appropriate transitions: (1) Online classes save commuting time. (2) Students need strong self-discipline.",
+            "analysis": "Gunakan transisi kontras seperti 'However,' atau 'On the other hand,'."
+          }
+        }
+      ]
+    },
+    {
+      "chapterId": "wrt_ch3",
+      "stage": "After Writing",
+      "title": "Tahap 3: Setelah Menulis / Revisi (Skills 7–8)",
+      "subtitle": "Menyempurnakan variasi struktur kalimat (7A–7C) dan mengoreksi grammar (8A–8F)",
+      "skills": [
+        {
+          "id": "wrt_07",
+          "number": 7,
+          "title": "Edit Sentence Structure (7A–7C)",
+          "tagline": "Variasikan Kalimat Simple, Compound, dan Complex agar Skor Tinggi!",
+          "summary": "Saat merevisi draf, periksa agar esaimu tidak hanya berisi kalimat pendek yang monoton. Longman membaginya menjadi 7A (Simple Sentence), 7B (Compound Sentence dengan FANBOYS), dan 7C (Complex Sentence dengan adverb/adjective/noun clause).",
+          "formulas": [
+            "7A Simple: 1 Subject + 1 Verb",
+            "7B Compound: S+V, (and/but/or/so/yet) S+V",
+            "7C Complex: Adverb/Adjective/Noun Clause + Main Clause"
+          ],
+          "traps": [
+            "Comma splice: menggabungkan dua kalimat utuh hanya dengan koma tanpa connector.",
+            "Sentence fragment: menulis anak kalimat (misal 'Because I studied hard.') sebagai kalimat berdiri sendiri."
+          ],
+          "sampleTask": {
+            "prompt": "Revise these choppy sentences into one smooth complex sentence: 'The library was crowded. I wanted a quiet place. I studied at home.'",
+            "analysis": "Contoh revisi: 'Because the library was crowded and I wanted a quiet place, I studied at home.'"
+          }
+        },
+        {
+          "id": "wrt_08",
+          "number": 8,
+          "title": "Edit Written Expression (8A–8F)",
+          "tagline": "Checklist Wajib 3 Menit Terakhir Sebelum Submit",
+          "summary": "Gunakan pengecekan akhir ala Part B Written Expression: 8A (Agreement & Parallel Structure), 8B (Verb Forms & Tenses), 8C (Nouns), 8D (Pronouns), 8E (Adjectives & Adverbs), dan 8F (Usage & Spelling).",
+          "formulas": [
+            "8A: Cek S-V agreement & paralelisme",
+            "8B: Cek bentuk verb setelah have/be/modal & konsistensi tenses",
+            "8C–8F: Cek singular/plural noun, pronoun reference, adj/adv, artikel, preposisi"
+          ],
+          "traps": [
+            "Langsung submit tanpa membaca ulang sehingga typo dan kesalahan '-s' tunggal/jamak lolos.",
+            "Mencampur past tense dan present tense di dalam satu paragraf."
+          ],
+          "sampleTask": {
+            "prompt": "Find and fix the errors: 'Many student thinks that learning grammar are not important, but they make a lot of mistake in his essay.'",
+            "analysis": "Revisi: 'Many students think that learning grammar is not important, but they make a lot of mistakes in their essays.'"
+          }
+        }
+      ]
+    }
+  ],
+  "essayPromptBank": [
+    {
+      "id": "wp_01",
+      "type": "agree_disagree",
+      "prompt": "Do you agree or disagree with the following statement? Classrooms are the best place to learn, rather than online platforms. Use specific reasons and examples to support your answer."
+    },
+    {
+      "id": "wp_02",
+      "type": "preference",
+      "prompt": "Some people prefer to work for a large company. Others prefer to work for a small company. Which would you prefer? Use specific reasons and details to support your choice."
+    },
+    {
+      "id": "wp_03",
+      "type": "opinion",
+      "prompt": "If you could change one important thing about your hometown, what would you change? Use reasons and specific examples to support your answer."
+    },
+    {
+      "id": "wp_04",
+      "type": "agree_disagree",
+      "prompt": "Do you agree or disagree that high school students should be required to learn a foreign language? Support your opinion with specific reasons and examples."
+    },
+    {
+      "id": "wp_05",
+      "type": "explanation",
+      "prompt": "Technology has made our lives more convenient, but has it also made people less patient? Discuss your view using specific reasons and examples."
+    }
+  ]
+}

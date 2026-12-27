@@ -15,10 +15,12 @@
     ERROR_LOG: 'linguaflow_error_log_v1',
     LEARN_STATE: 'linguaflow_learn_state_v1',
     STREAK_STATE: 'linguaflow_streak_v1',
-    BADGES: 'linguaflow_badges_v1'
+    BADGES: 'linguaflow_badges_v1',
+    TOEFL_PROGRESS: 'toefl_progress'
   };
 
   const GEMINI_MODELS = [
+    { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Direkomendasikan)' },
     { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (Cepat & Hemat Kuota)' },
     { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Seimbang)' },
     { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Pintar & Gratis)' }
@@ -121,6 +123,11 @@
     const next = Object.assign({}, getSettings(), partial || {});
     safeStorageSet(STORAGE_KEYS.SETTINGS, next);
     return next;
+  }
+
+  function getApiKey() {
+    const s = getSettings();
+    return (s && s.apiKey ? String(s.apiKey) : '').trim();
   }
 
   function getRankForXp(xp) {
@@ -281,6 +288,28 @@ Berikan evaluasi ringkas namun tajam dalam Bahasa Indonesia (teks rapi tanpa mar
 5. Revisi Ringkas Berstandar Skor Tinggi (1 paragraf atau kalimat hasil polesan).`;
   }
 
+  function buildWritingChecklistEvalPrompt(promptText, essayText) {
+    return `Anda adalah pengajar TOEFL Writing bergaya Longman Complete Course (Deborah Phillips).
+Evaluasi esai siswa berikut dalam Bahasa Indonesia yang jelas, terstruktur, dan mudah dipelajari berdasarkan checklist **Skills 7 & 8**:
+
+Topik / Prompt Esai:
+"""${promptText}"""
+
+Esai Siswa:
+"""${essayText}"""
+
+Gunakan format evaluasi berikut (teks rapi, boleh gunakan heading singkat):
+1. Estimasi Skor (skala 1–6 TWE / 0–100) + ringkasan umum.
+2. Evaluasi Struktur Kalimat — Skill 7 (7A Simple, 7B Compound/FANBOYS, 7C Complex):
+   - Cek variasi kalimat, comma splice, atau sentence fragment.
+3. Evaluasi Grammar & Written Expression — Skill 8 (8A–8F):
+   - 8A (Subject-Verb Agreement & Parallel Structure)
+   - 8B (Verb Forms & Konsistensi Tenses)
+   - 8C–8F (Nouns singular/plural, Pronouns, Adjectives/Adverbs, Artikel/Preposisi/Spelling)
+4. Daftar Koreksi Konkret (minimal 3 contoh jika ada kesalahan, format: "kalimat/frasa asli" -> "perbaikan" + alasan singkat).
+5. Saran Perbaikan & Revisi Paragraf Terbaik (1 paragraf contoh hasil polesan dari ide siswa).`;
+  }
+
   function buildVocabEnrichPrompt(item) {
     const levelLabel = item.level || 'TOEFL Prep';
     const defHint = item.definitionEn ? `Definisi referensi: "${item.definitionEn}".` : '';
@@ -370,10 +399,12 @@ WAJIB:
     safeStorageSet,
     getSettings,
     saveSettings,
+    getApiKey,
     getRankForXp,
     getGeminiEndpoint,
     buildGenerationPrompt,
     buildWritingEvalPrompt,
+    buildWritingChecklistEvalPrompt,
     buildVocabEnrichPrompt,
     extractJsonArray,
     extractJsonObject

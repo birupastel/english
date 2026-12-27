@@ -14,6 +14,7 @@
   let availableVoices = [];
   let activeRecognition = null;
   let audioCtx = null;
+  let dialogueRunId = 0;
 
   function loadVoices() {
     if (!hasTTS) return [];
@@ -69,13 +70,139 @@
     return list[0];
   }
 
+  function pickVoiceForSpeaker(speaker, preferredName) {
+    const list = getVoices();
+    if (!list.length) return { voice: null, pitch: speaker === 'woman' ? 1.18 : speaker === 'man' ? 0.86 : 1.0 };
+
+    const role = String(speaker || 'narrator').toLowerCase();
+    const femalePat = /zira|aria|jenny|samantha|victoria|karen|susan|hazel|linda|heera|female|google us english/i;
+    const malePat = /david|mark|george|alex|daniel|fred|rishi|richard|guy|james|male|google uk english male/i;
+
+    if (role === 'woman') {
+      const fVoice = list.find((v) => femalePat.test(v.name) && !/male/i.test(v.name)) ||
+        list.find((v) => /google uk english female/i.test(v.name));
+      return { voice: fVoice || pickVoice(preferredName), pitch: fVoice ? 1.05 : 1.18 };
+    }
+    if (role === 'man') {
+      const mVoice = list.find((v) => malePat.test(v.name) && !/female/i.test(v.name));
+      return { voice: mVoice || pickVoice(preferredName), pitch: mVoice ? 0.96 : 0.84 };
+    }
+    return { voice: pickVoice(preferredName), pitch: 1.0 };
+  }
+
   function stopSpeaking() {
+    dialogueRunId++;
     if (!hasTTS) return;
     try {
       window.speechSynthesis.cancel();
     } catch (_) {
       // Ignore errors from browser implementations
     }
+  }
+
+  function speakDialogue(script, options) {
+    const opts = Object.assign(
+      {
+        rate: 0.95,
+        voiceName: '',
+        pauseMs: 280,
+        onStart: null,
+        onTurn: null,
+        onEnd: null,
+        onError: null
+      },
+      options || {}
+    );
+
+    const lines = Array.isArray(script)
+      ? script.filter((l) => l && String(l.text || '').trim())
+      : [];
+
+    if (!lines.length) {
+      if (typeof opts.onEnd === 'function') opts.onEnd();
+      return false;
+    }
+
+    if (!hasTTS) {
+      if (typeof opts.onError === 'function') {
+        opts.onError('Browser ini belum mendukung Text-to-Speech. Silakan baca transkrip dialog yang tersedia.');
+      }
+      return false;
+    }
+
+    stopSpeaking();
+    const myRunId = dialogueRunId;
+    if (typeof opts.onStart === 'function') opts.onStart();
+
+    let idx = 0;
+    const playNext = () => {
+      if (myRunId !== dialogueRunId) return;
+      if (idx >= lines.length) {
+        if (typeof opts.onTurn === 'function') opts.onTurn(-1, null);
+        if (typeof opts.onEnd === 'function') opts.onEnd();
+        return;
+      }
+
+      const line = lines[idx];
+      const currentIdx = idx;
+      idx++;
+      if (typeof opts.onTurn === 'function') opts.onTurn(currentIdx, line);
+
+      const cleanText = String(line.text || '')
+        .replace(/_{2,}/g, ' blank ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      try {
+        const utterance = new window.SpeechSynthesisUtterance(cleanText);
+        const picked = pickVoiceForSpeaker(line.speaker, opts.voiceName);
+        if (picked.voice) {
+          utterance.voice = picked.voice;
+          utterance.lang = picked.voice.lang || 'en-US';
+        } else {
+          utterance.lang = 'en-US';
+        }
+        const baseRate = Math.max(0.5, Math.min(1.6, Number(opts.rate) || 0.95));
+        const speakerRateAdj = String(line.speaker || '').toLowerCase() === 'narrator' ? -0.04 : 0;
+        utterance.rate = Math.max(0.5, Math.min(1.6, baseRate + speakerRateAdj));
+        utterance.pitch = Math.max(0.7, Math.min(1.3, picked.pitch || 1.0));
+
+        let advanced = false;
+        const advance = () => {
+          if (advanced || myRunId !== dialogueRunId) return;
+          advanced = true;
+          if (opts.pauseMs > 0) {
+            setTimeout(() => {
+              if (myRunId === dialogueRunId) playNext();
+            }, opts.pauseMs);
+          } else {
+            playNext();
+          }
+        };
+
+        utterance.onend = advance;
+        utterance.onerror = (event) => {
+          if (event && (event.error === 'canceled' || event.error === 'interrupted')) {
+            return;
+          }
+          if (myRunId === dialogueRunId) {
+            if (typeof opts.onTurn === 'function') opts.onTurn(-1, null);
+            if (typeof opts.onError === 'function') {
+              opts.onError('Gagal memutar dialog di browser ini. Coba tekan putar ulang atau baca transkrip.');
+            }
+          }
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (_) {
+        if (myRunId === dialogueRunId && typeof opts.onError === 'function') {
+          opts.onError('Audio tidak tersedia pada perangkat ini.');
+        }
+      }
+    };
+
+    playNext();
+    return true;
   }
 
   function speak(text, options) {
@@ -363,6 +490,7 @@
     hasSTT,
     getVoices,
     speak,
+    speakDialogue,
     stopSpeaking,
     startListening,
     stopListening,

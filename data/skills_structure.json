@@ -1,0 +1,2056 @@
+{
+  "section": "Structure & Written Expression",
+  "reference": "Longman Complete Course (Deborah Phillips) - Adapted in TOEFL Structure Hack style",
+  "chapters": [
+    {
+      "chapterId": "str_ch1",
+      "part": "A",
+      "questionType": "sentence_completion",
+      "title": "Chapter 1: Basic Sentences",
+      "subtitle": "Fondasi kalimat dasar: mengenali Subject & Verb asli tanpa terkecoh pengecoh",
+      "skills": [
+        {
+          "id": "str_01",
+          "number": 1,
+          "title": "Be Sure the Sentence Has a Subject and a Verb",
+          "tagline": "The Golden Rule: Wajib 1 Subject + 1 Verb",
+          "summary": "Setiap kalimat bahasa Inggris minimal wajib punya 1 Subject (pelaku) dan 1 Verb (kata kerja). Jangan sampai kurang (buntung) atau ganda tanpa kata hubung (connector).",
+          "formulas": [
+            "Subject + Verb (Singular: She plays | Plural: They play)",
+            "Missing Subject → Cari Noun/Pronoun",
+            "Missing Verb → Cari kata kerja utuh (bukan V-ing tanpa to be)"
+          ],
+          "traps": [
+            "Double Subject: menambahkan pronoun seperti 'it' setelah subjek panjang.",
+            "V-ing berdiri sendiri (misal 'reading' tanpa is/am/are) bukan Verb utama.",
+            "Subjek benda mati dengan verb aktif padahal secara logika butuh pasif (be + V3)."
+          ],
+          "examples": [
+            {
+              "status": "correct",
+              "sentence": "The newspaper arrives every morning.",
+              "analysis": "The newspaper (Subject tunggal) + arrives (Verb tunggal + s). Lengkap dan cocok."
+            },
+            {
+              "status": "incorrect",
+              "sentence": "The assigned text for history class it contains more than 20 chapters.",
+              "correction": "The assigned text for history class contains more than 20 chapters.",
+              "analysis": "Double Subject. 'The assigned text' sudah menjadi Subject, jadi kata 'it' mubazir dan harus dihapus."
+            }
+          ],
+          "quizConfig": {
+            "questionCount": 10,
+            "passingScore": 7,
+            "focus": "missing subject, missing verb, double subject, double verb, and basic S-V agreement"
+          }
+        },
+        {
+          "id": "str_02",
+          "number": 2,
+          "title": "Be Careful of Objects of Prepositions",
+          "tagline": "Coret Mental: Noun setelah preposisi BUKAN Subject",
+          "summary": "Kata benda yang muncul setelah preposisi (in, at, on, of, to, by, with, for, from, behind, beside) hanya berfungsi sebagai keterangan tambahan (Object of Preposition), bukan Subject utama.",
+          "formulas": [
+            "Preposition + Noun = Object of Preposition (BUKAN Subject)",
+            "Teknik: [Coret frasa preposisi] → Cari Subject asli yang bebas preposisi"
+          ],
+          "traps": [
+            "Mengira kata benda pertama di awal kalimat adalah Subject padahal diawali 'With', 'At', 'For', atau 'In'.",
+            "Semua kata benda di depan verb 'dimakan' preposisi sehingga kalimat sebenarnya belum punya Subject."
+          ],
+          "examples": [
+            {
+              "status": "correct",
+              "sentence": "At the neighborhood flower shop, flowers in quantities of a dozen can be delivered for free.",
+              "analysis": "'At the neighborhood flower shop' dan 'in quantities of a dozen' dicoret mental. Subject aslinya 'flowers', Verb-nya 'can be delivered'."
+            },
+            {
+              "status": "incorrect",
+              "sentence": "With his friend found movie theaters.",
+              "correction": "With his friend, he found movie theaters.",
+              "analysis": "'With his friend' adalah Object of Preposition, bukan Subject. Kalimat kehilangan Subject sebelum 'found'."
+            }
+          ],
+          "quizConfig": {
+            "questionCount": 10,
+            "passingScore": 7,
+            "focus": "identifying real subjects hidden behind prepositional phrases (in, on, at, with, by, for, from, of, to)"
+          }
+        },
+        {
+          "id": "str_03",
+          "number": 3,
+          "title": "Be Careful of Appositives",
+          "tagline": "The Comma Strategy: Keterangan tambahan yang diapit koma",
+          "summary": "Appositive adalah frasa kata benda yang menjelaskan kata benda lain dengan makna yang sama (A = B). Posisinya bisa di tengah (diapit 2 koma) atau di depan (1 koma).",
+          "formulas": [
+            "Pola 1 (Tengah): Subject, + Appositive, + Verb",
+            "Pola 2 (Depan): Appositive, + Subject + Verb"
+          ],
+          "traps": [
+            "Menganggap Appositive di depan kalimat sebagai Subject, padahal setelah koma belum ada Subject baru.",
+            "Menyelipkan verb kedua di dalam appositive tanpa connector."
+          ],
+          "examples": [
+            {
+              "status": "correct",
+              "sentence": "Sally, the best student in the class, got an A on the exam.",
+              "analysis": "Sally (Subject) + [the best student in the class] (Appositive, coret mental) + got (Verb)."
+            },
+            {
+              "status": "incorrect",
+              "sentence": "The closest friend of Brian McKnight, publishes a real story about his friendship.",
+              "correction": "The closest friend of Brian McKnight, he publishes a real story about his friendship.",
+              "analysis": "Jika ada koma di depan verb 'publishes', frasa awal dianggap Appositive sehingga kalimat kehilangan Subject."
+            }
+          ],
+          "quizConfig": {
+            "questionCount": 10,
+            "passingScore": 7,
+            "focus": "distinguishing appositives from main subjects using single-comma and double-comma patterns"
+          }
+        },
+        {
+          "id": "str_04",
+          "number": 4,
+          "title": "Be Careful of Present Participles (V-ing)",
+          "tagline": "The 'Be' Check: Ada To Be = Verb | Tanpa To Be = Adjective",
+          "summary": "Kata berakhiran -ing punya dua wajah. Jika didahului to be (is/am/are/was/were), ia adalah Verb ('sedang...'). Jika berdiri sendiri tanpa to be, ia adalah Adjective ('yang sedang...').",
+          "formulas": [
+            "Verb: Subject + (is/am/are/was/were) + V-ing",
+            "Adjective: Subject + V-ing (tanpa be) + ... + Main Verb"
+          ],
+          "traps": [
+            "Double Verb: menulis 'was singing' lalu diikuti 'gets' tanpa kata hubung.",
+            "Mengira V-ing tanpa to be sudah cukup menjadi Verb utama kalimat."
+          ],
+          "examples": [
+            {
+              "status": "correct",
+              "sentence": "The man talking to his friend has a beard.",
+              "analysis": "'talking' tidak punya to be, jadi fungsinya Adjective ('yang sedang bicara'). Verb utamanya adalah 'has'."
+            },
+            {
+              "status": "incorrect",
+              "sentence": "And Marley was singing beautifully gets a big applause.",
+              "correction": "And Marley singing beautifully gets a big applause.",
+              "analysis": "Double Verb ('was singing' dan 'gets'). Hapus 'was' agar 'singing' berubah menjadi Adjective."
+            }
+          ],
+          "quizConfig": {
+            "questionCount": 10,
+            "passingScore": 7,
+            "focus": "distinguishing present participle (V-ing) as verb vs adjective and avoiding double verbs"
+          }
+        },
+        {
+          "id": "str_05",
+          "number": 5,
+          "title": "Be Careful of Past Participles (V3)",
+          "tagline": "The Auxiliary Check: Ada Be/Have = Verb | Sendirian = Adjective Pasif",
+          "summary": "V3 (-ed atau irregular) menjadi Verb jika didahului be (pasif: 'di-') atau have/has/had (perfect: 'sudah...'). Jika muncul sendirian dan ada verb utama lain di belakang, V3 berfungsi sebagai Adjective ('yang di-').",
+          "formulas": [
+            "Verb: Subject + (Be / Have / Has / Had) + V3",
+            "Adjective: Subject + V3 (tanpa be/have) + ... + Main Verb"
+          ],
+          "traps": [
+            "Bingung membedakan V2 (Past Tense) dan V3 (Adjective) — cek apakah ada Verb utama lain di belakang kalimat.",
+            "Double Verb: memakai 'were provided' sekaligus 'should be purchased' tanpa connector."
+          ],
+          "examples": [
+            {
+              "status": "correct",
+              "sentence": "The news released this morning was fake news.",
+              "analysis": "'released' tidak didahului be/have, jadi fungsinya Adjective pasif ('yang dirilis'). Verb utamanya adalah 'was'."
+            },
+            {
+              "status": "incorrect",
+              "sentence": "All of the courses were provided by the tutor should be purchased.",
+              "correction": "All of the courses provided by the tutor should be purchased.",
+              "analysis": "Double Verb ('were provided' dan 'should be purchased'). Hapus 'were' agar 'provided' menjadi Adjective."
+            }
+          ],
+          "quizConfig": {
+            "questionCount": 10,
+            "passingScore": 7,
+            "focus": "distinguishing past participle (V3) as passive/perfect verb vs passive adjective modifier"
+          }
+        }
+      ]
+    },
+	
+	
+	{
+	  "chapterId": "str_ch2",
+	  "part": "A",
+	  "questionType": "sentence_completion",
+	  "title": "Chapter 2: Complex Clauses",
+	  "subtitle": "Menggabungkan dua klausa atau lebih dengan connector yang tepat (Rumus: Jumlah Connector = Jumlah Verb - 1)",
+	  "skills": [
+		{
+		  "id": "str_06",
+		  "number": 6,
+		  "title": "Use Coordinate Connectors Correctly",
+		  "tagline": "Kata Sambung Setara: Wajib koma sebelum FANBOYS",
+		  "summary": "Jika kalimat memiliki dua pasang Subject + Verb, wajib ada 1 Coordinate Connector sebagai jembatan: and (tambah), but/yet (kontras), or (pilihan), atau so (akibat).",
+		  "formulas": [
+			"Subject + Verb, + (and / but / or / so / yet) + Subject + Verb"
+		  ],
+		  "traps": [
+			"Memilih connector hanya asal cocok struktur tanpa mengecek logika makna (sebab-akibat vs pertentangan).",
+			"Lupa bahwa setelah connector wajib ada Subject + Verb yang lengkap, bukan hanya Verb saja."
+		  ],
+		  "examples": [
+			{
+			  "status": "correct",
+			  "sentence": "The night shift has been announced, but you are not on the list.",
+			  "analysis": "Klausa 1 lengkap (S+V), diikuti koma + 'but' (logika pertentangan), lalu Klausa 2 lengkap (you + are not)."
+			},
+			{
+			  "status": "incorrect",
+			  "sentence": "They will not hurt you, so don't think too much.",
+			  "correction": "They will not hurt you, so you don't think too much.",
+			  "analysis": "Klausa kedua setelah 'so' kehilangan Subject ('you') sebelum verb 'don't think'."
+			}
+		  ],
+		  "quizConfig": {
+			"questionCount": 10,
+			"passingScore": 7,
+			"focus": "coordinate connectors (and, but, or, so, yet), comma placement, and logical relationship between two clauses"
+		  }
+		},
+		{
+		  "id": "str_07",
+		  "number": 7,
+		  "title": "Use Adverb Time and Cause Connectors Correctly",
+		  "tagline": "Connector di Tengah = Tanpa Koma | Di Depan = Wajib Koma",
+		  "summary": "Menghubungkan Main Clause dengan Adverb Clause bermakna waktu (after, before, when, while, as, as long as, as soon as, until, since, once) atau sebab (because, since, now that, inasmuch as, as).",
+		  "formulas": [
+			"Pola Tengah: Subject + Verb + Connector + Subject + Verb",
+			"Pola Depan: Connector + Subject + Verb, + Subject + Verb"
+		  ],
+		  "traps": [
+			"Anak kalimat setelah connector buntung (tidak punya Subject atau kehilangan to be/Verb).",
+			"Memakai koma saat connector ada di tengah, atau melupakan koma saat connector ada di depan."
+		  ],
+		  "examples": [
+			{
+			  "status": "correct",
+			  "sentence": "Because it was raining, Teresa went inside.",
+			  "analysis": "Connector 'Because' di depan, diikuti S+V (it was raining), koma pemisah, lalu S+V utama (Teresa went inside)."
+			},
+			{
+			  "status": "incorrect",
+			  "sentence": "The government policy is integrated because it easier to monitor.",
+			  "correction": "The government policy is integrated because it is easier to monitor.",
+			  "analysis": "Klausa kedua kehilangan Verb. Karena 'easier' adalah adjective, wajib tambahkan to be 'is' setelah 'it'."
+			}
+		  ],
+		  "quizConfig": {
+			"questionCount": 10,
+			"passingScore": 7,
+			"focus": "adverb time and cause connectors, front vs middle comma rules, and complete S+V after connectors"
+		  }
+		},
+		{
+		  "id": "str_08",
+		  "number": 8,
+		  "title": "Use Other Adverb Connectors Correctly",
+		  "tagline": "Kenali Konektor Condition, Contrast, Manner, dan Place",
+		  "summary": "Selain waktu dan sebab, ada konektor syarat (if, in case, provided, providing, unless, whether), kontras (although, even though, though, while, whereas), cara (as, in that), dan tempat (where, wherever).",
+		  "formulas": [
+			"Pola Tengah: Subject + Verb + Connector + Subject + Verb",
+			"Pola Depan: Connector + Subject + Verb, + Subject + Verb",
+			"Pengecualian Contrast: koma boleh tetap dipakai sebelum while/whereas/although di tengah kalimat"
+		  ],
+		  "traps": [
+			"Tidak sadar kata seperti 'provided', 'unless', 'in that', atau 'whereas' adalah connector yang menuntut klausa lengkap.",
+			"Menghilangkan Subject di salah satu klausa yang dihubungkan."
+		  ],
+		  "examples": [
+			{
+			  "status": "correct",
+			  "sentence": "The Smith family arrived at 2, while the Jones family arrived an hour later.",
+			  "analysis": "Kedua klausa punya S+V lengkap. Koma sebelum 'while' diperbolehkan karena menekankan kontras."
+			},
+			{
+			  "status": "correct",
+			  "sentence": "Even though Bob felt sick, he went to school.",
+			  "analysis": "Connector 'Even though' di awal kalimat diikuti klausa lengkap, koma pemisah, dan Main Clause lengkap."
+			}
+		  ],
+		  "quizConfig": {
+			"questionCount": 10,
+			"passingScore": 7,
+			"focus": "condition, contrast, manner, and place adverb connectors (provided, unless, whereas, although, in that, wherever)"
+		  }
+		},
+		{
+		  "id": "str_09",
+		  "number": 9,
+		  "title": "Use Noun Clause Connectors Correctly",
+		  "tagline": "Satu Klausa Utuh Berfungsi sebagai Objek atau Subjek",
+		  "summary": "Noun Clause (Connector + S + V) menempati posisi Kata Benda: sebagai Objek (setelah verb/preposisi) atau sebagai Subjek tunggal di awal kalimat. Connector-nya: what, when, where, why, how, whatever, whenever, whether, if, that.",
+		  "formulas": [
+			"Sebagai Objek: Subject + Verb + [Connector + Subject + Verb]",
+			"Sebagai Subjek: [Connector + Subject + Verb] + Main Verb"
+		  ],
+		  "traps": [
+			"Susunan terbalik seperti pertanyaan setelah 5W+1H (Salah: 'I know what is it' → Benar: 'I know what it is').",
+			"Double Subject saat Noun Clause jadi subjek (Salah: 'When he will arrive it is not important')."
+		  ],
+		  "examples": [
+			{
+			  "status": "correct",
+			  "sentence": "When he will arrive is not known.",
+			  "analysis": "Seluruh frasa '[When he will arrive]' menjadi satu paket Subject tunggal bagi verb utama 'is'."
+			},
+			{
+			  "status": "incorrect",
+			  "sentence": "I am concerned about when will he arrive.",
+			  "correction": "I am concerned about when he will arrive.",
+			  "analysis": "Ini bukan kalimat tanya langsung, jadi urutan setelah 'when' wajib normal (Subject + Verb), bukan dibalik."
+			}
+		  ],
+		  "quizConfig": {
+			"questionCount": 10,
+			"passingScore": 7,
+			"focus": "noun clause connectors as object of verb/preposition and as subject, avoiding inverted word order"
+		  }
+		},
+		{
+		  "id": "str_10",
+		  "number": 10,
+		  "title": "Use Noun Clause Connector/Subjects Correctly",
+		  "tagline": "Konektor Rangkap: Langsung Ketemu Verb Tanpa Subject Lagi",
+		  "summary": "Kata who, whoever, what, whatever, dan which dalam Noun Clause bisa merangkap dua peran sekaligus: sebagai Connector DAN sebagai Subject. Karena itu, setelahnya langsung diikuti Verb.",
+		  "formulas": [
+			"Sebagai Objek: Subject + Verb + [Connector/Subject + Verb]",
+			"Sebagai Subjek: [Connector/Subject + Verb] + Main Verb"
+		  ],
+		  "traps": [
+			"Panik melihat dua verb berdekatan (misal '...what happened was...'), padahal satu milik klausa anak dan satu milik kalimat induk.",
+			"Menambahkan subjek ganda setelah konektor rangkap."
+		  ],
+		  "examples": [
+			{
+			  "status": "correct",
+			  "sentence": "Whoever is coming to the party must bring a gift.",
+			  "analysis": "'Whoever' merangkap connector + subject untuk 'is coming'. Paket klausa ini jadi subjek untuk verb utama 'must bring'."
+			},
+			{
+			  "status": "correct",
+			  "sentence": "I don't know what is in the book.",
+			  "analysis": "'What' merangkap connector + subject, jadi langsung diikuti verb 'is' tanpa perlu kata 'it'."
+			}
+		  ],
+		  "quizConfig": {
+			"questionCount": 10,
+			"passingScore": 7,
+			"focus": "noun clause connector/subjects (who, whoever, what, whatever, which) in both subject and object positions"
+		  }
+		},
+		{
+		  "id": "str_11",
+		  "number": 11,
+		  "title": "Use Adjective Clause Connectors Correctly",
+		  "tagline": "Penjelas Kata Benda ('Yang'): Menempel Tepat Setelah Noun",
+		  "summary": "Adjective Clause menjelaskan kata benda (Noun) di depannya menggunakan konektor whom (orang/objek), which (benda), atau that (orang/benda). Setelah konektor wajib diikuti Subject + Verb.",
+		  "formulas": [
+			"Menjelaskan Objek: Subject + Verb + Object(Noun) + [Connector + Subject + Verb]",
+			"Menjelaskan Subjek: Subject(Noun) + [Connector + Subject + Verb] + Main Verb"
+		  ],
+		  "traps": [
+			"Saat menyela subjek, kalimat wajib punya 2 Verb (1 di dalam klausa, 1 Verb utama di belakang).",
+			"Memakai connector yang tidak cocok (misal 'whom' untuk benda atau 'which' untuk orang)."
+		  ],
+		  "examples": [
+			{
+			  "status": "correct",
+			  "sentence": "The glass that she put on the table contains milk.",
+			  "analysis": "'The glass' (Subject) dijelaskan oleh '[that she put on the table]' (Adjective Clause). Verb utamanya adalah 'contains'."
+			},
+			{
+			  "status": "correct",
+			  "sentence": "The woman is filling the glass that she put on the table.",
+			  "analysis": "Adjective clause menempel di belakang objek 'the glass' dengan susunan Connector (that) + S (she) + V (put)."
+			}
+		  ],
+		  "quizConfig": {
+			"questionCount": 10,
+			"passingScore": 7,
+			"focus": "adjective clause connectors (whom, which, that) modifying objects and interrupting subjects"
+		  }
+		},
+		{
+		  "id": "str_12",
+		  "number": 12,
+		  "title": "Use Adjective Clause Connector/Subjects Correctly",
+		  "tagline": "Who/Which/That Merangkap Subjek: Cek Agreement dengan Noun Depan!",
+		  "summary": "Sama seperti Skill 10, konektor who (orang), which (benda), dan that (orang/benda) dapat merangkap sebagai Subject bagi klausa penjelas sehingga langsung diikuti Verb. 'Whom' tidak bisa dipakai di sini.",
+		  "formulas": [
+			"Menjelaskan Objek: S + V + Object(Noun) + [Connector/Subject + Verb]",
+			"Menjelaskan Subjek: Subject(Noun) + [Connector/Subject + Verb] + Main Verb"
+		  ],
+		  "traps": [
+			"Agreement: Verb setelah who/which/that wajib mengikuti tunggal/jamak Noun di depannya (cars which ARE, bukan IS).",
+			"Double Subject: menambahkan pronoun seperti 'he/she/it' setelah konektor (Salah: 'The man who he runs')."
+		  ],
+		  "examples": [
+			{
+			  "status": "correct",
+			  "sentence": "A secretary who types fast is great.",
+			  "analysis": "'A secretary' tunggal → 'who' merujuk tunggal → verb klausa pakai 's' ('types'). Verb utama kalimat: 'is'."
+			},
+			{
+			  "status": "incorrect",
+			  "sentence": "The cars which is parked outside belong to the guests.",
+			  "correction": "The cars which are parked outside belong to the guests.",
+			  "analysis": "'The cars' jamak, jadi verb setelah 'which' wajib jamak ('are')."
+			}
+		  ],
+		  "quizConfig": {
+			"questionCount": 10,
+			"passingScore": 7,
+			"focus": "adjective clause connector/subjects (who, which, that), singular/plural agreement, and avoiding double subject"
+		  }
+		}
+	  ]
+	},
+	
+	
+	{
+  "chapterId": "str_ch3",
+  "part": "A",
+  "questionType": "sentence_completion",
+  "title": "Chapter 3: Reduced Clauses",
+  "subtitle": "Memadatkan klausa panjang menjadi frasa ringkas (Aktif = V-ing | Pasif = V3)",
+  "skills": [
+    {
+      "id": "str_13",
+      "number": 13,
+      "title": "Use Reduced Adjective Clauses Correctly",
+      "tagline": "Buang Konektor + To Be (Jika Tidak Ada To Be, Ubah Verb ke V-ing)",
+      "summary": "Adjective Clause (who/which/that) dapat disingkat HANYA jika konektornya berfungsi sebagai Subject (Skill 12). Jika ada to be, buang konektor dan to be-nya. Jika berupa verb aktif tanpa to be, buang konektor lalu ubah verb menjadi V-ing.",
+      "formulas": [
+        "Ada To Be: Buang (who/which/that + be) → sisakan V-ing / V3 / Adjective / Preposisi",
+        "Tanpa To Be (Aktif): Buang (who/which/that) + ubah Verb menjadi V-ing"
+      ],
+      "traps": [
+        "Tidak bisa meringkas jika konektor hanya objek (bukan subject).",
+        "Memilih jawaban yang mengandung 'it is parked' (double subject) atau 'is parked' (double verb) saat posisi tersebut hanya butuh penjelas (adjective)."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The car parked on the street is blocking traffic.",
+          "analysis": "'parked' adalah singkatan dari 'which is parked' (pasif/V3). Verb utama kalimat adalah 'is blocking'."
+        },
+        {
+          "status": "correct",
+          "sentence": "I don't understand the article appearing in today's paper.",
+          "analysis": "Berasal dari 'which appears'. Karena aktif tanpa to be, buang 'which' dan ubah 'appears' menjadi 'appearing'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "reduced adjective clauses with passive V3, active V-ing, and prepositional/adjective phrases"
+      }
+    },
+    {
+      "id": "str_14",
+      "number": 14,
+      "title": "Use Reduced Adverb Clauses Correctly",
+      "tagline": "Konektor Tetap Dipakai, Syarat Mutlak: Subjek Harus Sama!",
+      "summary": "Berbeda dengan Skill 13, pada Reduced Adverb Clause konektor tetap dipertahankan, sementara Subject dan to be dibuang. Syarat mutlaknya: pelaku di anak kalimat WAJIB sama dengan pelaku di induk kalimat.",
+      "formulas": [
+        "Ada To Be: Connector + [buang S + Be] + Adjective / V3",
+        "Verb Aktif: Connector + [buang S] + ubah Verb menjadi V-ing"
+      ],
+      "traps": [
+        "Dangling Modifier (beda subjek): 'While explaining, I fell asleep' maknanya salah karena yang menjelaskan guru, bukan 'I'.",
+        "Meringkas klausa 'because' (umumnya tidak bisa di-reduce dengan mempertahankan konektor)."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "While walking to school, Budi saw a snake.",
+          "analysis": "Subjek sama (Budi). Berasal dari 'While Budi was walking to school, he saw a snake'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "Although raining, I went out.",
+          "correction": "Although it was raining, I went out.",
+          "analysis": "Beda subjek ('it' untuk hujan vs 'I' untuk pergi), jadi tidak boleh di-reduce."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "reduced adverb clauses (time, condition, contrast), active V-ing vs passive V3, and same-subject restriction"
+      }
+    }
+  ]
+},
+{
+  "chapterId": "str_ch4",
+  "part": "A",
+  "questionType": "sentence_completion",
+  "title": "Chapter 4: Inverted Sentences",
+  "subtitle": "Membalik posisi normal (S + V) menjadi terbalik (V + S) karena pemicu khusus di awal kalimat",
+  "skills": [
+    {
+      "id": "str_15",
+      "number": 15,
+      "title": "Invert the Subject and Verb with Question Words",
+      "tagline": "Bertanya = DIBALIK (V+S) | Konektor = NORMAL (S+V)",
+      "summary": "Kata tanya 5W+1H (who, what, where, when, why, how) memicu pembalikan (V + S) HANYA saat dipakai sebagai pertanyaan langsung. Jika berada di tengah kalimat sebagai konektor (Noun/Adverb Clause), urutannya tetap normal (S + V).",
+      "formulas": [
+        "Pertanyaan Langsung: Question Word + Verb + Subject + ... ?",
+        "Konektor di Tengah: S + V + [Question Word + Subject + Verb]"
+      ],
+      "traps": [
+        "Membalik susunan pada indirect question/noun clause (Salah: 'Do you know where are you going?' → Benar: 'Do you know where you are going?')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "When can I leave?",
+          "analysis": "Pertanyaan langsung dengan tanda tanya, sehingga modal 'can' ditaruh sebelum subject 'I'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "I don't know who is he.",
+          "correction": "I don't know who he is.",
+          "analysis": "'who' di tengah berfungsi sebagai konektor (Noun Clause), bukan pertanyaan langsung, jadi urutannya wajib normal (S + V)."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing direct questions (V+S) from question words used as connectors (S+V)"
+      }
+    },
+    {
+      "id": "str_16",
+      "number": 16,
+      "title": "Invert the Subject and Verb with Place Expressions",
+      "tagline": "Place Wajib (Necessary) = INVERT | Place Tambahan (Extra) = NORMAL",
+      "summary": "Jika kalimat diawali keterangan tempat seperti here, there, nowhere, atau frasa preposisi tempat yang sifatnya PENTING agar kalimat utuh, posisi Subject dan Verb wajib dibalik (V + S).",
+      "formulas": [
+        "Necessary (Wajib): Place Expression + Verb + Subject",
+        "Extra (Tambahan): Place Expression, + Subject + Verb"
+      ],
+      "traps": [
+        "Membalik kalimat padahal keterangan tempatnya hanya informasi tambahan (coba tes buang bagian depannya; jika kalimat sisa masih utuh, JANGAN dibalik)."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "In the classroom were some old desks.",
+          "analysis": "Jika 'In the classroom' dibuang, 'were some old desks' jadi buntung. Artinya tempat bersifat necessary → wajib invert (were + some old desks)."
+        },
+        {
+          "status": "correct",
+          "sentence": "In the classroom, I studied very hard.",
+          "analysis": "Jika 'In the classroom' dibuang, 'I studied very hard' tetap utuh. Artinya extra → jangan dibalik (S + V)."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "place expressions (here, there, nowhere, prepositional phrases) requiring inversion vs extra non-inverted phrases"
+      }
+    },
+    {
+      "id": "str_17",
+      "number": 17,
+      "title": "Invert the Subject and Verb with Negatives",
+      "tagline": "Kata Negatif di Depan = Wajib Invert (Auxiliary + S + V)",
+      "summary": "Kata negatif atau bermakna membatasi seperti no, not, never, neither, nor, barely, hardly, scarcely, seldom, rarely, only, atau at no time yang ditarik ke awal kalimat wajib memicu pembalikan (V + S).",
+      "formulas": [
+        "Negatif di Awal: Negative Expression + Auxiliary Verb (be/do/does/did/have/has/modal) + Subject + Main Verb",
+        "Negatif di Tengah: Normal (Subject + Negative + Verb)"
+      ],
+      "traps": [
+        "Lupa bahwa 'hardly', 'barely', 'scarcely', 'seldom', 'rarely', dan 'only' dianggap negatif sehingga wajib invert saat di depan.",
+        "Lupa memunculkan auxiliary do/does/did untuk kata kerja biasa."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Not once did I miss a question.",
+          "analysis": "Diawali ungkapan negatif 'Not once' + kalimat lampau, maka auxiliary 'did' ditarik ke depan subject 'I'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "Rarely he goes to the cinema.",
+          "correction": "Rarely does he go to the cinema.",
+          "analysis": "'Rarely' di awal kalimat wajib memicu inversion dengan menambahkan 'does' sebelum 'he'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "inversion with leading negative expressions (never, rarely, seldom, hardly, barely, scarcely, only, at no time)"
+      }
+    },
+    {
+      "id": "str_18",
+      "number": 18,
+      "title": "Invert the Subject and Verb with Conditionals",
+      "tagline": "Buang 'IF', Balik Pasangan WERE / HAD / SHOULD",
+      "summary": "Pengandaian tanpa 'if' hanya bisa dilakukan jika verb-nya berupa should (tipe 1), were (tipe 2), atau had (tipe 3). Caranya: hapus 'if' lalu tukar posisi Subject dan auxiliary.",
+      "formulas": [
+        "Tipe 1: Should + S + V1 ... , will/can + V1",
+        "Tipe 2: Were + S ... , would + V1",
+        "Tipe 3: Had + S + V3 ... , would have + V3"
+      ],
+      "traps": [
+        "Memilih opsi 'If' tanpa auxiliary yang lengkap (misal 'If I known' seharusnya 'Had I known').",
+        "Memakai 'was' alih-alih 'were' untuk subjek tunggal I/he/she/it pada tipe 2."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Had I known the truth, I would have told you.",
+          "analysis": "Ekornya 'would have told' (Tipe 3). 'If I had known' di-invert menjadi 'Had I known'."
+        },
+        {
+          "status": "correct",
+          "sentence": "Were I in a position to help, I would help you.",
+          "analysis": "Ekornya 'would help' (Tipe 2). 'If I were' di-invert menjadi 'Were I'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "inverted conditionals without 'if' using had, were, and should matched to their result clauses"
+      }
+    },
+    {
+      "id": "str_19",
+      "number": 19,
+      "title": "Invert the Subject and Verb with Comparisons",
+      "tagline": "Setelah 'THAN', S+V Boleh Dibalik Jadi V+S (Optional Formal)",
+      "summary": "Dalam kalimat perbandingan (more/less/-er ... than), jika setelah 'than' terdapat Subject + Verb, posisinya boleh dibalik (V + S) untuk gaya yang lebih formal. Jika hanya diikuti Noun tanpa verb, tidak perlu dibalik.",
+      "formulas": [
+        "Normal Formal: ... more/-er ... than + Subject + Auxiliary/Be",
+        "Inverted Formal: ... more/-er ... than + Auxiliary/Be + Subject"
+      ],
+      "traps": [
+        "Salah memilih auxiliary (kalau verb depan 'spends', belakang wajib 'does'; kalau 'were', belakang wajib 'were').",
+        "Kaget melihat '...than does John' atau '...than were the others' lalu mengiranya salah ketik."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "My sister spends more hours in the office than does John.",
+          "analysis": "Verb utama 'spends' (Simple Present), sehingga setelah 'than' menggunakan auxiliary 'does' yang dibalik ke depan 'John'."
+        },
+        {
+          "status": "correct",
+          "sentence": "We were more prepared than were the other performers.",
+          "analysis": "Verb utama 'were', sehingga pembanding setelah 'than' memakai 'were' yang dibalik ke depan 'the other performers'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "inverted comparisons after 'than' with matching auxiliary verbs (do/does/did, be, modals)"
+      }
+    }
+  ]
+},
+{
+  "chapterId": "str_b_ch1",
+  "part": "B",
+  "questionType": "error_recognition",
+  "title": "Part B - Chapter 1: Structure & Consistency",
+  "subtitle": "Kesesuaian Subject-Verb (Agreement), kesejajaran bentuk (Parallel Structure), serta perbandingan (Comparatives & Superlatives)",
+  "skills": [
+    {
+      "id": "str_20",
+      "number": 20,
+      "title": "Make Verbs Agree after Prepositional Phrases",
+      "tagline": "Coret Frasa Preposisi: Verb Wajib Ikut Subject Asli",
+      "summary": "Frasa preposisi (of, in, at, on, to, with, dll.) sering diselipkan di antara Subject dan Verb untuk mengecoh. Abaikan kata benda di dalam frasa preposisi, lalu cocokkan Verb dengan Subject asli di depannya.",
+      "formulas": [
+        "Subject (Tunggal) + [prepositional phrase] + Verb (Tunggal: is/was/has/V-s)",
+        "Subject (Jamak) + [prepositional phrase] + Verb (Jamak: are/were/have/V1)"
+      ],
+      "traps": [
+        "Mengikuti kata benda terdekat sebelum verb padahal kata benda itu milik preposisi (misal 'The key to the doors are...' → salah, subjeknya 'key')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The key to the doors is in the drawer.",
+          "analysis": "Coret 'to the doors'. Subject asli = 'The key' (tunggal), maka verb-nya 'is'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The keys to the door is in the drawer.",
+          "correction": "The keys to the door are in the drawer.",
+          "analysis": "Coret 'to the door'. Subject asli = 'The keys' (jamak), jadi verb wajib 'are'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "subject-verb agreement across distracting prepositional phrases"
+      }
+    },
+    {
+      "id": "str_21",
+      "number": 21,
+      "title": "Make Verbs Agree after Expressions of Quantity",
+      "tagline": "All / Most / Some / Half of the...: Lihat Noun Setelah 'OF'!",
+      "summary": "Jika subjek diawali ungkapan jumlah seperti all, most, some, atau half yang diikuti 'of the + Noun', maka penentu tunggal atau jamaknya Verb adalah Noun setelah 'of', bukan kata jumlahnya.",
+      "formulas": [
+        "(all / most / some / half) of the + Singular/Uncountable Noun + Singular Verb",
+        "(all / most / some / half) of the + Plural Noun + Plural Verb"
+      ],
+      "traps": [
+        "Menganggap 'all of' atau 'most of' selalu jamak padahal jika diikuti uncountable/singular noun (the book, the information), verb wajib tunggal."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "All of the book was interesting.",
+          "analysis": "Noun setelah 'of the' adalah 'book' (tunggal), jadi verb-nya 'was'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "All of the books was interesting.",
+          "correction": "All of the books were interesting.",
+          "analysis": "Noun setelah 'of the' adalah 'books' (jamak), jadi verb wajib 'were'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "agreement after all, most, some, and half of the + singular/plural/uncountable nouns"
+      }
+    },
+    {
+      "id": "str_22",
+      "number": 22,
+      "title": "Make Inverted Verbs Agree",
+      "tagline": "Pada Kalimat Terbalik, Cek Subject di BELAKANG Verb!",
+      "summary": "Pada kalimat inversi (setelah question word, place expression, kata negatif, conditional tanpa 'if', atau perbandingan), posisi Subject pindah ke belakang Verb. Pastikan Verb tetap cocok dengan Subject yang di belakang itu.",
+      "formulas": [
+        "Trigger + Verb + Subject (Verb wajib cocok dengan Subject setelahnya)"
+      ],
+      "traps": [
+        "Terkecoh melihat kata benda tunggal di frasa tempat depan (misal 'Behind the house'), lalu memakai 'was' padahal subjek aslinya di belakang jamak ('the bicycles')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Behind the house were the bicycles I wanted.",
+          "analysis": "Subject aslinya 'the bicycles' (jamak), sehingga verb inversinya wajib 'were'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "Behind the houses was the bicycles I wanted.",
+          "correction": "Behind the houses were the bicycles I wanted.",
+          "analysis": "Verb 'was' salah karena merujuk ke 'the bicycles' (jamak), bukan 'houses'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "subject-verb agreement in inverted sentences (place expressions, negatives, questions, conditionals)"
+      }
+    },
+    {
+      "id": "str_23",
+      "number": 23,
+      "title": "Make Verbs Agree after Certain Words",
+      "tagline": "Kata Seperti Each, Every, Anyone, Something = SELALU Tunggal!",
+      "summary": "Kata-kata tertentu yang bermakna tunggal secara tata bahasa wajib selalu diikuti Verb tunggal, meskipun terasa mengacu ke banyak orang atau benda.",
+      "formulas": [
+        "anybody / anyone / anything + Singular Verb",
+        "everybody / everyone / everything + Singular Verb",
+        "nobody / no one / nothing + Singular Verb",
+        "somebody / someone / something + Singular Verb",
+        "each (+ noun) / every (+ noun) + Singular Verb"
+      ],
+      "traps": [
+        "Menganggap 'everybody', 'everyone', atau 'each of the students' itu jamak sehingga salah memakai 'are/have'."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Everybody in the theater is watching the film.",
+          "analysis": "'Everybody' selalu dihitung tunggal, sehingga wajib memakai 'is'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "Each of the doctors in the building need to have a separate reception area.",
+          "correction": "Each of the doctors in the building needs to have a separate reception area.",
+          "analysis": "Subject intinya adalah 'Each' (tunggal), bukan 'doctors'. Verb wajib memakai '-s' ('needs')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "singular verbs after indefinite pronouns (everybody, anyone, nobody, something) and each/every"
+      }
+    },
+    {
+      "id": "str_24",
+      "number": 24,
+      "title": "Use Parallel Structure with Coordinate Conjunctions",
+      "tagline": "Sama Bentuk di Kiri & Kanan 'and / but / or'",
+      "summary": "Kata hubung setara (and, but, or) wajib menghubungkan unsur yang setara secara bentuk grammar: noun dengan noun, V-ing dengan V-ing, adjective dengan adjective, to-V1 dengan to-V1, atau klausa dengan klausa.",
+      "formulas": [
+        "(struktur sama) + and / but / or + (struktur sama)",
+        "A, B, and C (ketiganya harus satu jenis bentuk kata)"
+      ],
+      "traps": [
+        "Mencampur gerund (-ing) dengan to-infinitive dalam satu daftar (misal 'swimming, hiking, and to ride a bike')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "They are not interested in what you say or what you do.",
+          "analysis": "Kedua sisi 'or' sama-sama berupa noun clause ('what you say' dan 'what you do')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "She likes to dance, singing, and to cook.",
+          "correction": "She likes dancing, singing, and cooking.",
+          "analysis": "Tidak paralel karena mencampur 'to dance' dan 'to cook' dengan 'singing'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "parallel structure with and, but, and or across nouns, verbs, adjectives, phrases, and clauses"
+      }
+    },
+    {
+      "id": "str_25",
+      "number": 25,
+      "title": "Use Parallel Structure with Paired Conjunctions",
+      "tagline": "Pasangan Wajib Cocok + Bentuk di Belakangnya Harus Setara",
+      "summary": "Konjungsi berpasangan memiliki pasangan tetap dan menuntut struktur grammar yang sama persis setelah masing-masing bagiannya.",
+      "formulas": [
+        "both A and B",
+        "either A or B",
+        "neither A nor B",
+        "not only A but also B"
+      ],
+      "traps": [
+        "Pasangan tertukar (misal 'both ... or', 'neither ... or', 'not only ... and').",
+        "Posisi tidak paralel (misal 'He not only wants to study but also working')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "I know both where you went and what you did.",
+          "analysis": "Pasangan 'both ... and' tepat, dan kedua unsurnya sama-sama noun clause."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "He wants either to go by train or by plane.",
+          "correction": "He wants to go either by train or by plane.",
+          "analysis": "Setelah 'either' muncul 'to go by train' (verb+prep), sedangkan setelah 'or' hanya 'by plane' (prep). Pindahkan 'to go' ke depan 'either'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "paired conjunctions (both..and, either..or, neither..nor, not only..but also) pairing and parallelism"
+      }
+    },
+    {
+      "id": "str_26",
+      "number": 26,
+      "title": "Use Parallel Structure with Comparisons",
+      "tagline": "Yang Dibandingkan Wajib Setara (Jangan Bandingkan Orang dengan Benda!)",
+      "summary": "Pada kalimat perbandingan (-er than, more...than, as...as, the same as, similar to), unsur sebelum dan sesudah kata pembanding harus sejajar bentuk dan kategorinya.",
+      "formulas": [
+        "(struktur A) + (more/-er than | as...as | the same as | similar to) + (struktur B yang setara)"
+      ],
+      "traps": [
+        "Lupa memakai 'that of / those of' saat membandingkan kualitas/benda milik dua hal berbeda (misal membandingkan 'gaji' dengan 'orangnya')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "My school is farther than your school.",
+          "analysis": "Setara: membandingkan 'school' dengan 'school' (bisa juga ditulis 'than yours')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "To be rich is better than being poor.",
+          "correction": "To be rich is better than to be poor.",
+          "analysis": "Tidak paralel: membandingkan 'to be rich' (to-infinitive) dengan 'being poor' (gerund)."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "parallel structure in comparisons using -er/more than, as..as, the same as, similar to, and that of/those of"
+      }
+    },
+    {
+      "id": "str_27",
+      "number": 27,
+      "title": "Form Comparatives and Superlatives Correctly",
+      "tagline": "Kata Pendek = -er / -est | Kata Panjang = More / Most",
+      "summary": "Comparative membandingkan 2 hal; Superlative membandingkan 3 hal atau lebih. Kata sifat pendek (1 suku kata) memakai akhiran -er/-est, sedangkan kata sifat panjang (2+ suku kata yang bukan akhiran -y) memakai more/most.",
+      "formulas": [
+        "Comparative: (short adj + -er) atau (more + long adj) + than",
+        "Superlative: the + (short adj + -est) atau (most + long adj) + (in/of...)"
+      ],
+      "traps": [
+        "Double comparative/superlative seperti 'more taller' atau 'the most easiest'.",
+        "Memakai akhiran -er/-est pada kata panjang (misal 'carefuller' → seharusnya 'more careful')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Bob is taller than Ron.",
+          "analysis": "'tall' kata pendek → cukup 'taller than'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "She is the most smartest student in the class.",
+          "correction": "She is the smartest student in the class.",
+          "analysis": "Double superlative: tidak boleh menggabungkan 'most' dan akhiran '-est'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "forming comparatives and superlatives correctly, avoiding double comparatives/superlatives"
+      }
+    },
+    {
+      "id": "str_28",
+      "number": 28,
+      "title": "Use Comparatives and Superlatives Correctly",
+      "tagline": "2 Hal = Comparative | 3 Hal atau Lebih = Superlative",
+      "summary": "Selain bentuknya benar (Skill 27), pemakaiannya harus sesuai jumlah yang dibandingkan. Jangan memakai -est untuk membandingkan 2 hal saja, dan jangan lupa kata 'the' pada superlative.",
+      "formulas": [
+        "2 hal → Comparative (-er / more ... than)",
+        "≥ 3 hal → Superlative (the + -est / most ...)"
+      ],
+      "traps": [
+        "Memakai 'the oldest' saat kalimat jelas menyebut 'of the two sisters' (hanya 2 orang → wajib 'the older').",
+        "Menghilangkan artikel 'the' sebelum bentuk superlative."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Harvard is probably the most prestigious university in the United States.",
+          "analysis": "Membandingkan satu universitas dari banyak universitas → wajib superlative ('the most prestigious')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "Of the two shirts, this one is the prettiest.",
+          "correction": "Of the two shirts, this one is the prettier.",
+          "analysis": "Hanya membandingkan 2 kemeja, jadi wajib comparative ('prettier'), bukan superlative."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "choosing comparative vs superlative based on whether 2 or 3+ items are compared"
+      }
+    },
+    {
+      "id": "str_29",
+      "number": 29,
+      "title": "Use the Irregular -er, -er Structure Correctly",
+      "tagline": "Semakin ... Semakin ... (Wajib Ada 'THE' di Kedua Sisi!)",
+      "summary": "Pola 'semakin A, semakin B' dalam bahasa Inggris selalu diawali 'the' dan memakai bentuk comparative (-er atau more) di kedua bagian kalimat yang dipisahkan koma.",
+      "formulas": [
+        "the + (comparative: -er / more) + ..., the + (comparative: -er / more) + ..."
+      ],
+      "traps": [
+        "Lupa kata 'the' di salah satu sisi.",
+        "Sisi kedua tidak memakai bentuk comparative (misal 'the hardest' atau kata sifat dasar tanpa -er/more)."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The harder he tried, the further he fell behind.",
+          "analysis": "Kedua sisi memakai 'the + comparative' ('The harder ..., the further ...')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The older the children are, their parents expect more from them.",
+          "correction": "The older the children are, the more their parents expect from them.",
+          "analysis": "Sisi kedua harus mengikuti pola paralel 'the more + S + V'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "the irregular -er, -er (the more..., the more...) double comparative structure"
+      }
+    }
+  ]
+},
+{
+  "chapterId": "str_b_ch2",
+  "part": "B",
+  "questionType": "error_recognition",
+  "title": "Part B - Chapter 2: The Verbs",
+  "subtitle": "Bentuk kata kerja setelah have/be/modals, konsistensi tenses (waktu), serta kalimat aktif dan pasif",
+  "skills": [
+    {
+      "id": "str_30",
+      "number": 30,
+      "title": "After Have, Use the Past Participle",
+      "tagline": "Setelah Have / Has / Had / Having → Wajib V3!",
+      "summary": "Setiap kali muncul kata kerja bantu have, has, had, atau having, kata kerja utama yang mengikutinya wajib berbentuk Past Participle (V3). Jangan pernah menggunakan V1, V2, atau V-ing langsung setelah keluarga 'have'.",
+      "formulas": [
+        "(have / has / had / having) + V3 (Past Participle)"
+      ],
+      "traps": [
+        "Menggunakan V2 pada irregular verb yang mirip V3 (misal 'has went' → seharusnya 'has gone', 'had broke' → 'had broken').",
+        "Menggunakan bentuk dasar V1 setelah 'have/has' (misal 'have walk' → 'have walked')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "They had already spoken to the manager before the meeting.",
+          "analysis": "Setelah 'had', digunakan V3 ('spoken'), bukan V2 ('spoke')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "He has already take the TOEFL exam twice.",
+          "correction": "He has already taken the TOEFL exam twice.",
+          "analysis": "Setelah 'has' wajib diikuti V3 ('taken'), bukan V1 ('take')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "using past participle (V3) after have, has, had, and having, especially tricky irregular verbs"
+      }
+    },
+    {
+      "id": "str_31",
+      "number": 31,
+      "title": "After Be, Use the Present Participle or the Past Participle",
+      "tagline": "Setelah To Be → V-ing (Aktif) atau V3 (Pasif)",
+      "summary": "Kata kerja setelah to be (am, is, are, was, were, be, been, being) hanya boleh berupa V-ing (makna aktif: sedang melakukan) atau V3 (makna pasif: dikenai tindakan). Tidak boleh V1 atau V2.",
+      "formulas": [
+        "To Be + V-ing (Continuous / Aktif)",
+        "To Be + V3 (Passive / Pasif)"
+      ],
+      "traps": [
+        "Menulis V1 langsung setelah 'be' (misal 'is work' → 'is working', 'will be finish' → 'will be finished').",
+        "Tertukar antara V-ing dan V3 sehingga makna aktif/pasifnya terbalik."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "At 12:00 Sam is eating his lunch, and the homework is already done.",
+          "analysis": "'is eating' (V-ing, aktif) dan 'is done' (V3, pasif) keduanya valid setelah to be."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The report was write by the senior researcher.",
+          "correction": "The report was written by the senior researcher.",
+          "analysis": "Setelah 'was' untuk makna pasif wajib V3 ('written'), bukan V1 ('write')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "using V-ing or V3 correctly after all forms of 'be' (am, is, are, was, were, be, been, being)"
+      }
+    },
+    {
+      "id": "str_32",
+      "number": 32,
+      "title": "After Will, Would, or Other Modals, Use the Base Form of the Verb",
+      "tagline": "Setelah Modal → Wajib V1 Murni (Tanpa s/ed/ing/to)",
+      "summary": "Setiap modal auxiliary (will, would, shall, should, can, could, may, might, must) wajib langsung diikuti bentuk dasar kata kerja (bare infinitive / V1 murni) tanpa tambahan -s, -ed, -ing, atau 'to'.",
+      "formulas": [
+        "(will/would/can/could/may/might/must/shall/should) + V1 (Base Form)"
+      ],
+      "traps": [
+        "Menambahkan '-s' setelah subjek tunggal (misal 'she can sings' → salah, harus 'she can sing').",
+        "Menyelipkan 'to' setelah modal (misal 'must to study' → salah, harus 'must study')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The boat will leave at 3:00 and should arrive before sunset.",
+          "analysis": "Setelah 'will' dan 'should' langsung dipakai V1 murni ('leave' dan 'arrive')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The doctor may arrives late because of the heavy traffic.",
+          "correction": "The doctor may arrive late because of the heavy traffic.",
+          "analysis": "Setelah modal 'may', kata kerja wajib bentuk dasar tanpa '-s' ('arrive')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "using base form verbs immediately after modals (will, would, can, could, may, might, must, shall, should)"
+      }
+    },
+    {
+      "id": "str_33",
+      "number": 33,
+      "title": "Know When to Use the Past with the Present",
+      "tagline": "Cek Logika Waktu: Jangan Campur Past & Present Tanpa Alasan Jelas",
+      "summary": "Secara umum, kalimat yang membahas peristiwa di masa lampau harus tetap memakai past tense. Present tense boleh muncul bersama past tense hanya jika maknanya logis (misal fakta yang masih benar hingga sekarang).",
+      "formulas": [
+        "Past Event → Gunakan Past Tense secara konsisten",
+        "Present Truth / Current Condition + Past Action → Diperbolehkan bila sesuai logika waktu"
+      ],
+      "traps": [
+        "Mencampur past dan present dalam satu kalimat tanpa alasan logis (misal 'He took the money when he wants it' → seharusnya 'wanted')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "I know that he took the money yesterday.",
+          "analysis": "Logis: saya tahu (sekarang) bahwa dia mengambil uang itu (kemarin)."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "He took the money when he wants it.",
+          "correction": "He took the money when he wanted it.",
+          "analysis": "Kedua kejadian sama-sama di masa lampau, jadi 'wants' wajib diubah menjadi past tense 'wanted'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "consistency and logical pairing between past tense and present tense clauses"
+      }
+    },
+    {
+      "id": "str_34",
+      "number": 34,
+      "title": "Use Have and Had Correctly",
+      "tagline": "Have/Has + V3 = Sampai Sekarang | Had + V3 = Sebelum Aksi Lampau Lain",
+      "summary": "Present Perfect (have/has + V3) menyatakan kejadian yang dimulai di masa lalu dan masih berlanjut atau berdampak sampai sekarang. Past Perfect (had + V3) menyatakan kejadian yang sudah selesai sebelum kejadian lampau lainnya.",
+      "formulas": [
+        "Present Perfect: have / has + V3 (berkaitan dengan masa kini)",
+        "Past Perfect: had + V3 + ... + Simple Past (V2)"
+      ],
+      "traps": [
+        "Memakai 'had + V3' saat tidak ada kejadian lampau lain sebagai pembanding.",
+        "Memakai 'has/have + V3' dengan keterangan waktu lampau selesai yang spesifik (seperti 'in 1995' atau 'yesterday')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Sue had lived in Los Angeles for ten years before she moved to San Diego.",
+          "analysis": "Dua kejadian lampau: tinggal di LA ('had lived') terjadi lebih dulu daripada pindah ('moved')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "At the start of the nineteenth century, Thomas Jefferson has become president.",
+          "correction": "At the start of the nineteenth century, Thomas Jefferson became president.",
+          "analysis": "Kejadian sudah selesai di masa lampau spesifik (abad ke-19), tidak boleh memakai Present Perfect 'has become'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing present perfect (have/has + V3), past perfect (had + V3), and simple past"
+      }
+    },
+    {
+      "id": "str_35",
+      "number": 35,
+      "title": "Use the Correct Tense with Time Expressions",
+      "tagline": "Penanda Waktu Adalah Petunjuk Tenses Paling Akurat",
+      "summary": "Keterangan waktu tertentu mengunci jenis tense yang wajib digunakan. Cocokkan verb dengan time expression seperti 'in 1990', 'ago', 'last year' (Simple Past) atau 'since', 'lately', 'by 2030' (Perfect).",
+      "formulas": [
+        "Simple Past: ago, last..., yesterday, in (tahun lampau)",
+        "Present Perfect: since + titik waktu, lately, for + durasi (sampai kini)",
+        "Past Perfect: by + titik waktu lampau (misal by 1990)"
+      ],
+      "traps": [
+        "Memakai Present Perfect ('has moved') bersama 'two years ago' atau 'in 2010'.",
+        "Memakai Simple Past ('worked') bersama 'since 2015' (seharusnya 'has worked')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "We moved to New York in 1980, and we have lived here since then.",
+          "analysis": "'in 1980' cocok dengan Simple Past ('moved'); 'since then' cocok dengan Present Perfect ('have lived')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "She has finished the assignment two days ago.",
+          "correction": "She finished the assignment two days ago.",
+          "analysis": "'two days ago' menuntut Simple Past ('finished'), bukan Present Perfect."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "matching verb tenses with specific time expressions (ago, last, since, lately, by, in + year)"
+      }
+    },
+    {
+      "id": "str_36",
+      "number": 36,
+      "title": "Use the Correct Tense with Will and Would",
+      "tagline": "Present → WILL | Past → WOULD",
+      "summary": "Keduanya sama-sama modal bermakna 'akan', tetapi 'will' digunakan dalam konteks waktu sekarang/masa depan (present), sedangkan 'would' digunakan sebagai pasangan klausa lampau (past) atau pengandaian.",
+      "formulas": [
+        "Present Clause + ... + will + V1",
+        "Past Clause + ... + would + V1"
+      ],
+      "traps": [
+        "Menulis 'I know that he would arrive soon' (mencampur 'know' present dengan 'would' past).",
+        "Menulis 'I knew that he will arrive soon' (mencampur 'knew' past dengan 'will' present)."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "I knew that he would arrive at the party on time.",
+          "analysis": "Verb utama 'knew' (past) berpasangan dengan 'would arrive' (past)."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "I know that he would arrive soon.",
+          "correction": "I know that he will arrive soon.",
+          "analysis": "Verb utama 'know' (present) seharusnya berpasangan dengan 'will arrive'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "pairing will with present context and would with past context"
+      }
+    },
+    {
+      "id": "str_37",
+      "number": 37,
+      "title": "Use the Correct Form of the Passive",
+      "tagline": "Rumus Pasif Mutlak: TO BE + V3 (Keduanya Wajib Ada!)",
+      "summary": "Kalimat pasif ('di-') selalu membutuhkan DUA komponen: bentuk to be (am/is/are/was/were/be/been/being) diikuti Past Participle (V3). Jika salah satu hilang atau bentuk verb-nya salah, kalimatnya tidak gramatikal.",
+      "formulas": [
+        "Passive = (to be) + V3 (Past Participle)"
+      ],
+      "traps": [
+        "Menghilangkan 'to be' atau 'been' pada pasif perfect/modal (misal 'The letter has sent' → harus 'has been sent').",
+        "Memakai V1 atau V2 setelah 'to be' (misal 'was paint' → 'was painted')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The portrait was painted by a famous artist.",
+          "analysis": "Memiliki bentuk to be ('was') + V3 ('painted')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The project will finished by tomorrow afternoon.",
+          "correction": "The project will be finished by tomorrow afternoon.",
+          "analysis": "Kehilangan 'be' di antara 'will' dan V3 'finished'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "forming passive voice correctly with both a form of 'be' and a past participle (V3)"
+      }
+    },
+    {
+      "id": "str_38",
+      "number": 38,
+      "title": "Recognize Active and Passive Meanings",
+      "tagline": "Cek Logika Subjek + Ada Objek Langsung atau Kata 'BY'?",
+      "summary": "Terkadang bentuk grammar terlihat benar, tetapi maknanya terbalik antara aktif (subjek melakukan) dan pasif (subjek dikenai tindakan). Cek logika subjeknya dan perhatikan apakah ada objek langsung setelah verb atau frasa 'by + pelaku'.",
+      "formulas": [
+        "Active: Subject (pelaku) + Verb + Object",
+        "Passive: Subject (penerima tindakan) + Be + V3 (+ by pelaku)"
+      ],
+      "traps": [
+        "Benda mati diberi verb aktif tanpa makna yang masuk akal (misal 'The package mailed yesterday' → harus 'was mailed').",
+        "Ada objek langsung setelah verb pasif (misal 'We were mailed the package' atau 'He was won the race')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "We mailed the package at the post office.",
+          "analysis": "Aktif: 'We' adalah pelaku yang mengirim objek 'the package'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The letter was mailed by us today before noon, so it reached you tomorrow.",
+          "correction": "The letter was mailed by us today before noon, so it will reach you tomorrow.",
+          "analysis": "Contoh pasif yang benar adalah 'was mailed by us' (ada 'by us' dan surat tidak bisa mengirim dirinya sendiri)."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing active vs passive meaning based on subject logic, direct objects, and 'by' phrases"
+      }
+    }
+  ]
+},
+{
+  "chapterId": "str_b_ch3",
+  "part": "B",
+  "questionType": "error_recognition",
+  "title": "Part B - Chapter 3: Nouns & Pronouns",
+  "subtitle": "Ketepatan bentuk kata benda (tunggal/jamak, countable/uncountable, irregular, person vs thing) serta kata ganti (pronoun)",
+  "skills": [
+    {
+      "id": "str_39",
+      "number": 39,
+      "title": "Use the Correct Singular or Plural Noun",
+      "tagline": "Cek Kata Penanda Jumlah Sebelum Noun (Keywords: Each vs Many!)",
+      "summary": "Kata kunci penanda jumlah di depan kata benda menentukan apakah Noun tersebut wajib tunggal (singular) atau jamak (plural). Jangan sampai lupa menambahkan atau justru kelebihan akhiran '-s/-es'.",
+      "formulas": [
+        "Singular Keywords (each, every, single, one, a) + Singular Noun",
+        "Plural Keywords (both, two, many, several, various) + Plural Noun"
+      ],
+      "traps": [
+        "Menulis Noun tunggal setelah 'various', 'several', atau 'many' (misal 'various reason' → wajib 'various reasons').",
+        "Menulis Noun jamak setelah 'each', 'every', atau 'a single' (misal 'every students' → wajib 'every student')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "She talked to several people about the various problems.",
+          "analysis": "'various' diikuti plural noun ('problems'), sudah tepat."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "On the table there were many dish.",
+          "correction": "On the table there were many dishes.",
+          "analysis": "Ada kata kunci jamak 'many', sehingga 'dish' wajib diubah menjadi plural 'dishes'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "matching singular keywords (each, every, single, one, a) and plural keywords (both, many, several, various) with noun forms"
+      }
+    },
+    {
+      "id": "str_40",
+      "number": 40,
+      "title": "Distinguish Countable and Uncountable Nouns",
+      "tagline": "Bisa Dihitung = Many/Few | Tidak Bisa Dihitung = Much/Little",
+      "summary": "Countable nouns (seperti book, chair) bisa dihitung dan punya bentuk jamak. Uncountable nouns (seperti water, information, advice, equipment, homework, news) tidak bisa dihitung, tidak boleh pakai '-s', dan memakai quantifier khusus.",
+      "formulas": [
+        "Countable: many, number, few, fewer + Plural Noun",
+        "Uncountable: much, amount, little, less + Uncountable Noun (tanpa -s)"
+      ],
+      "traps": [
+        "Memakai 'many' atau 'fewer' untuk uncountable noun seperti 'money', 'time', atau 'traffic' (seharusnya 'much' / 'less').",
+        "Menambahkan '-s' pada uncountable noun seperti 'informations', 'equipments', atau 'advices'."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "He has seen many foreign films, but he doesn't have much free time.",
+          "analysis": "'films' countable pakai 'many'; 'free time' uncountable pakai 'much'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The professor gave us much assignments and many advice.",
+          "correction": "The professor gave us many assignments and much advice.",
+          "analysis": "'assignments' bisa dihitung (wajib 'many'); 'advice' tidak bisa dihitung (wajib 'much')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing many/number/few/fewer (countable) from much/amount/little/less (uncountable)"
+      }
+    },
+    {
+      "id": "str_41",
+      "number": 41,
+      "title": "Recognize Irregular Plurals of Nouns",
+      "tagline": "Tidak Semua Jamak Pakai '-S': Hafalkan Bentuk Irregular!",
+      "summary": "Beberapa kata benda di TOEFL memiliki bentuk jamak tidak beraturan (berasal dari bahasa Inggris kuno, Latin, atau Yunani). Kesalahan paling sering adalah menambahkan '-s' pada bentuk yang sudah jamak atau tidak mengubahnya ke bentuk jamak.",
+      "formulas": [
+        "Vowel change: man→men, woman→women, foot→feet, tooth→teeth, goose→geese, mouse→mice",
+        "Add -en: child→children, ox→oxen",
+        "Same form: deer, fish, salmon, sheep, trout",
+        "Greek/Latin (-is→-es, -um→-a, -on→-a, -us→-i): analysis→analyses, crisis→crises, datum→data, bacterium→bacteria, criterion→criteria, phenomenon→phenomena, fungus→fungi, alumnus→alumni"
+      ],
+      "traps": [
+        "Menulis 'childrens', 'mens', atau 'peoples' dengan tambahan '-s'.",
+        "Menganggap 'data', 'criteria', atau 'phenomena' sebagai bentuk tunggal (padahal jamak dari datum, criterion, phenomenon)."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Different criteria were used to evaluate the performers.",
+          "analysis": "'criteria' adalah bentuk jamak dari 'criterion', cocok dengan verb 'were'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "There are many sheeps grazing in the field.",
+          "correction": "There are many sheep grazing in the field.",
+          "analysis": "'sheep' memiliki bentuk tunggal dan jamak yang sama, tanpa akhiran '-s'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "identifying and correcting irregular plural nouns including Latin/Greek academic nouns"
+      }
+    },
+    {
+      "id": "str_42",
+      "number": 42,
+      "title": "Distinguish the Person from the Thing",
+      "tagline": "Cek Logika: Yang Dimaksud ORANG (Pelaku) atau BENDA/BIDANG?",
+      "summary": "Dalam bahasa Inggris, banyak kata benda yang berpasangan antara 'bidang/benda' dan 'pelaku/orang'. Di soal Error Recognition, keduanya sering sengaja ditukar agar terdengar aneh secara logika.",
+      "formulas": [
+        "Person (Orang): -er, -or, -ist, -ian (teacher, actor, biologist, musician, accountant)",
+        "Thing/Concept (Benda/Bidang): -ing, -tion, -logy, -y, -ing (teaching, acting, biology, music, accounting)"
+      ],
+      "traps": [
+        "Menyebut profesi padahal yang dimaksud bidang ilmu (misal 'She studies biologist' → seharusnya 'biology').",
+        "Menyebut bidang ilmu padahal yang dimaksud orang (misal 'He is a famous sculpture' → seharusnya 'sculptor')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Ralph Nader is an authorization in the field of consumer affairs.",
+          "analysis": "Contoh jebakan: seharusnya 'authority' (orang/pakar), bukan 'authorization' (izin/benda)."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "There are many job opportunities in accountant.",
+          "correction": "There are many job opportunities in accounting.",
+          "analysis": "Di bidang pekerjaan yang dimaksud adalah ilmunya ('accounting'), bukan orangnya ('accountant')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing nouns referring to people vs nouns referring to things/fields (e.g., sculptor/sculpture, accountant/accounting)"
+      }
+    },
+    {
+      "id": "str_43",
+      "number": 43,
+      "title": "Distinguish Subject and Object Pronouns",
+      "tagline": "Sebelum Verb = Subject Pronoun | Setelah Verb/Preposisi = Object Pronoun",
+      "summary": "Gunakan Subject Pronoun (I, you, he, she, it, we, they) saat berfungsi sebagai subjek kalimat/klausa. Gunakan Object Pronoun (me, you, him, her, it, us, them) saat menjadi objek verb atau objek preposisi.",
+      "formulas": [
+        "Subject Position (depan verb): I, you, he, she, it, we, they",
+        "Object Position (setelah verb / preposition): me, you, him, her, it, us, them"
+      ],
+      "traps": [
+        "Memakai Subject Pronoun setelah preposisi 'between', 'for', 'to', atau 'with' (misal 'between you and I' → salah, wajib 'between you and me').",
+        "Memakai Object Pronoun sebagai subjek gabungan (misal 'Him and I went' → wajib 'He and I went')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Sally gave the book to him and me.",
+          "analysis": "Setelah preposisi 'to', kedua kata ganti wajib berbentuk Object Pronoun ('him' dan 'me')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "Me and my friend are going to the concert tonight.",
+          "correction": "My friend and I are going to the concert tonight.",
+          "analysis": "Di posisi Subject sebelum 'are going', wajib memakai Subject Pronoun ('I'), bukan 'me'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing subject pronouns (I/he/she/we/they) from object pronouns (me/him/her/us/them)"
+      }
+    },
+    {
+      "id": "str_44",
+      "number": 44,
+      "title": "Distinguish Possessive Adjectives and Pronouns",
+      "tagline": "Diikuti Noun = Possessive Adjective | Berdiri Sendiri = Possessive Pronoun",
+      "summary": "Possessive Adjective (my, your, his, her, its, our, their) wajib diikuti kata benda. Possessive Pronoun (mine, yours, his, hers, ours, theirs) berdiri sendiri menggantikan kata benda sehingga tidak boleh diikuti kata benda lagi.",
+      "formulas": [
+        "Possessive Adjective + Noun (my book, their house, its tail)",
+        "Possessive Pronoun + [TANPA Noun] (mine, yours, hers, ours, theirs)"
+      ],
+      "traps": [
+        "Memakai 'theirs', 'yours', atau 'hers' langsung di depan kata benda (misal 'theirs car' → salah, harus 'their car').",
+        "Menulis 'her' atau 'our' sendirian di akhir kalimat tanpa kata benda (misal 'This book is our' → salah, harus 'ours')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "They lent us their car because ours is in the garage.",
+          "analysis": "'their' diikuti noun ('car'), sedangkan 'ours' berdiri sendiri tanpa noun."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "Each morning they read theirs newspapers.",
+          "correction": "Each morning they read their newspapers.",
+          "analysis": "Karena diikuti kata benda 'newspapers', wajib memakai Possessive Adjective ('their'), bukan 'theirs'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing possessive adjectives (with noun) from possessive pronouns (standing alone)"
+      }
+    },
+    {
+      "id": "str_45",
+      "number": 45,
+      "title": "Check Pronoun Reference for Agreement",
+      "tagline": "Pronoun Wajib Cocok Tunggal/Jamak dengan Kata yang Dirujuknya!",
+      "summary": "Setiap kata ganti (he, she, it, they, him, her, them, his, its, their) wajib sesuai jumlah (singular/plural) dan jenisnya dengan Noun (antecedent) yang dirujuk di dalam kalimat.",
+      "formulas": [
+        "Singular Noun → it / its / he / him / his / she / her",
+        "Plural Noun → they / them / their"
+      ],
+      "traps": [
+        "Merujuk benda jamak dengan 'it/its' (misal 'The cookies are ready; you can eat it' → wajib 'them').",
+        "Merujuk subjek tunggal seperti 'each student' atau 'a person' dengan 'their' dalam bahasa Inggris formal TOEFL."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The boys will cause trouble if you let them.",
+          "analysis": "'The boys' jamak → dirujuk dengan object pronoun jamak 'them'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "Everyone must give their name to the receptionist.",
+          "correction": "Everyone must give his or her name to the receptionist.",
+          "analysis": "Dalam aturan formal TOEFL, 'Everyone' dihitung tunggal sehingga possessive yang dirujuk adalah tunggal ('his or her'), bukan 'their'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "pronoun-antecedent agreement in number and person, including singular indefinite pronouns"
+      }
+    }
+  ]
+},
+{
+  "chapterId": "str_b_ch4",
+  "part": "B",
+  "questionType": "error_recognition",
+  "title": "Part B - Chapter 4: Modifiers",
+  "subtitle": "Penggunaan dan posisi kata sifat (adjective), kata keterangan (adverb), serta artikel (a, an, the)",
+  "skills": [
+    {
+      "id": "str_46",
+      "number": 46,
+      "title": "Use Basic Adjectives and Adverbs Correctly",
+      "tagline": "Adjective Jelaskan NOUN | Adverb Jelaskan VERB, ADJECTIVE, atau ADVERB Lain",
+      "summary": "Adjective menerangkan kata benda (noun) atau pronoun. Adverb (umumnya berakhiran '-ly') menerangkan kata kerja (verb), adjective, atau adverb lain. Jangan menukar fungsi keduanya.",
+      "formulas": [
+        "Adjective + Noun (a careful student)",
+        "Verb + Adverb (reads carefully)",
+        "Adverb + Adjective (a completely new idea) | Adverb + Adverb (reads very quickly)"
+      ],
+      "traps": [
+        "Memakai adjective untuk menerangkan verb (misal 'She sings beautiful' → wajib 'beautifully').",
+        "Memakai adverb untuk menerangkan noun (misal 'a carefully plan' → wajib 'a careful plan')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "She is a truly talented pianist who plays brilliantly.",
+          "analysis": "'truly' (adverb) menerangkan 'talented' (adjective); 'brilliantly' (adverb) menerangkan 'plays' (verb)."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The waitress served the food quick to the hungry guests.",
+          "correction": "The waitress served the food quickly to the hungry guests.",
+          "analysis": "Kata yang menerangkan kata kerja 'served' wajib berbentuk adverb ('quickly'), bukan adjective ('quick')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing basic adjectives (modifying nouns/pronouns) from adverbs (modifying verbs, adjectives, adverbs)"
+      }
+    },
+    {
+      "id": "str_47",
+      "number": 47,
+      "title": "Use Adjectives after Linking Verbs",
+      "tagline": "Setelah Linking Verb (Seem, Look, Feel, Become...) → Wajib ADJECTIVE!",
+      "summary": "Berbeda dengan action verb yang diikuti adverb, linking verb (appear, be, become, feel, look, prove, seem, smell, taste) diikuti oleh adjective yang menerangkan kondisi Subject.",
+      "formulas": [
+        "Subject + Linking Verb + (Adverb opsional) + Adjective"
+      ],
+      "traps": [
+        "Menulis adverb '-ly' langsung setelah linking verb (misal 'The soup tastes deliciously' → wajib 'delicious').",
+        "Terkecoh jika ada adverb penyela (misal 'She looks extremely happy' → 'extremely' menerangkan 'happy', bukan 'looks')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The flowers smell unusually sweet this morning.",
+          "analysis": "'smell' adalah linking verb yang diikuti adjective 'sweet' (ditekankan oleh adverb 'unusually')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "He spoke calmly, yet he seemed nervously during the interview.",
+          "correction": "He spoke calmly, yet he seemed nervous during the interview.",
+          "analysis": "'seemed' adalah linking verb, sehingga wajib diikuti adjective ('nervous'), bukan adverb ('nervously')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "using adjectives after linking verbs (seem, look, feel, sound, smell, taste, become, appear, prove)"
+      }
+    },
+    {
+      "id": "str_48",
+      "number": 48,
+      "title": "Position Adjectives and Adverbs Correctly",
+      "tagline": "Adjective di Depan Noun | Adverb Jangan Menyela Verb & Objek!",
+      "summary": "Dalam bahasa Inggris, adjective satu kata selalu diletakkan SEBELUM noun (bukan sesudahnya). Sementara itu, adverb tidak boleh diselipkan tepat di antara kata kerja (verb) dan objek langsungnya (object).",
+      "formulas": [
+        "Adjective + Noun (BUKAN Noun + Adjective)",
+        "Verb + Object + Adverb (BUKAN Verb + Adverb + Object)"
+      ],
+      "traps": [
+        "Menaruh adjective di belakang noun karena pengaruh bahasa Indonesia (misal 'information important' → 'important information').",
+        "Menyelipkan adverb di antara verb dan objek (misal 'He has taken recently the test' → 'He has recently taken the test' atau 'taken the test recently')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "We have recently completed the important project.",
+          "analysis": "'recently' diletakkan sebelum verb utama (tidak menyela verb dan objek), dan 'important' di depan 'project'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "He ate quickly the sandwich before class.",
+          "correction": "He quickly ate the sandwich before class.",
+          "analysis": "Adverb 'quickly' tidak boleh memisahkan verb 'ate' dari objeknya 'the sandwich'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "correct placement of one-word adjectives before nouns and avoiding adverbs between verbs and direct objects"
+      }
+    },
+    {
+      "id": "str_49",
+      "number": 49,
+      "title": "Recognize -ly Adjectives",
+      "tagline": "Hati-Hati! Tidak Semua Kata Berakhiran '-ly' Itu Adverb",
+      "summary": "Beberapa kata berakhiran '-ly' justru merupakan ADJECTIVE (kata sifat), bukan adverb. Kata-kata ini digunakan untuk menerangkan noun atau muncul setelah linking verb.",
+      "formulas": [
+        "Daftar -ly Adjectives umum: costly, early, friendly, kindly, likely, lively, lonely, manly, daily, hourly, monthly, nightly, quarterly, weekly, yearly, lovely, northerly, easterly, southerly, westerly"
+      ],
+      "traps": [
+        "Menganggap 'friendly', 'costly', atau 'likely' salah saat dipakai menerangkan kata benda atau setelah 'be'."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The manager turned in his weekly report early.",
+          "analysis": "'weekly' adalah -ly adjective yang menerangkan noun 'report'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The receptionist greeted the visitors very friendly.",
+          "correction": "The receptionist greeted the visitors in a very friendly manner.",
+          "analysis": "'friendly' adalah adjective, sehingga tidak bisa langsung menerangkan action verb 'greeted'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "recognizing -ly adjectives (costly, friendly, likely, lively, lonely, weekly, daily, early) vs adverbs"
+      }
+    },
+    {
+      "id": "str_50",
+      "number": 50,
+      "title": "Use Predicate Adjectives Correctly",
+      "tagline": "Adjective Awalan 'A-' (Alive, Alone, Afraid...) Wajib Setelah Linking Verb!",
+      "summary": "Sekelompok adjective tertentu (umumnya berawalan 'a-') hanya boleh diletakkan di posisi predikat (setelah linking verb seperti be/seem/feel) dan TIDAK boleh diletakkan langsung di depan noun.",
+      "formulas": [
+        "Predicate Adjectives (hanya setelah linking verb): alike, alive, alone, afraid, asleep",
+        "Bentuk di depan Noun: similar (bukan alike), living (bukan alive), lone (bukan alone), frightened (bukan afraid), sleeping (bukan asleep)"
+      ],
+      "traps": [
+        "Menulis 'the asleep baby' atau 'the alive snake' (seharusnya 'the sleeping baby' dan 'the live/living snake')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The baby is asleep in the crib.",
+          "analysis": "'asleep' berada setelah linking verb 'is' (posisi predikat), sehingga tepat."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The alike twins wore identical jackets.",
+          "correction": "The similar twins wore identical jackets.",
+          "analysis": "'alike' tidak boleh diletakkan langsung di depan noun 'twins'; gunakan 'similar'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "predicate adjectives (alike, alive, alone, afraid, asleep) vs their attributive equivalents before nouns"
+      }
+    },
+    {
+      "id": "str_51",
+      "number": 51,
+      "title": "Use -ed and -ing Adjectives Correctly",
+      "tagline": "-ING = Penyebab Perasaan (Aktif) | -ED = Yang Merasakan (Pasif)",
+      "summary": "Adjective berakhiran '-ing' bermakna aktif (menimbulkan efek/sifat pada benda lain), sedangkan akhiran '-ed' bermakna pasif (menerima efek/merasakan sesuatu).",
+      "formulas": [
+        "V-ing Adjective = Aktif ('yang me-...' / penyebab, misal: an interesting book)",
+        "V-ed Adjective = Pasif ('yang di-... / merasa', misal: an interested reader)"
+      ],
+      "traps": [
+        "Menulis 'I am boring' padahal maksudnya 'saya merasa bosan' ('I am bored').",
+        "Menulis 'a very excited movie' untuk film yang seru (wajib 'an exciting movie')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The confusing lecture made the students confused.",
+          "analysis": "Kuliahnya membingungkan ('confusing' = penyebab); mahasiswanya merasa bingung ('confused' = penerima)."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The woman cleans the cleaning house every weekend.",
+          "correction": "The woman cleans the cleaned house every weekend.",
+          "analysis": "Rumah tidak membersihkan dirinya sendiri, melainkan dibersihkan ('cleaned')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing active -ing adjectives (causes feeling/action) from passive -ed adjectives (receives feeling/action)"
+      }
+    },
+    {
+      "id": "str_52",
+      "number": 52,
+      "title": "Use Articles with Singular Nouns",
+      "tagline": "Singular Countable Noun Tidak Boleh 'Telanjang'!",
+      "summary": "Kata benda yang bisa dihitung dan berbentuk tunggal (singular countable noun) WAJIB memiliki determiner di depannya—seperti artikel (a, an, the), possessive (my, his, their), atau penunjuk (this, that).",
+      "formulas": [
+        "Wajib: (a / an / the / my / this) + Singular Countable Noun",
+        "Plural / Uncountable Noun: Boleh berdiri sendiri tanpa artikel (jika bermakna umum)"
+      ],
+      "traps": [
+        "Menghilangkan artikel sebelum singular countable noun (misal 'She bought car' → wajib 'a car' atau 'the car')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "I have money, and I am going to buy a new car.",
+          "analysis": "'money' (uncountable) boleh tanpa artikel, sedangkan 'car' (singular countable) wajib memakai 'a'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "He took trip to Bali last summer.",
+          "correction": "He took a trip to Bali last summer.",
+          "analysis": "'trip' adalah singular countable noun yang tidak boleh berdiri sendiri tanpa artikel 'a'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "requiring articles/determiners before singular countable nouns vs allowing bare plural/uncountable nouns"
+      }
+    },
+    {
+      "id": "str_53",
+      "number": 53,
+      "title": "Distinguish A and An",
+      "tagline": "Cek BUNYI Awal (Sound), Bukan Huruf Tulisan!",
+      "summary": "Gunakan 'a' sebelum kata yang diawali BUNYI konsonan, dan 'an' sebelum kata yang diawali BUNYI vokal (a, i, u, e, o). Perhatikan huruf yang dibaca bisu atau bunyi 'y' pada huruf 'u/eu'.",
+      "formulas": [
+        "A + Bunyi Konsonan (a university /yu-/, a uniform, a European, a one-way street /w-/)",
+        "An + Bunyi Vokal (an hour /au-/, an honest man, an honor, an umbrella)"
+      ],
+      "traps": [
+        "Menulis 'an university' atau 'a hour' karena hanya melihat huruf pertamanya tanpa mengecek cara bacanya."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "It took an hour to drive to a university in the city.",
+          "analysis": "'hour' dibaca dengan bunyi vokal (/au-/) → 'an'; 'university' dibaca bunyi konsonan (/yu-/) → 'a'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The professor gave a honest explanation during the seminar.",
+          "correction": "The professor gave an honest explanation during the seminar.",
+          "analysis": "Huruf 'h' pada 'honest' tidak dibaca (silent h), sehingga diawali bunyi vokal dan wajib memakai 'an'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "choosing 'a' vs 'an' based on initial pronunciation sound (silent h, u pronounced /ju:/, o pronounced /w/)"
+      }
+    },
+    {
+      "id": "str_54",
+      "number": 54,
+      "title": "Make Articles Agree with Nouns",
+      "tagline": "A / An Hanya untuk TUNGGAL | The Bisa Tunggal, Jamak, atau Uncountable!",
+      "summary": "Artikel 'a' dan 'an' bermakna 'satu/sebuah', sehingga HANYA boleh diikuti singular countable noun. Jangan pernah menaruh 'a/an' di depan kata benda jamak (plural) atau uncountable noun.",
+      "formulas": [
+        "a / an + Singular Countable Noun",
+        "the + Singular / Plural / Uncountable Noun"
+      ],
+      "traps": [
+        "Memakai 'a/an' dengan noun jamak (misal 'a new books' → wajib 'new books' atau 'a new book').",
+        "Memakai 'a/an' dengan uncountable noun (misal 'an information' → wajib 'information' atau 'a piece of information')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "He saw a new movie and bought some new books.",
+          "analysis": "'a' dipasangkan dengan noun tunggal 'movie', bukan dengan jamak 'books'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "They used a different methods to solve the problem.",
+          "correction": "They used different methods to solve the problem.",
+          "analysis": "Artikel 'a' tidak cocok dengan kata benda jamak 'methods'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "agreement between indefinite articles (a/an) and singular countable nouns vs plural/uncountable nouns"
+      }
+    },
+    {
+      "id": "str_55",
+      "number": 55,
+      "title": "Distinguish Specific and General Ideas",
+      "tagline": "Sudah Jelas / Satu-Satunya = THE | Umum / Baru Disebut = A / AN",
+      "summary": "Gunakan 'the' saat pembicara dan pendengar sama-sama tahu benda spesifik mana yang dimaksud (atau benda yang hanya ada satu, seperti 'the sun'). Gunakan 'a/an' (untuk tunggal) atau tanpa artikel (untuk jamak/uncountable) saat maknanya masih umum.",
+      "formulas": [
+        "Spesifik (sudah disebut, unik, atau dijelaskan frasa di belakangnya) → THE",
+        "Umum (belum spesifik / salah satu dari banyak) → A / AN (tunggal) | Tanpa artikel (jamak/uncountable)"
+      ],
+      "traps": [
+        "Memakai 'a/an' untuk benda yang jelas satu-satunya atau superlative (misal 'a best student' → wajib 'the best student').",
+        "Memakai 'the' padahal benda yang disebut masih acak/umum (misal 'Tom will bring the book tomorrow' jika belum jelas buku mana)."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "I bought a book yesterday; the book is about astronomy.",
+          "analysis": "Penyebutan pertama masih umum ('a book'), penyebutan kedua sudah spesifik ('the book')."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The earth revolves around a sun once a year.",
+          "correction": "The earth revolves around the sun once a year.",
+          "analysis": "Matahari adalah benda spesifik/unik di tata surya kita, sehingga wajib memakai 'the'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing definite article 'the' for specific/unique nouns from indefinite 'a/an' or zero article for general nouns"
+      }
+    }
+  ]
+},
+{
+  "chapterId": "str_b_ch5",
+  "part": "B",
+  "questionType": "error_recognition",
+  "title": "Part B - Chapter 5: Usage & Idioms",
+  "subtitle": "Ketepatan penggunaan preposisi, perbedaan make vs do, like/alike/unlike/dislike, serta other/another/others",
+  "skills": [
+    {
+      "id": "str_56",
+      "number": 56,
+      "title": "Recognize Incorrect Prepositions",
+      "tagline": "Cek Pasangan Idiomatis: Preposisi Tidak Bisa Ditebak dari Bahasa Indonesia!",
+      "summary": "Dalam bahasa Inggris akademik, kata kerja, kata sifat, dan ungkapan tertentu memiliki pasangan preposisi yang tetap (idiomatic). Di soal TOEFL, preposisi ini sering sengaja diganti dengan preposisi lain yang terdengar mirip secara arti harfiah.",
+      "formulas": [
+        "Contoh pasangan tetap: depend ON, interested IN, married TO, different FROM, responsible FOR, afraid OF, capable OF, similar TO, rely ON, agree WITH (orang) / ON (rencana)"
+      ],
+      "traps": [
+        "Menerjemahkan preposisi langsung dari bahasa Indonesia (misal 'married with' → wajib 'married to', 'depend of' → wajib 'depend on').",
+        "Menggunakan 'in' untuk hari/tanggal spesifik (seharusnya 'on Monday') atau 'on' untuk jam spesifik (seharusnya 'at 7:00')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "The success of the game depends on the team's strategy.",
+          "analysis": "Pasangan tetap kata kerja 'depend' adalah preposisi 'on'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "She is very interested on modern architecture.",
+          "correction": "She is very interested in modern architecture.",
+          "analysis": "Pasangan preposisi untuk 'interested' adalah 'in', bukan 'on'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "recognizing incorrect prepositions in fixed verb/adjective collocations and time/place expressions"
+      }
+    },
+    {
+      "id": "str_57",
+      "number": 57,
+      "title": "Recognize When Prepositions Have Been Omitted",
+      "tagline": "Jangan Hilangkan Preposisi Wajib di Antara Verb/Adjective dan Objeknya!",
+      "summary": "Selain salah memilih preposisi (Skill 56), soal Error Recognition juga sering sengaja MENGHAPUS preposisi yang wajib hadir di antara kata kerja/sifat tertentu dengan objek atau keterangannya.",
+      "formulas": [
+        "Contoh yang wajib preposisi: wait FOR someone, listen TO music, look AT the board, apply FOR a job, arrive AT/IN a place, consist OF, worry ABOUT"
+      ],
+      "traps": [
+        "Menulis 'wait me' (seharusnya 'wait for me') atau 'listen music' (seharusnya 'listen to music').",
+        "Menghilangkan 'of' atau 'for' setelah adjective tertentu (misal 'afraid snakes' → wajib 'afraid of snakes')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Can you wait for me after the lecture?",
+          "analysis": "'wait' tidak bisa langsung bertemu objek orang tanpa preposisi 'for'."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The committee will discuss about the budget tomorrow.",
+          "correction": "The committee will discuss the budget tomorrow.",
+          "analysis": "Sebaliknya, ada juga kata yang justru TIDAK boleh diberi preposisi seperti 'discuss' (jangan 'discuss about'). Contoh omission: 'She applied the scholarship' → wajib 'applied for the scholarship'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "identifying omitted required prepositions after common TOEFL verbs and adjectives"
+      }
+    },
+    {
+      "id": "str_58",
+      "number": 58,
+      "title": "Distinguish Make and Do",
+      "tagline": "MAKE = Menciptakan/Menghasilkan | DO = Mengerjakan Aktivitas/Tugas",
+      "summary": "Keduanya sering diterjemahkan 'membuat' atau 'melakukan', tetapi pemakaiannya berbeda. 'Make' umumnya dipakai saat menciptakan atau menghasilkan sesuatu yang baru; 'do' dipakai untuk menyelesaikan tugas, pekerjaan, atau aktivitas rutin.",
+      "formulas": [
+        "MAKE: make a mistake, make a decision, make a plan, make a promise, make progress, make money, make an effort, make a speech, make friends",
+        "DO: do homework, do a favor, do business, do research, do the dishes, do an assignment, do well/badly, do one's best, do work"
+      ],
+      "traps": [
+        "Menulis 'do a mistake' (wajib 'make a mistake') atau 'make homework' (wajib 'do homework').",
+        "Tertukar bentuk lampau dan V3-nya (make–made–made vs do–did–done)."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "She worked hard to make progress before doing her final research.",
+          "analysis": "'make progress' (menghasilkan kemajuan) dan 'doing research' (mengerjakan aktivitas riset) sudah tepat."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "It is easy to do a mistake when you are rushing.",
+          "correction": "It is easy to make a mistake when you are rushing.",
+          "analysis": "Pasangan tetap untuk 'mistake' adalah 'make', bukan 'do'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing common TOEFL collocations using 'make' vs 'do'"
+      }
+    },
+    {
+      "id": "str_59",
+      "number": 59,
+      "title": "Distinguish Like, Alike, Unlike, and Dislike",
+      "tagline": "Like/Unlike = Preposisi (+ Noun) | Alike = Predikat (Tanpa Noun) | Dislike = Verb",
+      "summary": "Keempat kata ini sering ditukar karena ejaannya mirip, padahal kelas katanya berbeda jauh: 'like' dan 'unlike' adalah preposisi yang diikuti noun; 'alike' adalah predicate adjective; sedangkan 'like' (bisa juga verb) dan 'dislike' adalah kata kerja.",
+      "formulas": [
+        "alike (adjective, akhir klausa/setelah linking verb): A and B are alike",
+        "like (preposition, mirip/seperti): A is like B",
+        "unlike (preposition, tidak seperti): A is unlike B | Unlike A, B ...",
+        "dislike (verb, tidak suka): Subject + dislike + Object"
+      ],
+      "traps": [
+        "Menulis 'alike' di depan noun atau diikuti objek (Salah: 'My car is alike yours' → Benar: 'My car is like yours').",
+        "Memakai 'unlike' sebagai verb padahal itu preposisi (Salah: 'I unlike coffee' → Benar: 'I dislike coffee')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Unlike her sister, Maya tends to dislike loud music, even though they look alike.",
+          "analysis": "'Unlike' (preposisi + noun), 'dislike' (verb), dan 'alike' (predicate adjective di akhir) semuanya tepat."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "The two paintings are very like each other.",
+          "correction": "The two paintings are very alike.",
+          "analysis": "Di posisi predikat tanpa objek setelahnya, gunakan 'alike' (atau jika tetap pakai 'like': 'are like each other' tanpa 'very')."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing like, alike, unlike, and dislike by grammatical function and position"
+      }
+    },
+    {
+      "id": "str_60",
+      "number": 60,
+      "title": "Distinguish Other, Another, and Others",
+      "tagline": "Cek Tunggal/Jamak & Ada Noun atau Tidak di Belakangnya!",
+      "summary": "Pemilihan 'another', 'other', dan 'others' bergantung pada dua hal: apakah kata bendanya tunggal (singular) atau jamak (plural), serta apakah diikuti noun atau berdiri sendiri sebagai pronoun.",
+      "formulas": [
+        "Singular: another + Singular Noun (atau 'another' berdiri sendiri untuk 1 lagi yang umum) | the other + Singular Noun",
+        "Plural: other + Plural Noun | the other + Plural Noun",
+        "Berdiri Sendiri (Pronoun jamak, TANPA noun): others (umum) | the others (spesifik)"
+      ],
+      "traps": [
+        "Menambahkan noun setelah 'others' (Salah: 'others students' → wajib 'other students').",
+        "Memakai 'another' sebelum kata benda jamak (Salah: 'another books' → wajib 'other books' atau 'another book')."
+      ],
+      "examples": [
+        {
+          "status": "correct",
+          "sentence": "Some students prefer to study alone, while others prefer group discussions.",
+          "analysis": "'others' berfungsi sebagai pronoun jamak yang berdiri sendiri tanpa diikuti noun."
+        },
+        {
+          "status": "incorrect",
+          "sentence": "He decided to buy another shoes because the old ones were worn out.",
+          "correction": "He decided to buy other shoes because the old ones were worn out.",
+          "analysis": "'shoes' adalah kata benda jamak, jadi gunakan 'other', bukan 'another'."
+        }
+      ],
+      "quizConfig": {
+        "questionCount": 10,
+        "passingScore": 7,
+        "focus": "distinguishing another, other, the other, others, and the others with singular/plural nouns and as pronouns"
+      }
+    }
+  ]
+}
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "lis_03": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "Why couldn't Mark come with us to the concert?" },
+        { "speaker": "man", "text": "He was searching for a new apartment." }
+      ],
+      "question": "What does the man say about Mark?",
+      "options": [
+        "He was in the department store.",
+        "He was looking for a place to live.",
+        "He was working on his research project.",
+        "He had an appointment at church."
+      ],
+      "correctIndex": 1,
+      "explanation": "Hindari jebakan bunyi mirip: 'apartment' vs 'department'/'appointment', 'searching' vs 'church'/'research'. 'searching for a new apartment' = 'looking for a place to live'."
+    }
+  ],
+  "lis_04": [
+    {
+      "script": [
+        { "speaker": "man", "text": "Can you tell me if today's matinee is a comedy, romance, or western?" },
+        { "speaker": "woman", "text": "I have no idea." }
+      ],
+      "question": "What does the woman mean?",
+      "options": [
+        "She has strong ideas about movies.",
+        "She prefers comedies over westerns.",
+        "She doesn't like today's matinee.",
+        "She does not know."
+      ],
+      "correctIndex": 3,
+      "explanation": "Petunjuk konteks: 'matinee', 'comedy', 'romance', 'western' merujuk ke film. Dan 'I have no idea' = 'She does not know'."
+    }
+  ],
+  "lis_05": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "Did Sally go to the bank this morning?" },
+        { "speaker": "man", "text": "Yes, she did. She got a new checking account." }
+      ],
+      "question": "What does the man imply?",
+      "options": [
+        "Sally wrote several checks.",
+        "Sally wanted to check up on the bank.",
+        "A new checking account was opened.",
+        "Sally checked on the balance in her account."
+      ],
+      "correctIndex": 2,
+      "explanation": "Kalimat aktif 'She got a new checking account' diubah menjadi bentuk pasif di jawaban: 'A new checking account was opened'."
+    }
+  ],
+  "lis_06": [
+    {
+      "script": [
+        { "speaker": "man", "text": "Do you know who is in the band now?" },
+        { "speaker": "woman", "text": "I heard that Mara replaced Robert in the band." }
+      ],
+      "question": "What does the woman say about the band?",
+      "options": [
+        "Robert became a new member of the band.",
+        "Robert took Mara's place in the band.",
+        "Mara didn't have a place in the band.",
+        "Mara took Robert's place in the band."
+      ],
+      "correctIndex": 3,
+      "explanation": "'Mara replaced Robert' artinya Mara yang masuk menggantikan posisi Robert ('Mara took Robert's place'). Jangan tertukar pelakunya."
+    }
+  ],
+  "lis_07": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "How did they get to their grandmother's house in Maine in only five hours?" },
+        { "speaker": "man", "text": "They didn't drive slowly on the trip to Maine." }
+      ],
+      "question": "What does the man say about the trip?",
+      "options": [
+        "They drove rather quickly.",
+        "They couldn't have driven more slowly.",
+        "They wanted to travel slowly to Maine.",
+        "They didn't drive to Maine."
+      ],
+      "correctIndex": 0,
+      "explanation": "Negatif 'didn't drive slowly' diparafrase menjadi makna positif dengan antonimnya: 'drove rather quickly'."
+    }
+  ],
+  "lis_08": [
+    {
+      "script": [
+        { "speaker": "man", "text": "I can't believe the news that I heard about the concert." },
+        { "speaker": "woman", "text": "Well, it isn't impossible for the concert to take place." }
+      ],
+      "question": "What does the woman say about the concert?",
+      "options": [
+        "There's no possibility that the concert will take place.",
+        "The concert will definitely not take place.",
+        "The concert might take place.",
+        "The concert can't take place."
+      ],
+      "correctIndex": 2,
+      "explanation": "Double negative: 'isn't' + 'impossible' (im- bermakna tidak) = positif/mungkin terjadi ('might take place')."
+    }
+  ],
+  "lis_09": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "Were you able to pay the electric bill?" },
+        { "speaker": "man", "text": "I had barely enough money." }
+      ],
+      "question": "What does the man imply?",
+      "options": [
+        "He had plenty of money for the bill.",
+        "He did not have enough money for the bill.",
+        "He paid the bill but has no money left.",
+        "He was unable to pay the bill."
+      ],
+      "correctIndex": 2,
+      "explanation": "'barely enough' adalah ungkapan almost negative: uangnya cukup ngepas untuk membayar, hampir tidak bersisa."
+    }
+  ],
+  "lis_10": [
+    {
+      "script": [
+        { "speaker": "man", "text": "What do you think of the new student in math class?" },
+        { "speaker": "woman", "text": "No one is more intelligent than she is." }
+      ],
+      "question": "What does the woman say about the new student?",
+      "options": [
+        "She is not very smart.",
+        "He is smarter than she is.",
+        "Other students are smarter than she is.",
+        "She is the smartest student in the class."
+      ],
+      "correctIndex": 3,
+      "explanation": "Negative ('No one') + Comparative ('more intelligent') menghasilkan makna Superlative: 'She is the smartest'."
+    }
+  ],
+  "lis_11": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "I think that the hypothesis is indefensible." },
+        { "speaker": "man", "text": "So do I." }
+      ],
+      "question": "What does the man mean?",
+      "options": [
+        "He is unsure about the hypothesis.",
+        "The hippopotamus is behind the fence.",
+        "He thinks that the hypothesis can be defended.",
+        "He agrees with the woman."
+      ],
+      "correctIndex": 3,
+      "explanation": "'So do I' adalah ungkapan persetujuan terhadap kalimat positif ('He agrees with the woman')."
+    }
+  ],
+  "lis_12": [
+    {
+      "script": [
+        { "speaker": "man", "text": "Do you know anything about the final exam in physics?" },
+        { "speaker": "woman", "text": "It's going to be rather difficult, isn't it?" }
+      ],
+      "question": "What does the woman mean?",
+      "options": [
+        "The exam is not going to be too difficult.",
+        "She's positive that it's going to be hard.",
+        "She thinks that it might be hard.",
+        "She has no idea about the exam."
+      ],
+      "correctIndex": 2,
+      "explanation": "Tag question 'isn't it?' di akhir pernyataan menunjukkan ketidakpastian/dugaan ('thinks that it might be hard')."
+    }
+  ],
+  "lis_13": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "Did you see Paul driving around in his Mustang?" },
+        { "speaker": "man", "text": "Then he DID get a new car." }
+      ],
+      "question": "What had the man thought?",
+      "options": [
+        "Paul would definitely get a Mustang.",
+        "Paul did not know how to drive.",
+        "Paul did not get a new car.",
+        "Paul would not go driving."
+      ],
+      "correctIndex": 2,
+      "explanation": "Penekanan nada 'DID' menunjukkan rasa kaget karena sebelumnya si pria mengira Paul TIDAK jadi membeli mobil baru."
+    }
+  ],
+  "lis_14": [
+    {
+      "script": [
+        { "speaker": "man", "text": "It's too bad that you have to stay here and work during the school break." },
+        { "speaker": "woman", "text": "I really wish I could go with you and the others to Palm Springs." }
+      ],
+      "question": "What does the woman mean?",
+      "options": [
+        "Maybe she will go with the others on the trip.",
+        "She is unable to go on the trip.",
+        "She's happy to be going on the trip.",
+        "She's going on the trip, but not with the others."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalimat harapan 'I wish I could go' berarti faktanya berlawanan: ia TIDAK bisa ikut pergi."
+    }
+  ],
+  "lis_15": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "Do you think that you'll be able to go to the party?" },
+        { "speaker": "man", "text": "If I had time, I would go." }
+      ],
+      "question": "What does the man say about the party?",
+      "options": [
+        "Maybe he'll go.",
+        "He has time, so he'll go.",
+        "He is going even if he doesn't have time.",
+        "It's impossible to go."
+      ],
+      "correctIndex": 3,
+      "explanation": "Pengandaian tipe 2 ('If I had time, I would go') berarti kenyataannya ia tidak punya waktu sehingga tidak bisa pergi."
+    }
+  ],
+  "lis_16": [
+    {
+      "script": [
+        { "speaker": "man", "text": "What time does the meeting start?" },
+        { "speaker": "woman", "text": "Didn't you hear that it was called off by the director?" }
+      ],
+      "question": "What does the woman say about the meeting?",
+      "options": [
+        "The director called a meeting.",
+        "The director phoned her about the meeting.",
+        "The director called the meeting to order.",
+        "The director canceled the meeting."
+      ],
+      "correctIndex": 3,
+      "explanation": "Phrasal verb 'call off' artinya membatalkan ('canceled'), bukan menelepon ('phoned')."
+    }
+  ],
+  "lis_17": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "Tom is a full-time student and is holding down a full-time job." },
+        { "speaker": "man", "text": "He's really burning the candle at both ends." }
+      ],
+      "question": "What does the man say about Tom?",
+      "options": [
+        "He's lighting a candle.",
+        "He's holding the candle at the top and the bottom.",
+        "He's doing too much.",
+        "He's working as a firefighter."
+      ],
+      "correctIndex": 2,
+      "explanation": "Idiom 'burning the candle at both ends' artinya melakukan terlalu banyak hal/bekerja terlalu keras sampai kelelahan."
+    }
+  ],
+  "lis_18": [
+    {
+      "script": [
+        { "speaker": "man", "text": "Have you registered for the psychology seminar next semester?" },
+        { "speaker": "woman", "text": "Not yet. I heard the enrollment closed early because the class is full." },
+        { "speaker": "man", "text": "Actually, Professor Lee just opened twenty extra seats on the online portal this morning." }
+      ],
+      "question": "What is the main topic of this conversation?",
+      "options": [
+        "Canceling a psychology exam.",
+        "Registering for a psychology seminar.",
+        "Buying a textbook for next semester.",
+        "Applying for a part-time job."
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik langsung terlihat dari kata kunci yang berulang: 'registered', 'psychology seminar', 'enrollment', dan 'extra seats'."
+    }
+  ],
+  "lis_19": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "Excuse me, I need to return these three journals before five o'clock." },
+        { "speaker": "man", "text": "You can leave them at the circulation desk right behind the main staircase." },
+        { "speaker": "woman", "text": "Great, and is it possible to renew this reference book for another week?" }
+      ],
+      "question": "Where does this conversation probably take place?",
+      "options": [
+        "In a bookstore.",
+        "In a university library.",
+        "In a post office.",
+        "In a computer lab."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kata kunci 'return these journals', 'circulation desk', dan 'renew this reference book' merujuk pada perpustakaan universitas."
+    }
+  ],
+  "lis_20": [
+    {
+      "script": [
+        { "speaker": "man", "text": "I'm thinking about switching my major from biology to environmental science." },
+        { "speaker": "woman", "text": "Really? Why the sudden change?" },
+        { "speaker": "man", "text": "I enjoyed the field trip to the wetlands last week much more than working inside the lab." }
+      ],
+      "question": "What are the speakers mainly discussing?",
+      "options": [
+        "A plan to change academic majors.",
+        "A biology exam scheduled for next week.",
+        "A new lab built on campus.",
+        "A summer trip to the mountains."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ide utama langsung muncul di kalimat pertama: keinginan si pria untuk pindah jurusan ('switching my major')."
+    }
+  ],
+  "lis_21": [
+    {
+      "script": [
+        { "speaker": "woman", "text": "Could you look over the rough draft of my term paper before Friday's deadline?" },
+        { "speaker": "man", "text": "Sure, drop it by my office on Wednesday afternoon during my office hours, around two." },
+        { "speaker": "woman", "text": "Thank you so much, I'll bring a printed copy then." }
+      ],
+      "question": "When will the woman bring her paper to the man?",
+      "options": [
+        "On Monday morning.",
+        "On Wednesday afternoon.",
+        "On Friday evening.",
+        "Next week."
+      ],
+      "correctIndex": 1,
+      "explanation": "Batas pengumpulan memang Jumat, tetapi mereka sepakat bertemu pada 'Wednesday afternoon' jam 2."
+    }
+  ],
+  "lis_22": [
+    {
+      "script": [
+        { "speaker": "man", "text": "First, we need to reserve the auditorium for the debate club competition." },
+        { "speaker": "woman", "text": "I already submitted the room request yesterday. Next, we should print the event posters." },
+        { "speaker": "man", "text": "Okay, I'll head to the print shop right after lunch." }
+      ],
+      "question": "What will the man do after lunch?",
+      "options": [
+        "Reserve the auditorium.",
+        "Submit a room request.",
+        "Go to the print shop.",
+        "Judge the debate competition."
+      ],
+      "correctIndex": 2,
+      "explanation": "Urutan informasi: reservasi auditorium sudah dilakukan kemarin; langkah selanjutnya adalah mencetak poster di 'print shop' setelah makan siang."
+    }
+  ],
+  "lis_23": [
+    {
+      "script": [
+        { "speaker": "narrator", "text": "Today's lecture will examine how desert plants survive extreme heat and minimal rainfall. Specifically, we will look at the root systems and waxy coatings of the saguaro cactus." }
+      ],
+      "question": "What is the main topic of the talk?",
+      "options": [
+        "How animals migrate during winter.",
+        "How desert plants adapt to survive.",
+        "The history of rainfall measurements.",
+        "Different types of soil in rainforests."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalimat pembuka monolog langsung menyebutkan fokus utamanya: cara tumbuhan gurun bertahan hidup ('how desert plants survive')."
+    }
+  ],
+  "lis_24": [
+    {
+      "script": [
+        { "speaker": "narrator", "text": "Before we begin the laboratory experiment, I want to explain the safety rules. Make sure everyone wears goggles and gloves whenever handling chemical solutions." }
+      ],
+      "question": "What is the speaker's main purpose?",
+      "options": [
+        "To grade the students' lab reports.",
+        "To explain laboratory safety rules.",
+        "To sell chemical equipment.",
+        "To cancel today's experiment."
+      ],
+      "correctIndex": 1,
+      "explanation": "Pola opsi yang diawali 'To + verb' menanyakan tujuan. Speaker jelas menyatakan 'I want to explain the safety rules'."
+    }
+  ],
+  "lis_25": [
+    {
+      "script": [
+        { "speaker": "narrator", "text": "Welcome to the first session of Introduction to Astronomy. Over the next twelve weeks, we will explore the solar system, star formation, and distant galaxies." }
+      ],
+      "question": "What course is the speaker introducing?",
+      "options": [
+        "Marine Biology.",
+        "Modern History.",
+        "Introduction to Astronomy.",
+        "Mechanical Engineering."
+      ],
+      "correctIndex": 2,
+      "explanation": "Topik mata kuliah disebutkan secara eksplisit di kalimat pertama: 'Introduction to Astronomy'."
+    }
+  ],
+  "lis_26": [
+    {
+      "script": [
+        { "speaker": "narrator", "text": "Welcome to the City Art Museum. As we move through the second-floor gallery, please stay behind the velvet ropes and remember that flash photography is not allowed." }
+      ],
+      "question": "Who is the speaker most likely to be?",
+      "options": [
+        "A museum tour guide.",
+        "A professional photographer.",
+        "A university librarian.",
+        "A bus driver."
+      ],
+      "correctIndex": 0,
+      "explanation": "Frasa 'Welcome to the City Art Museum', 'second-floor gallery', dan aturan 'flash photography is not allowed' khas seorang pemandu tur museum."
+    }
+  ],
+  "lis_27": [
+    {
+      "script": [
+        { "speaker": "narrator", "text": "To prepare for the midterm exam, begin by reviewing chapters one through three tonight. Tomorrow, focus on practicing the vocabulary exercises. Finally, on Thursday morning, come to the review session at ten." }
+      ],
+      "question": "What should the students do on Thursday morning?",
+      "options": [
+        "Review chapters one through three.",
+        "Practice the vocabulary exercises.",
+        "Attend the review session at ten.",
+        "Submit their final papers."
+      ],
+      "correctIndex": 2,
+      "explanation": "Ikuti urutan waktu di monolog: malam ini (bab 1–3) → besok (latihan kosakata) → Kamis pagi (datang ke 'review session at ten')."
+    }
+  ]
+}
