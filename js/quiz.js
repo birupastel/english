@@ -6,7 +6,7 @@
    - Quiz caching in localStorage (`toefl_quiz_{skillId}`)
    ========================================================================== */
 
-const GEMINI_QUIZ_MODEL = "gemini-2.5-flash";
+const GEMINI_QUIZ_MODEL = "gemini-3.5-flash-lite";
 
 function getQuizApiKey(explicitKey) {
   if (explicitKey && String(explicitKey).trim()) return String(explicitKey).trim();
